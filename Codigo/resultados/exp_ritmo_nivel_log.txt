@@ -1,0 +1,3 @@
+nivel k=6: ritmos certos 0.000 | todas as 6 detectadas 0.026 | disparos a mais por ritmo 10.54 | n=720
+nivel k=12: ritmos certos 0.006 | todas as 6 detectadas 0.086 | disparos a mais por ritmo 5.46 | n=720
+-> resultados/exp_ritmo_nivel.json

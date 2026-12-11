@@ -1,0 +1,47 @@
+pipeline                                     RAM pico KB  +TLS KB livre KB |  Flash B |     ms (min/tip/max)  folga | cabe?
+1000Hz 300amostras caracteristicas                  11.1     63.1    180.0 |      576 |   1.81/  3.45/  5.92   0.99 | sim
+1000Hz 300amostras so bandas8                       11.1     63.1    180.0 |      576 |   0.82/  1.65/  2.88   0.99 | sim
+1000Hz 300amostras rede tiny w8 d3 (1,4 mil params)         7.4     59.4    180.0 |     2028 |   0.48/  1.20/  2.41   1.00 | sim
+1000Hz 300amostras rede tiny w16 d3 (4,1 mil params)         8.6     60.6    180.0 |     4724 |   1.57/  3.93/  7.85   0.99 | sim
+500Hz 150amostras caracteristicas                    5.6     57.6    180.0 |      576 |   0.80/  1.53/  2.61   0.99 | sim
+500Hz 150amostras so bandas8                         5.6     57.6    180.0 |      576 |   0.36/  0.72/  1.26   1.00 | sim
+500Hz 150amostras rede tiny w8 d3 (1,4 mil params)         4.3     56.3    180.0 |     2028 |   0.48/  1.20/  2.41   1.00 | sim
+500Hz 150amostras rede tiny w16 d3 (4,1 mil params)         5.5     57.5    180.0 |     4724 |   1.57/  3.93/  7.85   0.99 | sim
+250Hz 75amostras caracteristicas                     2.9     54.9    180.0 |      576 |   0.35/  0.66/  1.13   1.00 | sim
+250Hz 75amostras so bandas8                          2.9     54.9    180.0 |      576 |   0.16/  0.31/  0.54   1.00 | sim
+250Hz 75amostras rede tiny w8 d3 (1,4 mil params)         2.7     54.7    180.0 |     2028 |   0.48/  1.20/  2.41   1.00 | sim
+250Hz 75amostras rede tiny w16 d3 (4,1 mil params)         3.9     55.9    180.0 |     4724 |   1.57/  3.93/  7.85   0.99 | sim
+125Hz 38amostras caracteristicas                     1.5     53.5    180.0 |      576 |   0.15/  0.29/  0.48   1.00 | sim
+125Hz 38amostras so bandas8                          1.5     53.5    180.0 |      576 |   0.07/  0.13/  0.23   1.00 | sim
+125Hz 38amostras rede tiny w8 d3 (1,4 mil params)         2.0     54.0    180.0 |     2028 |   0.48/  1.20/  2.41   1.00 | sim
+125Hz 38amostras rede tiny w16 d3 (4,1 mil params)         3.1     55.1    180.0 |     4724 |   1.57/  3.93/  7.85   0.99 | sim
+
+== Energia e bateria (2600 mAh, 80% aproveitaveis) ==
+  always_on        5 batidas/dia:  1200.64 mAh/dia ->       1.7 dias ( 0.00 anos)
+  always_on       20 batidas/dia:  1201.11 mAh/dia ->       1.7 dias ( 0.00 anos)
+  always_on       60 batidas/dia:  1202.38 mAh/dia ->       1.7 dias ( 0.00 anos)
+  modem_sleep      5 batidas/dia:   528.64 mAh/dia ->       3.9 dias ( 0.01 anos)
+  modem_sleep     20 batidas/dia:   529.11 mAh/dia ->       3.9 dias ( 0.01 anos)
+  modem_sleep     60 batidas/dia:   530.38 mAh/dia ->       3.9 dias ( 0.01 anos)
+  light_sleep      5 batidas/dia:    28.43 mAh/dia ->      73.2 dias ( 0.20 anos)
+  light_sleep     20 batidas/dia:    29.01 mAh/dia ->      71.7 dias ( 0.20 anos)
+  light_sleep     60 batidas/dia:    30.58 mAh/dia ->      68.0 dias ( 0.19 anos)
+  wake_on_knock    5 batidas/dia:     5.15 mAh/dia ->     404.2 dias ( 1.11 anos)
+  wake_on_knock   20 batidas/dia:     5.73 mAh/dia ->     362.8 dias ( 0.99 anos)
+  wake_on_knock   60 batidas/dia:     7.30 mAh/dia ->     284.9 dias ( 0.78 anos)
+
+== Desgaste da flash (atualizacao do modelo do dono) ==
+      1 escritas/dia em 2 setores:        547.9 anos
+     10 escritas/dia em 2 setores:         54.8 anos
+    100 escritas/dia em 2 setores:          5.5 anos
+   1000 escritas/dia em 2 setores:          0.5 anos
+
+== ADC do ESP32: ruido e nao linearidade sobre batidas reais (efeito no EER do modelo simples) ==
+  ADC min     (12 bits, ruido e INL): EER=0.245
+  ADC tipico  (12 bits, ruido e INL): EER=0.244
+  ADC max     (12 bits, ruido e INL): EER=0.244
+
+== int8 bit-a-bit: rede treinada em dados reais, float x int8 ==
+  relu : similaridade float x int8 = 0.9950 (pior 0.956) | EER float 0.175 -> int8 0.178
+  pau  : similaridade float x int8 = 0.9957 (pior 0.971) | EER float 0.184 -> int8 0.185
+-> resultados/exp_esp32.json

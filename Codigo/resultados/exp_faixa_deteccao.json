@@ -1,0 +1,257 @@
+{
+ "20-220": {
+  "decai_a_50pct_ms": 322.0,
+  "decai_a_10pct_ms": 1408.0,
+  "razoes": {
+   "2.0": {
+    "isoladas_detectadas": 1.0,
+    "isoladas_repetidos_por_batida": 0.06347897774113767,
+    "ritmo_tentativas_certas": 0.2388888888888889,
+    "ritmo_todas_detectadas": 0.25277777777777777,
+    "ritmo_extras_por_tentativa": 0.15,
+    "ritmo_erro_intervalo_ms_mediana": 3.0,
+    "ritmo_erro_intervalo_ms_p95": 22.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9177718832891246,
+     "ate_0.25": 0.5289940828402366,
+     "0.25_a_0.5": 0.664167916041979
+    },
+    "n_tentativas": 720
+   },
+   "3.0": {
+    "isoladas_detectadas": 1.0,
+    "isoladas_repetidos_por_batida": 0.0008244023083264633,
+    "ritmo_tentativas_certas": 0.025,
+    "ritmo_todas_detectadas": 0.025,
+    "ritmo_extras_por_tentativa": 0.011111111111111112,
+    "ritmo_erro_intervalo_ms_mediana": 2.0,
+    "ritmo_erro_intervalo_ms_p95": 9.549999999999997,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.5769230769230769,
+     "ate_0.25": 0.09230769230769231,
+     "0.25_a_0.5": 0.2288855572213893
+    },
+    "n_tentativas": 720
+   },
+   "4.0": {
+    "isoladas_detectadas": 1.0,
+    "isoladas_repetidos_por_batida": 0.0,
+    "ritmo_tentativas_certas": 0.005555555555555556,
+    "ritmo_todas_detectadas": 0.005555555555555556,
+    "ritmo_extras_por_tentativa": 0.004166666666666667,
+    "ritmo_erro_intervalo_ms_mediana": 3.0,
+    "ritmo_erro_intervalo_ms_p95": 5.150000000000002,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.35278514588859416,
+     "ate_0.25": 0.01775147928994083,
+     "0.25_a_0.5": 0.07746126936531735
+    },
+    "n_tentativas": 720
+   }
+  }
+ },
+ "100-450": {
+  "decai_a_50pct_ms": 79.0,
+  "decai_a_10pct_ms": 250.0,
+  "razoes": {
+   "2.0": {
+    "isoladas_detectadas": 0.9958779884583677,
+    "isoladas_repetidos_por_batida": 0.0008244023083264633,
+    "ritmo_tentativas_certas": 0.9527777777777777,
+    "ritmo_todas_detectadas": 0.9597222222222223,
+    "ritmo_extras_por_tentativa": 0.008333333333333333,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 3.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9986737400530504,
+     "ate_0.25": 0.9715976331360947,
+     "0.25_a_0.5": 0.993503248375812
+    },
+    "n_tentativas": 720
+   },
+   "3.0": {
+    "isoladas_detectadas": 0.9958779884583677,
+    "isoladas_repetidos_por_batida": 0.0,
+    "ritmo_tentativas_certas": 0.8944444444444445,
+    "ritmo_todas_detectadas": 0.8944444444444445,
+    "ritmo_extras_por_tentativa": 0.001388888888888889,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 4.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9986737400530504,
+     "ate_0.25": 0.9171597633136095,
+     "0.25_a_0.5": 0.992503748125937
+    },
+    "n_tentativas": 720
+   },
+   "4.0": {
+    "isoladas_detectadas": 0.9958779884583677,
+    "isoladas_repetidos_por_batida": 0.0,
+    "ritmo_tentativas_certas": 0.7902777777777777,
+    "ritmo_todas_detectadas": 0.7902777777777777,
+    "ritmo_extras_por_tentativa": 0.001388888888888889,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 5.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9986737400530504,
+     "ate_0.25": 0.8236686390532545,
+     "0.25_a_0.5": 0.9885057471264368
+    },
+    "n_tentativas": 720
+   }
+  }
+ },
+ "150-450": {
+  "decai_a_50pct_ms": 68.0,
+  "decai_a_10pct_ms": 197.0,
+  "razoes": {
+   "2.0": {
+    "isoladas_detectadas": 0.9942291838417148,
+    "isoladas_repetidos_por_batida": 0.0008244023083264633,
+    "ritmo_tentativas_certas": 0.9597222222222223,
+    "ritmo_todas_detectadas": 0.9666666666666667,
+    "ritmo_extras_por_tentativa": 0.006944444444444444,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 3.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9960212201591512,
+     "ate_0.25": 0.9822485207100592,
+     "0.25_a_0.5": 0.991504247876062
+    },
+    "n_tentativas": 720
+   },
+   "3.0": {
+    "isoladas_detectadas": 0.9942291838417148,
+    "isoladas_repetidos_por_batida": 0.0,
+    "ritmo_tentativas_certas": 0.9388888888888889,
+    "ritmo_todas_detectadas": 0.9388888888888889,
+    "ritmo_extras_por_tentativa": 0.001388888888888889,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 4.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9960212201591512,
+     "ate_0.25": 0.9573964497041421,
+     "0.25_a_0.5": 0.9905047476261869
+    },
+    "n_tentativas": 720
+   },
+   "4.0": {
+    "isoladas_detectadas": 0.9942291838417148,
+    "isoladas_repetidos_por_batida": 0.0,
+    "ritmo_tentativas_certas": 0.8916666666666667,
+    "ritmo_todas_detectadas": 0.8916666666666667,
+    "ritmo_extras_por_tentativa": 0.001388888888888889,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 5.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9960212201591512,
+     "ate_0.25": 0.914792899408284,
+     "0.25_a_0.5": 0.9905047476261869
+    },
+    "n_tentativas": 720
+   }
+  }
+ },
+ "225-375": {
+  "decai_a_50pct_ms": 61.0,
+  "decai_a_10pct_ms": 130.0,
+  "razoes": {
+   "2.0": {
+    "isoladas_detectadas": 0.9909315746084089,
+    "isoladas_repetidos_por_batida": 0.0016488046166529267,
+    "ritmo_tentativas_certas": 0.9541666666666667,
+    "ritmo_todas_detectadas": 0.9625,
+    "ritmo_extras_por_tentativa": 0.009722222222222222,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 3.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9960212201591512,
+     "ate_0.25": 0.9846153846153847,
+     "0.25_a_0.5": 0.9880059970014993
+    },
+    "n_tentativas": 720
+   },
+   "3.0": {
+    "isoladas_detectadas": 0.9909315746084089,
+    "isoladas_repetidos_por_batida": 0.0008244023083264633,
+    "ritmo_tentativas_certas": 0.9513888888888888,
+    "ritmo_todas_detectadas": 0.9583333333333334,
+    "ritmo_extras_por_tentativa": 0.008333333333333333,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 3.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9960212201591512,
+     "ate_0.25": 0.9810650887573964,
+     "0.25_a_0.5": 0.9880059970014993
+    },
+    "n_tentativas": 720
+   },
+   "4.0": {
+    "isoladas_detectadas": 0.9909315746084089,
+    "isoladas_repetidos_por_batida": 0.0008244023083264633,
+    "ritmo_tentativas_certas": 0.9388888888888889,
+    "ritmo_todas_detectadas": 0.9458333333333333,
+    "ritmo_extras_por_tentativa": 0.008333333333333333,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 4.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.9960212201591512,
+     "ate_0.25": 0.9704142011834319,
+     "0.25_a_0.5": 0.9880059970014993
+    },
+    "n_tentativas": 720
+   }
+  }
+ },
+ "300-450": {
+  "decai_a_50pct_ms": 54.0,
+  "decai_a_10pct_ms": 114.0,
+  "razoes": {
+   "2.0": {
+    "isoladas_detectadas": 0.9826875515251443,
+    "isoladas_repetidos_por_batida": 0.0,
+    "ritmo_tentativas_certas": 0.9416666666666667,
+    "ritmo_todas_detectadas": 0.9416666666666667,
+    "ritmo_extras_por_tentativa": 0.002777777777777778,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 2.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.986737400530504,
+     "ate_0.25": 0.978698224852071,
+     "0.25_a_0.5": 0.9795102448775612
+    },
+    "n_tentativas": 720
+   },
+   "3.0": {
+    "isoladas_detectadas": 0.9826875515251443,
+    "isoladas_repetidos_por_batida": 0.0,
+    "ritmo_tentativas_certas": 0.9416666666666667,
+    "ritmo_todas_detectadas": 0.9416666666666667,
+    "ritmo_extras_por_tentativa": 0.002777777777777778,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 2.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.986737400530504,
+     "ate_0.25": 0.978698224852071,
+     "0.25_a_0.5": 0.9795102448775612
+    },
+    "n_tentativas": 720
+   },
+   "4.0": {
+    "isoladas_detectadas": 0.9826875515251443,
+    "isoladas_repetidos_por_batida": 0.0,
+    "ritmo_tentativas_certas": 0.9361111111111111,
+    "ritmo_todas_detectadas": 0.9361111111111111,
+    "ritmo_extras_por_tentativa": 0.002777777777777778,
+    "ritmo_erro_intervalo_ms_mediana": 1.0,
+    "ritmo_erro_intervalo_ms_p95": 3.0,
+    "ritmo_deteccao_por_intervalo": {
+     "acima_de_0.5": 0.986737400530504,
+     "ate_0.25": 0.9739644970414201,
+     "0.25_a_0.5": 0.9795102448775612
+    },
+    "n_tentativas": 720
+   }
+  }
+ }
+}

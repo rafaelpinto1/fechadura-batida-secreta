@@ -1,0 +1,31 @@
+{
+ "sem_defesa": {
+  "repeticao_de_mensagem_boa": 1.0,
+  "forja_sem_a_chave": 1.0,
+  "adulteracao_rejeitado_para_aceito": 1.0,
+  "valida_antiga_reenviada_1h_depois": 1.0,
+  "chave_de_outro_dispositivo": 1.0
+ },
+ "so_MAC": {
+  "repeticao_de_mensagem_boa": 1.0,
+  "forja_sem_a_chave": 0.0,
+  "adulteracao_rejeitado_para_aceito": 0.0,
+  "valida_antiga_reenviada_1h_depois": 1.0,
+  "chave_de_outro_dispositivo": 0.0
+ },
+ "MAC+sequencia": {
+  "repeticao_de_mensagem_boa": 0.0,
+  "forja_sem_a_chave": 0.0,
+  "adulteracao_rejeitado_para_aceito": 0.0,
+  "valida_antiga_reenviada_1h_depois": 0.001,
+  "chave_de_outro_dispositivo": 0.0
+ },
+ "MAC+sequencia+janela": {
+  "repeticao_de_mensagem_boa": 0.0,
+  "forja_sem_a_chave": 0.0,
+  "adulteracao_rejeitado_para_aceito": 0.0,
+  "valida_antiga_reenviada_1h_depois": 0.0,
+  "chave_de_outro_dispositivo": 0.0
+ },
+ "forca_bruta_MAC_128bits_prob_por_tentativa": 2.938735877055719e-39
+}

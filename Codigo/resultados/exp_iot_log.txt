@@ -1,0 +1,73 @@
+== Frota de 10.000 dispositivos, 1 dia, QoS 1, perda 5%, heartbeat 300 s ==
+{"dispositivos": 10000, "dias": 1.0, "qos": 1, "perda": 0.05, "rtt_ms": 60, "heartbeat_s": 300, "enviadas": 3413282, "entregues_unicas": 3080165, "duplicadas_descartadas": 161893, "retransmissoes": 332832, "lat_p50_s": 0.03323276143055409, "lat_p99_s": 4.0566144366878865, "assinaturas": {"ok": 3080165, "mac_invalido": 0, "repetida": 162191, "fora_da_janela": 0}, "tempo_real_s": 293.2}
+
+== Varredura (2.000 dispositivos, 1 dia): QoS x perda x heartbeat ==
+  QoS0 perda=  0% hb= 60s: entregues=2920043 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda=  0% hb=300s: entregues= 615804 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda=  1% hb= 60s: entregues=2890537 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda=  1% hb=300s: entregues= 610115 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda=  5% hb= 60s: entregues=2773039 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda=  5% hb=300s: entregues= 585120 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda= 15% hb= 60s: entregues=2482149 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda= 15% hb=300s: entregues= 523473 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda= 30% hb= 60s: entregues=2044388 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS0 perda= 30% hb=300s: entregues= 430640 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS1 perda=  0% hb= 60s: entregues=2919567 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS1 perda=  0% hb=300s: entregues= 615800 retx=     0 dup=    0 lat p50=0.032s p99=0.12s
+  QoS1 perda=  1% hb= 60s: entregues=2919896 retx= 59142 dup=29661 lat p50=0.032s p99=0.27s
+  QoS1 perda=  1% hb=300s: entregues= 615902 retx= 12438 dup= 6222 lat p50=0.032s p99=0.28s
+  QoS1 perda=  5% hb= 60s: entregues=2919830 retx=315956 dup=153905 lat p50=0.033s p99=4.06s
+  QoS1 perda=  5% hb=300s: entregues= 616059 retx= 66564 dup=32649 lat p50=0.033s p99=4.06s
+  QoS1 perda= 15% hb= 60s: entregues=2919237 retx=1113189 dup=509819 lat p50=0.036s p99=8.04s
+  QoS1 perda= 15% hb=300s: entregues= 615727 retx=235657 dup=107385 lat p50=0.036s p99=8.04s
+  QoS1 perda= 30% hb= 60s: entregues=2911256 retx=2832018 dup=1114836 lat p50=0.044s p99=12.05s
+  QoS1 perda= 30% hb=300s: entregues= 614272 retx=596686 dup=234682 lat p50=0.044s p99=12.05s
+
+== Quedas de rede (outage) e RTT alto: QoS 1, 1.000 dispositivos ==
+  RTT   30 ms: p50=0.018s p99=4.03s retx=32964
+  RTT  100 ms: p50=0.054s p99=4.09s retx=33302
+  RTT  300 ms: p50=0.158s p99=4.28s retx=33460
+  RTT 1000 ms: p50=0.523s p99=4.93s retx=33282
+
+== Relogio dessincronizado (janela de 30 s) ==
+  atraso de relogio    0 s: aceitas= 12342 rejeitadas por janela=     0
+  atraso de relogio   10 s: aceitas= 12342 rejeitadas por janela=     0
+  atraso de relogio   25 s: aceitas= 12341 rejeitadas por janela=     4
+  atraso de relogio   31 s: aceitas=     0 rejeitadas por janela= 12478
+  atraso de relogio   60 s: aceitas=     0 rejeitadas por janela= 12478
+  atraso de relogio  300 s: aceitas=     0 rejeitadas por janela= 12478
+
+== Banco de dados (SQLite, 10.000 dispositivos, esquema do projeto) ==
+{
+ "dispositivos": 10000,
+ "linhas_amostra": 3080000,
+ "mb_amostra": 294.3,
+ "insercao_linhas_por_s": 61219,
+ "mb_por_dia": 294.3,
+ "gb_por_ano": 107.4,
+ "linhas_por_ano": 1124200000,
+ "consultas": {
+  "ultimos_20_eventos_de_1_porta": {
+   "ms": 0.14,
+   "linhas": 20
+  },
+  "falhas_ultimas_24h_todas_as_portas": {
+   "ms": 477.36,
+   "linhas": 9508
+  },
+  "margem_media_por_dia_1_porta (deriva)": {
+   "ms": 0.22,
+   "linhas": 1
+  },
+  "portas_sem_sinal_ha_1h": {
+   "ms": 284.49,
+   "linhas": 0
+  },
+  "contagem_total": {
+   "ms": 70.6,
+   "linhas": 1
+  }
+ }
+}
+
+total 3327s -> resultados/exp_iot.json

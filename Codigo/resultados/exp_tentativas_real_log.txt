@@ -1,0 +1,21 @@
+pares ordenados: mesmo dia 34 | dias diferentes 176
+
+== Limiar por vitima com FRR alvo de 10% ==
+grupo             m | FAR com k = 1, 3, 5 tentativas (media dos pares) | pares com FAR(k=5) > 50%
+mesmo dia         1 | 0.540  0.685  0.732 (medianas 0.64 0.96 1.00) | 0.74
+mesmo dia         6 | 0.495  0.630  0.675 (medianas 0.55 0.94 1.00) | 0.71
+dias diferentes   1 | 0.030  0.054  0.067 (medianas 0.00 0.00 0.00) | 0.06
+dias diferentes   6 | 0.015  0.025  0.032 (medianas 0.00 0.00 0.00) | 0.03
+
+== Limiar por vitima com FRR alvo de 5% ==
+grupo             m | FAR com k = 1, 3, 5 tentativas (media dos pares) | pares com FAR(k=5) > 50%
+mesmo dia         1 | 0.671  0.822  0.863 (medianas 0.77 1.00 1.00) | 0.88
+mesmo dia         6 | 0.565  0.681  0.715 (medianas 0.64 0.99 1.00) | 0.74
+dias diferentes   1 | 0.052  0.089  0.112 (medianas 0.00 0.00 0.00) | 0.11
+dias diferentes   6 | 0.031  0.044  0.054 (medianas 0.00 0.00 0.00) | 0.05
+
+== EER por tentativa, todos os pares do grupo juntos (limiar unico) ==
+  mesmo dia       : m=1: 0.309 | m=2: 0.289 | m=3: 0.289 | m=6: 0.286
+  dias diferentes : m=1: 0.061 | m=2: 0.055 | m=3: 0.052 | m=6: 0.049
+  todos           : m=1: 0.111 | m=2: 0.104 | m=3: 0.100 | m=6: 0.100
+-> resultados/exp_tentativas_real.json

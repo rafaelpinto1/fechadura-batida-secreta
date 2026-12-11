@@ -1,0 +1,141 @@
+{
+ "alpha": 1.6,
+ "alpha_s": 1.0,
+ "n_treino": 2000,
+ "n_teste": 7985,
+ "eer": 0.19005051137549572,
+ "frr_no_limiar": 0.18964725527029846,
+ "far_no_limiar": 0.19045376748069295,
+ "operacao": {
+  "FAR_com_FRR_0.01": 0.7134731788770612,
+  "FAR_com_FRR_0.05": 0.4298321853475266,
+  "FAR_com_FRR_0.1": 0.3007017324149447,
+  "FRR_com_FAR_0.01": 0.8281569609684826,
+  "FRR_com_FAR_0.001": 0.9733928198705907
+ },
+ "por_tamanho": {
+  "5": {
+   "eer": 0.18510416666666668,
+   "dp": 0.08508644246278148
+  },
+  "15": {
+   "eer": 0.19113591269841268,
+   "dp": 0.03397059605843811
+  },
+  "50": {
+   "eer": 0.1969168792517007,
+   "dp": 0.016582950969909818
+  },
+  "150": {
+   "eer": 0.18776792039522744,
+   "dp": 0.006960452844470966
+  },
+  "500": {
+   "eer": 0.19143733333333332,
+   "dp": 0.004222761681911753
+  },
+  "1500": {
+   "eer": 0.18908316666666664,
+   "dp": 0.0007139476975344931
+  },
+  "7985": {
+   "eer": 0.1901197557921102,
+   "dp": 0.0
+  }
+ },
+ "parentes": {
+  "far_mesma_familia": 0.5226602139863226,
+  "pares_ordenados_familia": 3022,
+  "far_quase_gemeos": 0.8047241784037559,
+  "pares_ordenados_gemeos": 142
+ },
+ "mais_parecido_entre_M": {
+  "1": 0.19040018360874644,
+  "10": 0.4782277583041229,
+  "100": 0.6464384076114171,
+  "1000": 0.7408821565681857,
+  "7984": 0.776988399265565
+ },
+ "tentativas": {
+  "m1_limiar_EER": {
+   "eer": 0.1890236111111111,
+   "frr": 0.18845833333333334,
+   "mesmo_impostor_k1": 0.1895888888888889,
+   "pessoas_diferentes_k1": 0.19133333333333333,
+   "mesmo_impostor_k3": 0.3551388888888889,
+   "pessoas_diferentes_k3": 0.453,
+   "mesmo_impostor_k5": 0.4382388888888889,
+   "pessoas_diferentes_k5": 0.588,
+   "mesmo_impostor_k8": 0.5092444444444445,
+   "pessoas_diferentes_k8": 0.7153333333333334
+  },
+  "m1_limiar_FRR10": {
+   "eer": 0.1890236111111111,
+   "frr": 0.1,
+   "mesmo_impostor_k1": 0.2986388888888889,
+   "pessoas_diferentes_k1": 0.3006666666666667,
+   "mesmo_impostor_k3": 0.49843333333333334,
+   "pessoas_diferentes_k3": 0.6066666666666667,
+   "mesmo_impostor_k5": 0.5845111111111111,
+   "pessoas_diferentes_k5": 0.7483333333333333,
+   "mesmo_impostor_k8": 0.65205,
+   "pessoas_diferentes_k8": 0.8533333333333334
+  },
+  "m6_limiar_EER": {
+   "eer": 0.17224722222222222,
+   "frr": 0.17233333333333334,
+   "mesmo_impostor_k1": 0.1721611111111111,
+   "pessoas_diferentes_k1": 0.173,
+   "mesmo_impostor_k3": 0.3176611111111111,
+   "pessoas_diferentes_k3": 0.4096666666666667,
+   "mesmo_impostor_k5": 0.3912555555555556,
+   "pessoas_diferentes_k5": 0.546,
+   "mesmo_impostor_k8": 0.45514444444444446,
+   "pessoas_diferentes_k8": 0.679
+  },
+  "m6_limiar_FRR10": {
+   "eer": 0.17224722222222222,
+   "frr": 0.1,
+   "mesmo_impostor_k1": 0.2571888888888889,
+   "pessoas_diferentes_k1": 0.263,
+   "mesmo_impostor_k3": 0.43255,
+   "pessoas_diferentes_k3": 0.5483333333333333,
+   "mesmo_impostor_k5": 0.5116444444444445,
+   "pessoas_diferentes_k5": 0.687,
+   "mesmo_impostor_k8": 0.5763666666666667,
+   "pessoas_diferentes_k8": 0.8003333333333333
+  }
+ },
+ "ritmo": {
+  "0.0": {
+   "eer_ingenuo": 0.014166666666666668,
+   "eer_ouvinte": 0.49283333333333335,
+   "far_ouvinte_no_limiar_do_ingenuo": 0.9896666666666667,
+   "eer_fusao_ouvinte_independencia": 0.2205
+  },
+  "0.05": {
+   "eer_ingenuo": 0.014166666666666668,
+   "eer_ouvinte": 0.4185,
+   "far_ouvinte_no_limiar_do_ingenuo": 0.9723333333333334,
+   "eer_fusao_ouvinte_independencia": 0.1995
+  },
+  "0.1": {
+   "eer_ingenuo": 0.014166666666666668,
+   "eer_ouvinte": 0.2881666666666667,
+   "far_ouvinte_no_limiar_do_ingenuo": 0.8716666666666667,
+   "eer_fusao_ouvinte_independencia": 0.1505
+  },
+  "0.2": {
+   "eer_ingenuo": 0.014166666666666668,
+   "eer_ouvinte": 0.13716666666666666,
+   "far_ouvinte_no_limiar_do_ingenuo": 0.44733333333333336,
+   "eer_fusao_ouvinte_independencia": 0.07250000000000001
+  },
+  "0.4": {
+   "eer_ingenuo": 0.014166666666666668,
+   "eer_ouvinte": 0.0435,
+   "far_ouvinte_no_limiar_do_ingenuo": 0.081,
+   "eer_fusao_ouvinte_independencia": 0.025833333333333333
+  }
+ }
+}

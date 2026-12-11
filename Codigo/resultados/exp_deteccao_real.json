@@ -1,0 +1,458 @@
+{
+ "n_gravacoes_teste": 120,
+ "pico_tipico_contagens": 83523.0,
+ "caracterizacao": {
+  "decaimento_ate_50pct_ms": {
+   "mediana": 322.0,
+   "p25": 191.0,
+   "p75": 432.0
+  },
+  "decaimento_ate_10pct_ms": {
+   "mediana": 1408.0,
+   "p25": 1213.5,
+   "p75": 1569.0,
+   "fracao_que_nao_chega_a_10pct_antes_da_proxima": 0.0019815059445178335
+  },
+  "fundo_silencioso_rms_20_220Hz_dB_re_pico": -47.1694843878376,
+  "fundo_silencioso_rms_banda_inteira_dB_re_pico": -38.219998727473204,
+  "intervalo_mediano_entre_batidas_s": 2.7265
+ },
+ "rotulagem": {
+  "inicios_achados_pela_regra_de_referencia": 1515,
+  "anotados": 1500,
+  "nao_anotados": 14,
+  "casados_pelo_criterio_relaxado": 1,
+  "duracao_total_min": 80.92586666666666
+ },
+ "real": {
+  "N_6": {
+   "batidas_detectadas": 0.9703215169002474,
+   "repetidos_por_batida": 2.36356141797197,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "N_8": {
+   "batidas_detectadas": 0.877164056059357,
+   "repetidos_por_batida": 1.6166529266281946,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "N_12": {
+   "batidas_detectadas": 0.6908491343775762,
+   "repetidos_por_batida": 0.7815333882934872,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "N_20": {
+   "batidas_detectadas": 0.4105523495465787,
+   "repetidos_por_batida": 0.17147568013190437,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "N_30": {
+   "batidas_detectadas": 0.1912613355317395,
+   "repetidos_por_batida": 0.01731244847485573,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "B_2.0": {
+   "batidas_detectadas": 1.0,
+   "repetidos_por_batida": 0.06347897774113767,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "B_3.0": {
+   "batidas_detectadas": 1.0,
+   "repetidos_por_batida": 0.0008244023083264633,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "B_4.0": {
+   "batidas_detectadas": 1.0,
+   "repetidos_por_batida": 0.0,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "A_2.0": {
+   "batidas_detectadas": 0.9909315746084089,
+   "repetidos_por_batida": 0.0016488046166529267,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "A_3.0": {
+   "batidas_detectadas": 0.9909315746084089,
+   "repetidos_por_batida": 0.0008244023083264633,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  },
+  "A_4.0": {
+   "batidas_detectadas": 0.9909315746084089,
+   "repetidos_por_batida": 0.0008244023083264633,
+   "falsos_no_silencio": 0,
+   "silencio_min": 5.9388,
+   "falsos_no_silencio_por_hora": 0.0,
+   "em_eventos": {}
+  }
+ },
+ "simulado": {
+  "N_6": {
+   "batidas_detectadas": 0.9363561417971971,
+   "repetidos_por_batida": 2.038540807914262,
+   "disparos_por_evento": {
+    "onibus_carro": 2.254406042572671,
+    "obra_britadeira": 1.0891089108910892,
+    "geladeira_60Hz": 0.9140034863451482,
+    "porta_batendo": 0.3987538940809969,
+    "passos": 0.8471375464684014,
+    "wifi_adc": 3.486873508353222,
+    "voz_conversa": 1.67221801665405,
+    "vizinho_bate_parede": 0.35662784248474766,
+    "raspagem_animal": 0.30117647058823527,
+    "crianca_grito": 0.7681268882175226,
+    "caminhao": 6.259216589861751,
+    "crianca_choro": 1.1446078431372548,
+    "vento_chuva": 1.3938053097345133,
+    "musica_grave": 0.8733333333333333,
+    "rede_eletrica": 4.002557544757034
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 93.18757040258127
+  },
+  "N_8": {
+   "batidas_detectadas": 0.8315746084089035,
+   "repetidos_por_batida": 1.2723000824402309,
+   "disparos_por_evento": {
+    "onibus_carro": 1.4074158846417946,
+    "obra_britadeira": 0.6287128712871287,
+    "geladeira_60Hz": 0.5886112725159791,
+    "porta_batendo": 0.24922118380062305,
+    "passos": 0.521635687732342,
+    "wifi_adc": 2.1837708830548928,
+    "voz_conversa": 1.0359576078728236,
+    "vizinho_bate_parede": 0.2168607875762618,
+    "raspagem_animal": 0.19294117647058823,
+    "crianca_grito": 0.4645015105740181,
+    "caminhao": 3.695852534562212,
+    "rede_eletrica": 2.680306905370844,
+    "crianca_choro": 0.75,
+    "vento_chuva": 0.9048672566371682,
+    "musica_grave": 0.5
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 57.6055249174266
+  },
+  "N_12": {
+   "batidas_detectadas": 0.6284418796372631,
+   "repetidos_por_batida": 0.5067188788128607,
+   "disparos_por_evento": {
+    "onibus_carro": 0.5580224307621882,
+    "obra_britadeira": 0.18316831683168316,
+    "geladeira_60Hz": 0.23067983730389308,
+    "porta_batendo": 0.10124610591900311,
+    "passos": 0.2057992565055762,
+    "wifi_adc": 0.9021479713603818,
+    "voz_conversa": 0.41029523088569264,
+    "raspagem_animal": 0.08235294117647059,
+    "crianca_grito": 0.1933534743202417,
+    "caminhao": 1.337557603686636,
+    "vizinho_bate_parede": 0.08485856905158069,
+    "crianca_choro": 0.3014705882352941,
+    "rede_eletrica": 1.156010230179028,
+    "vento_chuva": 0.37168141592920356,
+    "musica_grave": 0.19777777777777777
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 22.57514330318905
+  },
+  "N_20": {
+   "batidas_detectadas": 0.3178070898598516,
+   "repetidos_por_batida": 0.05803792250618302,
+   "disparos_por_evento": {
+    "wifi_adc": 0.10978520286396182,
+    "voz_conversa": 0.04844814534443603,
+    "onibus_carro": 0.06214236667429618,
+    "passos": 0.022750929368029738,
+    "crianca_choro": 0.03676470588235294,
+    "rede_eletrica": 0.1867007672634271,
+    "vizinho_bate_parede": 0.011647254575707155,
+    "crianca_grito": 0.022658610271903322,
+    "caminhao": 0.12442396313364056,
+    "geladeira_60Hz": 0.023242300987797792,
+    "musica_grave": 0.017777777777777778,
+    "raspagem_animal": 0.009411764705882352,
+    "vento_chuva": 0.05088495575221239,
+    "porta_batendo": 0.014797507788161994
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 2.4904138528927082
+  },
+  "N_30": {
+   "batidas_detectadas": 0.1188375927452597,
+   "repetidos_por_batida": 0.0009068425391591097,
+   "disparos_por_evento": {
+    "voz_conversa": 0.0011355034065102195,
+    "onibus_carro": 0.0008010986495765621,
+    "rede_eletrica": 0.0076726342710997444,
+    "crianca_grito": 0.0007552870090634441,
+    "passos": 0.00029739776951672863,
+    "porta_batendo": 0.000778816199376947
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 0.03189826959866466
+  },
+  "B_2.0": {
+   "batidas_detectadas": 0.9830997526793075,
+   "repetidos_por_batida": 0.7717642209398187,
+   "disparos_por_evento": {
+    "onibus_carro": 1.366102082856489,
+    "voz_conversa": 0.5003785011355034,
+    "passos": 0.6724163568773234,
+    "porta_batendo": 0.35358255451713394,
+    "crianca_grito": 0.263595166163142,
+    "caminhao": 7.155529953917051,
+    "vizinho_bate_parede": 0.1896838602329451,
+    "crianca_choro": 0.43137254901960786,
+    "musica_grave": 0.32666666666666666,
+    "geladeira_60Hz": 0.12260313771063336,
+    "obra_britadeira": 2.227722772277228,
+    "vento_chuva": 0.26327433628318586,
+    "wifi_adc": 0.1431980906921241,
+    "rede_eletrica": 0.0741687979539642,
+    "raspagem_animal": 0.02588235294117647
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 59.98335636980114
+  },
+  "B_3.0": {
+   "batidas_detectadas": 0.9847073371805442,
+   "repetidos_por_batida": 0.23907666941467437,
+   "disparos_por_evento": {
+    "onibus_carro": 0.4684138246738384,
+    "voz_conversa": 0.28576835730507194,
+    "passos": 0.4573977695167286,
+    "porta_batendo": 0.2601246105919003,
+    "crianca_grito": 0.1299093655589124,
+    "caminhao": 1.3352534562211982,
+    "vizinho_bate_parede": 0.1408763172490294,
+    "crianca_choro": 0.23284313725490197,
+    "geladeira_60Hz": 0.02149912841371296,
+    "musica_grave": 0.18888888888888888,
+    "vento_chuva": 0.046460176991150445,
+    "obra_britadeira": 0.09405940594059406,
+    "rede_eletrica": 0.005115089514066497,
+    "wifi_adc": 0.00477326968973747
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 22.94918570970917
+  },
+  "B_4.0": {
+   "batidas_detectadas": 0.9787716405605936,
+   "repetidos_por_batida": 0.13516075845012362,
+   "disparos_por_evento": {
+    "voz_conversa": 0.20741862225586677,
+    "passos": 0.35628252788104087,
+    "onibus_carro": 0.2704280155642023,
+    "porta_batendo": 0.21261682242990654,
+    "crianca_grito": 0.10196374622356495,
+    "caminhao": 0.7142857142857143,
+    "vizinho_bate_parede": 0.11758180809761509,
+    "crianca_choro": 0.18627450980392157,
+    "geladeira_60Hz": 0.013945380592678676,
+    "musica_grave": 0.15333333333333332,
+    "vento_chuva": 0.030973451327433628,
+    "rede_eletrica": 0.0025575447570332483,
+    "obra_britadeira": 0.054455445544554455,
+    "wifi_adc": 0.002386634844868735
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 15.293540869564843
+  },
+  "A_2.0": {
+   "batidas_detectadas": 0.9910552349546581,
+   "repetidos_por_batida": 0.010428689200329761,
+   "disparos_por_evento": {
+    "caminhao": 0.03571428571428571,
+    "voz_conversa": 0.02384557153671461,
+    "onibus_carro": 0.014534218356603342,
+    "crianca_choro": 0.049019607843137254,
+    "crianca_grito": 0.010574018126888218,
+    "musica_grave": 0.0022222222222222222,
+    "porta_batendo": 0.003115264797507788,
+    "geladeira_60Hz": 0.0017431725740848344,
+    "passos": 0.0011895910780669145,
+    "raspagem_animal": 0.02588235294117647,
+    "vizinho_bate_parede": 0.0005546311702717693,
+    "wifi_adc": 0.00477326968973747
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 0.65041348070908
+  },
+  "A_3.0": {
+   "batidas_detectadas": 0.9910140148392417,
+   "repetidos_por_batida": 0.005976916735366858,
+   "disparos_por_evento": {
+    "caminhao": 0.026497695852534562,
+    "voz_conversa": 0.010598031794095382,
+    "crianca_grito": 0.006042296072507553,
+    "onibus_carro": 0.008812085145342183,
+    "crianca_choro": 0.02696078431372549,
+    "musica_grave": 0.0022222222222222222,
+    "geladeira_60Hz": 0.0017431725740848344,
+    "porta_batendo": 0.001557632398753894,
+    "raspagem_animal": 0.02588235294117647,
+    "passos": 0.0007434944237918215,
+    "wifi_adc": 0.002386634844868735
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 0.38881553692061027
+  },
+  "A_4.0": {
+   "batidas_detectadas": 0.9908903544929928,
+   "repetidos_por_batida": 0.0036685902720527616,
+   "disparos_por_evento": {
+    "caminhao": 0.020737327188940093,
+    "voz_conversa": 0.004542013626040878,
+    "crianca_grito": 0.0030211480362537764,
+    "onibus_carro": 0.005264362554360266,
+    "crianca_choro": 0.014705882352941176,
+    "musica_grave": 0.0022222222222222222,
+    "porta_batendo": 0.001557632398753894,
+    "raspagem_animal": 0.023529411764705882,
+    "passos": 0.0005947955390334573,
+    "wifi_adc": 0.002386634844868735,
+    "geladeira_60Hz": 0.0005810575246949448
+   },
+   "disparos_por_hora_com_as_taxas_da_premissa": 0.2394540080505047
+  }
+ },
+ "simulado_eventos_sorteados": {
+  "onibus_carro": 8738,
+  "porta_batendo": 1284,
+  "passos": 6725,
+  "obra_britadeira": 202,
+  "vizinho_bate_parede": 1803,
+  "voz_conversa": 2642,
+  "geladeira_60Hz": 1721,
+  "wifi_adc": 419,
+  "crianca_grito": 1324,
+  "raspagem_animal": 425,
+  "caminhao": 868,
+  "crianca_choro": 408,
+  "musica_grave": 450,
+  "rede_eletrica": 391,
+  "vento_chuva": 452
+ },
+ "premissas_dia": {
+  "caminhao": [
+   2,
+   -34,
+   -14,
+   6,
+   14
+  ],
+  "onibus_carro": [
+   20,
+   -38,
+   -18,
+   3,
+   6
+  ],
+  "crianca_grito": [
+   3,
+   -40,
+   -24,
+   1,
+   3
+  ],
+  "crianca_choro": [
+   1,
+   -40,
+   -26,
+   2,
+   4
+  ],
+  "voz_conversa": [
+   6,
+   -42,
+   -28,
+   3,
+   8
+  ],
+  "porta_batendo": [
+   3,
+   -28,
+   -6,
+   0.5,
+   1.0
+  ],
+  "passos": [
+   15,
+   -34,
+   -12,
+   2,
+   5
+  ],
+  "geladeira_60Hz": [
+   4,
+   -40,
+   -26,
+   3,
+   8
+  ],
+  "vento_chuva": [
+   1,
+   -40,
+   -24,
+   5,
+   15
+  ],
+  "obra_britadeira": [
+   0.5,
+   -30,
+   -12,
+   5,
+   15
+  ],
+  "musica_grave": [
+   1,
+   -36,
+   -20,
+   4,
+   10
+  ],
+  "vizinho_bate_parede": [
+   4,
+   -32,
+   -14,
+   1.5,
+   3
+  ],
+  "raspagem_animal": [
+   1,
+   -34,
+   -20,
+   1.5,
+   3
+  ]
+ },
+ "premissas_continuos": {
+  "rede_eletrica": [
+   -44,
+   -34
+  ],
+  "wifi_adc": [
+   -46,
+   -38
+  ]
+ }
+}

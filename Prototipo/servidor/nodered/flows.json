@@ -1,0 +1,356 @@
+[
+  {
+    "id": "aba_fechadura",
+    "type": "tab",
+    "label": "Fechadura",
+    "disabled": false,
+    "info": "Fluxos finos: toda a logica esta em lib/fechadura.js (PROTOCOLO.md, Secao 8.3)."
+  },
+  {
+    "id": "tls_fechadura",
+    "type": "tls-config",
+    "name": "CA propria da fechadura",
+    "cert": "",
+    "key": "",
+    "ca": "${CA_CRT}",
+    "certname": "",
+    "keyname": "",
+    "caname": "",
+    "servername": "",
+    "verifyservercert": true,
+    "alpnprotocol": ""
+  },
+  {
+    "id": "mqtt_broker_fechadura",
+    "type": "mqtt-broker",
+    "name": "Mosquitto",
+    "broker": "${MQTT_HOST}",
+    "port": "${MQTT_PORT}",
+    "tls": "tls_fechadura",
+    "clientid": "nodered-fechadura",
+    "autoConnect": true,
+    "usetls": true,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "fn_mqtt",
+    "type": "function",
+    "z": "aba_fechadura",
+    "name": "Tratar mensagem MQTT",
+    "func": "const s = global.get('servico');\ntry {\n    const r = await s.tratarMensagem(msg.topic, msg.payload);\n    if (!r.ok) node.warn(r.motivo + ' em ' + msg.topic + (r.detalhe ? ': ' + r.detalhe : ''));\n} catch (e) {\n    node.error('falha ao tratar ' + msg.topic + ': ' + e.message, msg);\n}\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 520,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "in_evento",
+    "type": "mqtt in",
+    "z": "aba_fechadura",
+    "name": "evento",
+    "topic": "casa/porta/+/evento",
+    "qos": "1",
+    "datatype": "buffer",
+    "broker": "mqtt_broker_fechadura",
+    "nl": false,
+    "rap": false,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 80,
+    "wires": [
+      [
+        "fn_mqtt"
+      ]
+    ]
+  },
+  {
+    "id": "in_estado",
+    "type": "mqtt in",
+    "z": "aba_fechadura",
+    "name": "estado",
+    "topic": "casa/porta/+/estado",
+    "qos": "1",
+    "datatype": "buffer",
+    "broker": "mqtt_broker_fechadura",
+    "nl": false,
+    "rap": false,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 140,
+    "wires": [
+      [
+        "fn_mqtt"
+      ]
+    ]
+  },
+  {
+    "id": "in_telemetria",
+    "type": "mqtt in",
+    "z": "aba_fechadura",
+    "name": "telemetria",
+    "topic": "casa/porta/+/telemetria",
+    "qos": "0",
+    "datatype": "buffer",
+    "broker": "mqtt_broker_fechadura",
+    "nl": false,
+    "rap": false,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 200,
+    "wires": [
+      [
+        "fn_mqtt"
+      ]
+    ]
+  },
+  {
+    "id": "http_0",
+    "type": "http in",
+    "z": "aba_fechadura",
+    "name": "",
+    "url": "/painel",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 340,
+    "wires": [
+      [
+        "fn_http"
+      ]
+    ]
+  },
+  {
+    "id": "http_1",
+    "type": "http in",
+    "z": "aba_fechadura",
+    "name": "",
+    "url": "/api/portas",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 400,
+    "wires": [
+      [
+        "fn_http"
+      ]
+    ]
+  },
+  {
+    "id": "http_2",
+    "type": "http in",
+    "z": "aba_fechadura",
+    "name": "",
+    "url": "/api/eventos",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 460,
+    "wires": [
+      [
+        "fn_http"
+      ]
+    ]
+  },
+  {
+    "id": "http_3",
+    "type": "http in",
+    "z": "aba_fechadura",
+    "name": "",
+    "url": "/api/resumo",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 520,
+    "wires": [
+      [
+        "fn_http"
+      ]
+    ]
+  },
+  {
+    "id": "http_4",
+    "type": "http in",
+    "z": "aba_fechadura",
+    "name": "",
+    "url": "/api/comando",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 580,
+    "wires": [
+      [
+        "fn_http"
+      ]
+    ]
+  },
+  {
+    "id": "fn_http",
+    "type": "function",
+    "z": "aba_fechadura",
+    "name": "Tratar requisicao HTTP",
+    "func": "const s = global.get('servico');\nconst req = msg.req;\nlet r;\ntry {\n    r = await s.api({ metodo: req.method, caminho: req.path, query: req.query, headers: req.headers, corpo: msg.payload, ip: req.ip });\n} catch (e) {\n    node.error('falha na API: ' + e.message, msg);\n    r = { status: 500, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: '{\"ok\":false,\"erro\":\"erro interno\"}' };\n}\nconst resposta = { _msgid: msg._msgid, res: msg.res, req: msg.req, statusCode: r.status, headers: r.headers, payload: r.body };\nconst pub = r.publicar ? { topic: r.publicar.topic, payload: r.publicar.payload, qos: r.publicar.qos, retain: r.publicar.retain } : null;\nreturn [pub, resposta];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 460,
+    "wires": [
+      [
+        "mqtt_comando"
+      ],
+      [
+        "http_resposta"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_comando",
+    "type": "mqtt out",
+    "z": "aba_fechadura",
+    "name": "comando",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "mqtt_broker_fechadura",
+    "x": 760,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "http_resposta",
+    "type": "http response",
+    "z": "aba_fechadura",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 770,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "inj_expirar",
+    "type": "inject",
+    "z": "aba_fechadura",
+    "name": "a cada 30 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "30",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 700,
+    "wires": [
+      [
+        "fn_expirar"
+      ]
+    ]
+  },
+  {
+    "id": "fn_expirar",
+    "type": "function",
+    "z": "aba_fechadura",
+    "name": "Expirar comandos sem resposta (90 s)",
+    "func": "const s = global.get('servico');\ntry {\n    const n = await s.expirarComandos();\n    if (n > 0) node.log(n + ' comando(s) expirado(s)');\n} catch (e) { node.error('falha ao expirar comandos: ' + e.message); }\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 700,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "inj_limpar",
+    "type": "inject",
+    "z": "aba_fechadura",
+    "name": "uma vez por dia",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "00 03 * * *",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 760,
+    "wires": [
+      [
+        "fn_limpar"
+      ]
+    ]
+  },
+  {
+    "id": "fn_limpar",
+    "type": "function",
+    "z": "aba_fechadura",
+    "name": "Apagar telemetria com mais de 30 dias",
+    "func": "const s = global.get('servico');\ntry {\n    const n = await s.limparTelemetria();\n    node.log(n + ' linha(s) de telemetria apagada(s)');\n} catch (e) { node.error('falha ao limpar a telemetria: ' + e.message); }\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 760,
+    "wires": [
+      []
+    ]
+  }
+]

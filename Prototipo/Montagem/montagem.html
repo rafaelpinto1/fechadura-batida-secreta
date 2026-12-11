@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montagem da fechadura, passo a passo</title>
+<style>
+  body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:#f4f4f2;color:#111}
+  header{background:#1f2937;color:#fff;padding:14px 20px}
+  h1{font-size:21px;margin:0}
+  header p{margin:4px 0 0;font-size:15px;color:#d1d5db}
+  nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#e5e7eb;position:sticky;top:0;z-index:5}
+  nav button{font-size:16px;padding:10px 14px;border:2px solid #374151;background:#fff;border-radius:8px;cursor:pointer}
+  nav button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+  main{max-width:1000px;margin:0 auto;padding:10px 20px 70px}
+  h2{font-size:24px;margin:14px 0 6px}
+  .box{background:#fff;border-radius:10px;padding:10px 20px;margin:12px 0;box-shadow:0 1px 3px #0003}
+  .alerta{background:#fef2f2;border-left:7px solid #dc2626}
+  .ok{background:#f0fdf4;border-left:7px solid #16a34a}
+  .dica{background:#eff6ff;border-left:7px solid #2563eb}
+  li{margin:9px 0;font-size:19px;line-height:1.45}
+  p{font-size:19px;line-height:1.45}
+  svg{width:100%;height:auto;background:#fff;border-radius:10px;box-shadow:0 1px 3px #0003;margin:8px 0}
+  .navb{display:flex;justify-content:space-between;margin-top:18px}
+  .navb button{font-size:19px;padding:13px 22px;border-radius:8px;border:0;background:#2563eb;color:#fff;cursor:pointer}
+  .navb button.sec{background:#6b7280}
+  table{border-collapse:collapse;width:100%;font-size:18px;margin:8px 0}
+  td,th{border:1px solid #d1d5db;padding:9px 11px;text-align:left}
+  th{background:#f3f4f6}
+  .dot{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;margin-right:7px;border:1px solid #0007}
+  .faixa{display:inline-block;width:14px;height:26px;vertical-align:middle;margin:0 2px;border:1px solid #0005}
+</style>
+</head>
+<body>
+<header>
+  <h1>Montagem da fechadura: passo a passo</h1>
+  <p>Um passo de cada vez. Só passe para o próximo quando o atual estiver pronto. O cabo USB fica <b>desligado</b> até o último passo.</p>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+/* ---------- dados ---------- */
+const FORA=['3V3','3V3','GND','GPIO1','GPIO2','GPIO3','GPIO4','GPIO5','GPIO20','GPIO32','GPIO33','I2C SDA','I2C SCL'];
+const DENTRO=['5V','5V','GND','vazio','GPIO47','GPIO46','GPIO45','GND','3V3','C6 RX','C6 TX','C6 IO9','C6 PU'];
+const FIO={
+  sL:{linha:'fora',n:7,cor:'#f59e0b',txt:'jumper LARANJA',alt:62},
+  sV:{linha:'dentro',n:1,cor:'#dc2626',txt:'jumper VERMELHO',alt:78},
+  sM:{linha:'dentro',n:3,cor:'#7c4a1e',txt:'jumper MARROM',alt:128},
+  bS:{linha:'fora',n:9,cor:'#2563eb',txt:'jumper AZUL',alt:112},
+  bG:{linha:'dentro',n:8,cor:'#111827',txt:'jumper PRETO',alt:78}
+};
+const YF=190, YD=245, XP=n=>780-(n-1)*55;
+
+function corPino(nome){
+  if(nome==='GND')return '#111827';
+  if(nome==='5V')return '#dc2626';
+  if(nome==='3V3')return '#db2777';
+  if(nome.startsWith('GPIO'))return '#15803d';
+  return '#6b7280';
+}
+
+/* ---------- desenho da placa (conector de pinos) ---------- */
+function svgPlaca(fios,marcaPino1){
+  let s='<svg viewBox="0 0 920 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conector de pinos da placa">';
+  // placa
+  s+='<rect x="20" y="115" width="880" height="425" rx="14" fill="#1f2937"/>';
+  s+='<text x="40" y="145" fill="#9ca3af" font-size="15">BORDA DE CIMA DA PLACA</text>';
+  // botoes
+  s+='<rect x="858" y="170" width="38" height="24" rx="4" fill="#d1d5db"/><rect x="858" y="215" width="38" height="24" rx="4" fill="#d1d5db"/>';
+  s+='<text x="877" y="262" fill="#e5e7eb" font-size="14" text-anchor="middle">2 botões</text>';
+  // chip
+  s+='<rect x="230" y="395" width="470" height="115" rx="8" fill="#4b5563"/><text x="465" y="445" fill="#fff" font-size="20" text-anchor="middle" font-weight="bold">CHIP GRANDE</text><text x="465" y="473" fill="#e5e7eb" font-size="15" text-anchor="middle">(ESP32-P4)</text>';
+  // rotulos de fileira
+  s+='<text x="60" y="'+(YF+5)+'" fill="#fbbf24" font-size="17" font-weight="bold" text-anchor="middle">FORA</text>';
+  s+='<text x="60" y="'+(YD+5)+'" fill="#fbbf24" font-size="17" font-weight="bold" text-anchor="middle">DENTRO</text>';
+  // fios (por baixo dos nomes)
+  Object.values(fios).forEach(f=>{
+    const x=XP(f.n);
+    if(f.linha==='fora'){
+      s+='<line x1="'+x+'" y1="'+YF+'" x2="'+x+'" y2="'+(YF-f.alt)+'" stroke="'+f.cor+'" stroke-width="7" stroke-linecap="round"/>';
+    }else{
+      s+='<line x1="'+x+'" y1="'+YD+'" x2="'+x+'" y2="'+(YD+f.alt)+'" stroke="'+f.cor+'" stroke-width="7" stroke-linecap="round"/>';
+    }
+  });
+  // pinos
+  [['fora',FORA,YF],['dentro',DENTRO,YD]].forEach(([lin,nomes,y])=>{
+    nomes.forEach((nome,i)=>{
+      const n=i+1,x=XP(n);
+      const f=Object.values(fios).find(q=>q.linha===lin&&q.n===n);
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+(f?19:16)+'" fill="'+(f?f.cor:'#6b7280')+'" stroke="'+(f?'#fff':'#9ca3af')+'" stroke-width="'+(f?4:1)+'"/>';
+      s+='<text x="'+x+'" y="'+(y+5)+'" fill="#fff" font-size="15" font-weight="bold" text-anchor="middle">'+n+'</text>';
+      const yn=lin==='fora'?y-24:y+34;
+      s+='<text x="'+x+'" y="'+yn+'" fill="#e5e7eb" font-size="12" text-anchor="middle" stroke="#1f2937" stroke-width="3" paint-order="stroke">'+nome+'</text>';
+    });
+  });
+  // rotulos dos fios
+  Object.values(fios).forEach(f=>{
+    const x=XP(f.n);
+    const y=f.linha==='fora'?YF-f.alt-8:YD+f.alt+20;
+    const larg=f.txt.length*8.2+16;
+    const yy=f.linha==='fora'?f.yt:YD+f.alt+8;
+    s+='<rect x="'+(x-larg/2)+'" y="'+(f.linha==='fora'?YF-f.alt-30:YD+f.alt+6)+'" width="'+larg+'" height="26" rx="5" fill="'+f.cor+'"/>';
+    s+='<text x="'+x+'" y="'+(f.linha==='fora'?YF-f.alt-12:YD+f.alt+24)+'" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">'+f.txt+'</text>';
+  });
+  if(marcaPino1){
+    s+='<circle cx="'+XP(1)+'" cy="'+YF+'" r="26" fill="none" stroke="#fde047" stroke-width="5"/>';
+    s+='<circle cx="'+XP(1)+'" cy="'+YD+'" r="26" fill="none" stroke="#fde047" stroke-width="5"/>';
+    s+='<text x="'+(XP(1)-25)+'" y="108" fill="#ca8a04" font-size="22" font-weight="bold" text-anchor="end">PINO 1 = ponta dos 2 botões →</text>';
+  }
+  s+='<text x="460" y="548" fill="#9ca3af" font-size="14" text-anchor="middle">(as 3 portas USB-C ficam mais embaixo, fora do desenho)</text>';
+  s+='</svg>';
+  return s;
+}
+
+/* ---------- desenho da protoboard ---------- */
+function svgProto(etapa){
+  const cols=['a','b','c','d','e'],XC=i=>190+i*52,YR=r=>90+(r-1)*36;
+  let s='<svg viewBox="0 0 920 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Protoboard">';
+  s+='<rect x="95" y="40" width="330" height="500" rx="10" fill="#e5e7eb" stroke="#9ca3af"/>';
+  s+='<text x="260" y="30" font-size="15" text-anchor="middle" fill="#374151">protoboard (só o lado esquerdo: letras a, b, c, d, e)</text>';
+  cols.forEach((c,i)=>s+='<text x="'+XC(i)+'" y="68" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">'+c+'</text>');
+  const bandas={5:'#fef08a',8:'#bbf7d0',10:'#bfdbfe'};
+  for(let r=1;r<=13;r++){
+    if(bandas[r]&&etapa>=3)s+='<rect x="'+(XC(0)-22)+'" y="'+(YR(r)-15)+'" width="'+(XC(4)-XC(0)+44)+'" height="30" rx="8" fill="'+bandas[r]+'"/>';
+    s+='<text x="125" y="'+(YR(r)+6)+'" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">'+r+'</text>';
+    cols.forEach((c,i)=>s+='<circle cx="'+XC(i)+'" cy="'+YR(r)+'" r="6" fill="#374151"/>');
+  }
+  if(etapa>=3){
+    // buzzer
+    s+='<circle cx="'+XC(1)+'" cy="'+((YR(5)+YR(8))/2)+'" r="62" fill="#111" fill-opacity="0.88"/>';
+    s+='<text x="'+XC(1)+'" y="'+((YR(5)+YR(8))/2-2)+'" fill="#fff" font-size="17" font-weight="bold" text-anchor="middle">BUZZER</text>';
+    s+='<text x="'+XC(1)+'" y="'+((YR(5)+YR(8))/2+18)+'" fill="#d1d5db" font-size="12" text-anchor="middle">(visto de cima)</text>';
+    [5,8].forEach(r=>{s+='<circle cx="'+XC(0)+'" cy="'+YR(r)+'" r="9" fill="none" stroke="#dc2626" stroke-width="4"/>';});
+    s+='<text x="'+(XC(0)-16)+'" y="'+(YR(5)-14)+'" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="end">perna</text>';
+    // resistor
+    const xr=XC(2);
+    s+='<line x1="'+xr+'" y1="'+YR(5)+'" x2="'+xr+'" y2="'+(YR(10))+'" stroke="#6b7280" stroke-width="4"/>';
+    s+='<rect x="'+(xr-13)+'" y="'+(YR(6)+4)+'" width="26" height="'+(YR(9)-YR(6)-8)+'" rx="8" fill="#e7c98a" stroke="#8a6d2f"/>';
+    const yb=YR(6)+14, cores=['#facc15','#7c3aed','#dc2626','#b8860b'];
+    cores.forEach((c,i)=>s+='<rect x="'+(xr-13)+'" y="'+(yb+i*13)+'" width="26" height="6" fill="'+c+'"/>');
+    const xl=XC(4)+34;
+    s+='<text x="'+xl+'" y="'+(YR(6)+8)+'" font-size="16" fill="#111" font-weight="bold">◄ resistor 4,7 kΩ</text>';
+    s+='<text x="'+xl+'" y="'+(YR(6)+27)+'" font-size="13" fill="#111">(amarelo, violeta,</text>';
+    s+='<text x="'+xl+'" y="'+(YR(6)+43)+'" font-size="13" fill="#111">vermelho, dourado)</text>';
+  }
+  if(etapa>=4){
+    // jumper preto (fila 8, e) e azul (fila 10, e)
+    s+='<path d="M'+XC(4)+' '+YR(8)+' C 470 '+YR(8)+' 480 '+YR(8)+' 560 '+YR(8)+'" stroke="#111827" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    s+='<path d="M'+XC(4)+' '+YR(10)+' C 470 '+YR(10)+' 480 '+YR(10)+' 560 '+YR(10)+'" stroke="#2563eb" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    s+='<text x="575" y="'+(YR(8)-2)+'" font-size="16" font-weight="bold" fill="#374151">jumper PRETO: ponta fêmea vai</text>';
+    s+='<text x="575" y="'+(YR(8)+18)+'" font-size="16" font-weight="bold" fill="#374151">na placa, DENTRO, pino 8 (GND)</text>';
+    s+='<text x="575" y="'+(YR(10)+10)+'" font-size="16" font-weight="bold" fill="#1d4ed8">jumper AZUL: ponta fêmea vai</text>';
+    s+='<text x="575" y="'+(YR(10)+30)+'" font-size="16" font-weight="bold" fill="#1d4ed8">na placa, FORA, pino 9 (GPIO20)</text>';
+  }
+  if(etapa>=3){
+    s+='<text x="'+(XC(4)+34)+'" y="'+(YR(5)+6)+'" font-size="14" fill="#713f12" font-weight="bold">fila 5</text>';
+  }
+  s+='</svg>';
+  return s;
+}
+
+/* ---------- passos ---------- */
+/* caixinhas de marcar (guardam o que voce marcou neste computador) */
+let SALVO={};try{SALVO=JSON.parse(localStorage.getItem('montagem_marcas')||'{}');}catch(e){}
+function marca(id,on){SALVO[id]=on;try{localStorage.setItem('montagem_marcas',JSON.stringify(SALVO));}catch(e){}}
+function cb(id,html){return '<li style="list-style:none;margin-left:-22px"><label style="cursor:pointer"><input type="checkbox" style="width:22px;height:22px;vertical-align:middle;margin-right:10px" '+(SALVO[id]?'checked':'')+' onchange="marca(\''+id+'\',this.checked)">'+html+'</label></li>';}
+function chip(cor,nome){return '<span style="display:inline-block;padding:2px 12px;border-radius:14px;color:#fff;font-weight:bold;background:'+cor+'">'+nome+'</span>';}
+const C={marrom:chip('#7c4a1e','MARROM'),verm:chip('#dc2626','VERMELHO'),lar:chip('#f59e0b','LARANJA'),pre:chip('#111827','PRETO'),azul:chip('#2563eb','AZUL')};
+
+const PASSOS=[
+{t:'Lista simples',h:()=>`
+<h2>Lista simples: cada fio, com a cor</h2>
+<div class="box alerta"><p><b>Antes de tudo:</b> cabo USB <b>desligado</b>. Placa na mesa com os pinos de metal <b>em cima</b> e as portas USB-C <b>embaixo</b>. As duas fileiras de pinos são: <b>fileira de cima</b> (a mais perto da borda) e <b>fileira de baixo</b> (a mais perto do chip). <b>Conte sempre da direita para a esquerda</b>: o pino 1 é o do canto direito, perto dos 2 botõezinhos.</p>
+<p>Cada jumper tem uma ponta com <b>pino fino</b> (macho) e outra com <b>furinho</b> (fêmea).</p></div>
+
+<h2>Parte A: servo (3 fios)</h2>
+<div class="box"><ol style="padding-left:22px">
+${cb('a1','Jumper '+C.marrom+': ponta <b>macho</b> no furinho do <b>fio marrom</b> do servo. Ponta <b>fêmea</b> na <b>fileira de baixo, 3º pino</b>.')}
+${cb('a2','Jumper '+C.verm+': ponta <b>macho</b> no furinho do <b>fio vermelho</b> do servo. Ponta <b>fêmea</b> na <b>fileira de baixo, 1º pino</b> (o do canto direito).')}
+${cb('a3','Jumper '+C.lar+': ponta <b>macho</b> no furinho do <b>fio laranja</b> do servo. Ponta <b>fêmea</b> na <b>fileira de cima, 7º pino</b>.')}
+</ol></div>
+<div class="box dica"><p>Terminou a Parte A? <b>Tire uma foto e me mande</b> antes de seguir.</p></div>
+
+<h2>Parte B: protoboard (buzzer e resistor)</h2>
+<div class="box"><p>Use só as <b>5 colunas da esquerda</b>, as de letras <b>a, b, c, d, e</b>, com os números 1 a 30 do lado esquerdo.</p><ol style="padding-left:22px">
+${cb('b4','<b>Buzzer:</b> uma perna no furo <b>fila 5, coluna a</b>. A outra perna no furo <b>fila 8, coluna a</b>. Tanto faz qual perna vai em qual.')}
+${cb('b5','<b>Resistor</b> (amarelo, violeta, vermelho, dourado): uma ponta no furo <b>fila 5, coluna c</b>. A outra ponta no furo <b>fila 10, coluna c</b>.')}
+</ol></div>
+
+<h2>Parte C: ligar a protoboard na placa (2 jumpers)</h2>
+<div class="box"><ol style="padding-left:22px">
+${cb('c6','Jumper '+C.pre+': ponta <b>macho</b> no furo <b>fila 8, coluna e</b>. Ponta <b>fêmea</b> na <b>fileira de baixo, 8º pino</b>.')}
+${cb('c7','Jumper '+C.azul+': ponta <b>macho</b> no furo <b>fila 10, coluna e</b>. Ponta <b>fêmea</b> na <b>fileira de cima, 9º pino</b>.')}
+</ol></div>
+
+<h2>Resumo numa olhada</h2>
+<div class="box"><table>
+<tr><th>Jumper</th><th>Ponta macho</th><th>Ponta fêmea (na placa)</th></tr>
+<tr><td>${C.marrom}</td><td>fio marrom do servo</td><td>baixo, 3º</td></tr>
+<tr><td>${C.verm}</td><td>fio vermelho do servo</td><td>baixo, 1º</td></tr>
+<tr><td>${C.lar}</td><td>fio laranja do servo</td><td>cima, 7º</td></tr>
+<tr><td>${C.pre}</td><td>protoboard fila 8, coluna e</td><td>baixo, 8º</td></tr>
+<tr><td>${C.azul}</td><td>protoboard fila 10, coluna e</td><td>cima, 9º</td></tr>
+</table></div>
+<div class="box alerta"><p><b>Cuidado com o ${C.pre}:</b> o pino ao lado dele (o 9º de baixo) é outra coisa. Conte de novo da direita: 1, 2, 3, 4, 5, 6, 7, <b>8</b>.</p></div>
+<div class="box ok"><ol style="padding-left:22px">
+${cb('f1','Nenhuma perna de metal encosta em outra.')}
+${cb('f2','Só agora: cabo USB na porta <b>USB1</b> (a da esquerda) e no computador.')}
+${cb('f3','Se algo esquentar, reiniciar ou fizer barulho estranho, <b>tire o USB na hora</b> e me avise.')}
+</ol></div>
+<div class="box dica"><p>Quer ver o desenho de algum passo? Use os botões <b>1. A placa</b> a <b>5. Conferir</b> lá em cima.</p></div>`},
+{t:'0. Material',h:()=>`
+<h2>0. Separe o material</h2>
+<div class="box"><table>
+<tr><th>Peça</th><th>Como reconhecer</th></tr>
+<tr><td>Placa</td><td>a placa preta grande com o chip prateado escrito <b>JC-ESP32P4-M3</b></td></tr>
+<tr><td>Servo</td><td>caixinha azul com 3 fios (laranja, vermelho, marrom) e um plugue preto de 3 furinhos</td></tr>
+<tr><td>Buzzer</td><td>cilindro preto pequeno com 2 pernas de metal</td></tr>
+<tr><td>Resistor</td><td>peça bege com 4 listras de cor. Pegue <b>UM</b> com as listras:
+  <span class="faixa" style="background:#facc15"></span><span class="faixa" style="background:#7c3aed"></span><span class="faixa" style="background:#dc2626"></span><span class="faixa" style="background:#b8860b"></span>
+  amarelo, violeta (roxo), vermelho, dourado. Isso é <b>4,7 kΩ</b>.</td></tr>
+<tr><td>Protoboard</td><td>a placa branca cheia de furinhos, com números de 1 a 30 e letras a b c d e</td></tr>
+<tr><td>Jumpers</td><td>fios coloridos com um <b>pino fino</b> (macho) numa ponta e um <b>furinho</b> (fêmea) na outra. Precisa de <b>5</b>.</td></tr>
+<tr><td>Cabo USB</td><td>fica <b>fora da placa</b> por enquanto</td></tr>
+</table></div>
+<div class="box dica"><p><b>Não vamos usar agora:</b> os 3 LEDs. Eles ficam guardados.</p>
+<p>Se você não achar um resistor com amarelo-violeta-vermelho, <b>pare aqui</b> e me mande uma foto de perto dos resistores. Eu leio a cor com você.</p></div>`},
+{t:'1. A placa',h:()=>`
+<h2>1. Ponha a placa na posição certa</h2>
+<div class="box"><ol>
+<li>Cabo USB <b>desligado</b>.</li>
+<li>Deixe a placa na mesa com as <b>fileiras de pinos de metal em cima</b> e as <b>3 portas USB-C embaixo</b>.</li>
+<li>No canto de cima à direita ficam <b>2 botõezinhos</b>. O lado deles é o começo da contagem.</li>
+<li>Os pinos são 2 fileiras de 13. <b>FORA</b> é a fileira mais perto da borda de cima. <b>DENTRO</b> é a fileira mais perto do chip grande.</li>
+<li>Conte sempre <b>da direita para a esquerda</b>: o pino 1 é o do lado dos botões.</li></ol></div>`+svgPlaca({},true)+`
+<div class="box dica"><p>Os números no desenho são os mesmos que você vai contar na placa de verdade. Tudo que eu falar de agora em diante usa essa contagem.</p></div>`},
+{t:'2. Servo',h:()=>`
+<h2>2. Ligue o servo (3 fios)</h2>
+<div class="box"><ol>
+<li>Pegue <b>3 jumpers</b>. Prefira cores parecidas com as do servo: um <b>preto ou marrom</b>, um <b>vermelho</b> e um <b>laranja ou amarelo</b>.</li>
+<li>No plugue preto do servo, encaixe a <b>ponta fina (macho)</b> de um jumper em cada furinho. O furinho do <b>fio marrom</b> leva o jumper escuro, o do <b>fio vermelho</b> leva o vermelho e o do <b>fio laranja</b> leva o laranja.</li>
+<li>Agora as <b>pontas fêmea</b> (de furinho) vão nos pinos da placa, como no desenho abaixo.</li></ol></div>`+svgPlaca({sL:FIO.sL,sV:FIO.sV,sM:FIO.sM},false)+`
+<div class="box"><table>
+<tr><th>Fio do servo</th><th>Vai no pino</th></tr>
+<tr><td><span class="dot" style="background:#f59e0b"></span>laranja (sinal)</td><td>FORA, número <b>7</b> (GPIO4)</td></tr>
+<tr><td><span class="dot" style="background:#ef4444"></span>vermelho (energia)</td><td>DENTRO, número <b>1</b> (5V)</td></tr>
+<tr><td><span class="dot" style="background:#7c4a1e"></span>marrom (terra)</td><td>DENTRO, número <b>3</b> (GND)</td></tr></table></div>
+<div class="box alerta"><p><b>Cuidado:</b> o vermelho (5 V) <b>nunca</b> pode ir num pino de GPIO nem no do sinal. Confira duas vezes antes de seguir.</p></div>`},
+{t:'3. Buzzer',h:()=>`
+<h2>3. Monte o buzzer e o resistor na protoboard</h2>
+<div class="box"><ol>
+<li>Cada <b>fila numerada</b> tem 5 furinhos (a, b, c, d, e) que são <b>ligados entre si</b>. É como se fosse um fio só.</li>
+<li><b>Buzzer:</b> espete as 2 pernas na <b>coluna a</b>, uma na <b>fila 5</b> e a outra na <b>fila 8</b>. Elas ficam 3 furinhos separadas.</li>
+<li><b>Resistor:</b> espete uma ponta na <b>fila 5, coluna c</b> e a outra na <b>fila 10, coluna c</b>. Pode dobrar as pontas para caber. O corpo bege não pode encostar em nada.</li></ol></div>`+svgProto(3)+`
+<div class="box dica"><p>Resultado: a perna do buzzer da fila 5 passa pelo resistor e sai na fila 10. A outra perna do buzzer fica sozinha na fila 8.</p></div>`},
+{t:'4. Fios',h:()=>`
+<h2>4. Ligue a protoboard na placa (2 jumpers)</h2>
+<div class="box"><ol>
+<li><b>Jumper PRETO</b>: ponta macho na <b>fila 8, coluna e</b>. Ponta fêmea na placa, <b>DENTRO, número 8</b> (GND).</li>
+<li><b>Jumper AZUL</b>: ponta macho na <b>fila 10, coluna e</b>. Ponta fêmea na placa, <b>FORA, número 9</b> (GPIO20).</li></ol></div>`+svgProto(4)+svgPlaca({sL:FIO.sL,sV:FIO.sV,sM:FIO.sM,bS:FIO.bS,bG:FIO.bG},false)+`
+<div class="box alerta"><p><b>Atenção no pino 8 de DENTRO:</b> o pino 9 de DENTRO, logo ao lado, é 3,3 V. Se o jumper preto for no 9 em vez do 8, nada queima, mas o teste não funciona. Conte de novo a partir do lado dos botões: 1, 2, 3, 4, 5, 6, 7, <b>8</b>.</p></div>`},
+{t:'5. Conferir',h:()=>`
+<h2>5. Confira tudo e ligue o USB</h2>
+<div class="box"><table>
+<tr><th>De onde</th><th>Para onde</th><th>Feito?</th></tr>
+<tr><td><span class="dot" style="background:#f59e0b"></span>servo laranja</td><td>FORA 7</td><td>☐</td></tr>
+<tr><td><span class="dot" style="background:#ef4444"></span>servo vermelho</td><td>DENTRO 1</td><td>☐</td></tr>
+<tr><td><span class="dot" style="background:#7c4a1e"></span>servo marrom</td><td>DENTRO 3</td><td>☐</td></tr>
+<tr><td>buzzer, perna da fila 5</td><td>resistor (fila 5 até fila 10)</td><td>☐</td></tr>
+<tr><td><span class="dot" style="background:#2563eb"></span>jumper azul (fila 10)</td><td>FORA 9</td><td>☐</td></tr>
+<tr><td><span class="dot" style="background:#111827"></span>jumper preto (fila 8, perna do buzzer)</td><td>DENTRO 8</td><td>☐</td></tr>
+</table></div>`+svgPlaca({sL:FIO.sL,sV:FIO.sV,sM:FIO.sM,bS:FIO.bS,bG:FIO.bG},false)+`
+<div class="box ok"><ol>
+<li>Confira que <b>nenhuma perna de metal encosta em outra</b>.</li>
+<li>Só agora ligue o <b>cabo USB na porta USB1</b> (a da esquerda) e no computador.</li>
+<li>Se o servo ou a placa se comportar de um jeito estranho (reiniciar, esquentar), <b>desligue o USB na hora</b>.</li>
+<li>Me avise: aí eu leio o buzzer e depois grava o teste do servo.</li></ol></div>`}
+];
+
+/* ---------- navegação ---------- */
+let atual=0;
+function render(){
+  document.getElementById('nav').innerHTML=PASSOS.map((p,i)=>'<button class="'+(i===atual?'on':'')+'" onclick="ir('+i+')">'+p.t+'</button>').join('');
+  document.getElementById('main').innerHTML=PASSOS[atual].h()+
+    '<div class="navb"><button class="sec" onclick="ir('+Math.max(0,atual-1)+')">← Voltar</button>'+
+    (atual<PASSOS.length-1?'<button onclick="ir('+(atual+1)+')">Próximo passo →</button>':'<span></span>')+'</div>';
+  window.scrollTo(0,0);
+}
+function ir(i){atual=i;render();}
+render();
+</script>
+</body>
+</html>

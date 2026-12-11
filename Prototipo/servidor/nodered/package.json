@@ -1,0 +1,14 @@
+{
+  "name": "fechadura-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node-RED da fechadura por batida secreta (uso sem Docker: npm install)",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "node node_modules/node-red/red.js --settings settings.js --userDir ."
+  },
+  "dependencies": {
+    "node-red": "^4.1.18",
+    "pg": "^8.23.1"
+  }
+}

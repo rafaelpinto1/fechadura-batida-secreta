@@ -1,0 +1,137 @@
+0 2016 Secur. Commun. Networks 120 | Introducing touchstroke: keystroke-based authentication system for smartphones | M3
+1 2016 IEEE Transactions on Informa 106 | Performance Analysis of Touch-Interaction Behavior for Active Smartphone Authentication | M3
+2 2017 Conference on Computer and C 95 | VibWrite: Towards Finger-input Authentication on Ubiquitous Surfaces via Physical Vibration | M1
+3 2015 IEEE Conference on Computer  71 | Your song your way: Rhythm-based two-factor authentication for multi-touch mobile devices | M3
+4 2016 Ubiquitous Computing 61 | Touch-and-guard: secure pairing through hand resonance | M1
+5 2025 Angewandte Chemie 56 | Unlocking High-Performance Four-Electron Zinc-Iodine Batteries through Halogen Bonding Inversion and Non-Identical-Frequency Molecular Vibrations. | M1
+6 2017 International Conference on  34 | Thumprint: Socially-Inclusive Local Group Authentication Through Shared Secret Knocks | M3
+7 2024 Advanced Functional Material 31 | Unlocking the Rhythmic Power of Bacterial Cellulose: A Comprehensive Review on Green Energy Harvesting and Sustainable Applications | M3
+8 2016  30 | Keystroke Dynamics for User Authentication and Identification by using Typing Rhythm | M3
+9 2024 IEEE Transactions on Mobile  25 | HandKey: Knocking-Triggered Robust Vibration Signature for Keyless Unlocking | M1,M3
+10 2023 The Physics of Fluids 23 | Investigations on lock-in vortex-induced vibration of an airfoil at a high angle of attack based on detached eddy simulation | M1
+11 2022 IEEE Internet of Things Jour 23 | SmartEar: Rhythm-Based Tap Authentication Using Earphone in Information-Centric Wireless Sensor Network | M1,M3
+12 2020 IEEE Conference on Computer  23 | RF-Rhythm: Secure and Usable Two-Factor RFID Authentication | M3
+13 2024 International Journal of Mol 23 | Unlocking Nature?s Rhythms: Insights into Secondary Metabolite Modulation by the Circadian Clock | M3
+14 2018  22 | RFID and Finger Print Based Dual Security System: A Robust Secured Control to Access Through Door Lock Operation | M3
+15 2021 ACM Asia Conference on Compu 19 | EchoVib: Exploring Voice Authentication via Unique Non-Linear Vibrations of Short Replayed Speech | M1
+16 2021 ACM/IEEE International Confe 18 | Notification privacy protection via unobtrusive gripping hand verification using media sounds | M1
+17 2016  18 | A Survey of behavioral authentication using keystroke dynamics: Touch screens and mobile devices | M3
+18 2016 International Conference on  17 | A continuous fusion authentication for Android based on keystroke dynamics and touch gesture | M1
+19 2023 IEEE Internet of Things Jour 17 | Data-Augmentation-Enabled Continuous User Authentication via Passive Vibration Response | M1
+20 2017 Journal of Network and Compu 17 | Towards port-knocking authentication methods for mobile cloud computing | M3
+21 2023 IEEE Internet of Things Jour 16 | Pistis: Replay Attack and Liveness Detection for Gait-Based User Authentication System on Wearable Devices Using Vibration | M1
+22 2021  16 | Lock-in phenomenon of tip clearance flow and its influence on aerodynamic damping under specified vibration on an axial transonic compressor rotor | M1
+23 2024 IEEE Internet of Things Jour 15 | BudsAuth: Toward Gesture-Wise Continuous User Authentication Through Earbuds Vibration Sensing | M1
+24 2025 Journal of chromatography. B 13 | Machine learning and chemometric methods for high-throughput authentication of 53 Root and Rhizome Chinese Herbal using ATR-FTIR fingerprints. | M1
+25 2021 Proceedings of the Instituti 12 | Numerical investigations on non-synchronous vibration and frequency lock-in of low-pressure steam turbine last stage | M1
+26 2018  12 | Security System Based on Knock-Pattern Using Arduino and GSM Communication | M1,M3
+27 2020 Electronics 12 | Robustness of Rhythmic-Based Dynamic Hand Gesture with Surface Electromyography (sEMG) for Authentication | M3
+28 2021 IEEE Transactions on Mobile  11 | Enabling Finger-Touch-Based Mobile User Authentication via Physical Vibrations on IoT Devices | M1
+29 2017 International Carnahan Confe 10 | Exploring a statistical method for touchscreen swipe biometrics | M3
+30 2023 IEEE/ACM Transactions on Net 10 | Rhythmic RFID Authentication | M3
+31 2020 SOUPS @ USENIX Security Symp 10 | Knock, Knock. Who's There? On the Security of LG's Knock Codes | M3
+32 2020 Jurnal ICT : Information Com 9 | Implementasi Keamanan Jaringan Menggunakan Metode Port Blocking dan Port Knocking Pada Mikrotik RB-941 | M3
+33 2015 Ubiquitous Computing 8 | Knock x knock: the design and evaluation of a unified authentication management system | M1,M3
+34 2022 Asia-Pacific Conference on C 7 | P4-sKnock: A Two Level Host Authentication and Access Control Mechanism in P4 based SDN | M3
+35 2021 Jurnal Komputer, Informasi d 7 | Implementation of a Network Security System Using the Simple Port Knocking Method on a Mikrotik-Based Router | M3
+36 2015 Cryptology and Network Secur 7 | Bad Sounds Good Sounds: Attacking and Defending Tap-Based Rhythmic Passwords Using Acoustic Signals | M3
+37 2018  7 | An Efficient Score level Multimodal Biometric System using ECG and Fingerprint | M3
+38 2023 Manufacturing Letters 6 | Systems and methods for authenticating manufacturing Machines through an unobservable fingerprinting system | M1
+39 2021 Wireless Communications and  6 | Analyzing the Effectiveness of Touch Keystroke Dynamic Authentication for the Arabic Language | M3
+40 2017 International Conference on  6 | Keystroke biometric system for touch screen text input on android devices optimization of equal error rate based on medians vector proximity | M3
+41 2018 CHI Extended Abstracts 6 | Identifying Everyday Objects with a Smartphone Knock | M3
+42 2018 IEEE Access 5 | Behavior Rhythm: A New Model for Behavior Visualization and Its Application in System Security Management | M1
+43 2017 International Conference on  5 | A study on the P.H.A.S (Piezoelectric energy Harvesting based Access control System) using motor vibration | M1
+44 2023 2023 5th International Confe 5 | Adding Knock Code Technology as a Third Authentication Element to a Global Two-factor Authentication System | M3
+45 2020 IEEE International Conferenc 5 | Woodpecker: Secret Back-of-Device Tap Rhythms to Authenticate Mobile Users | M3
+46 2025 IEEE Transactions on Mobile  4 | TaPIN: Reinforcing PIN Authentication on Smartphones With Tap Biometrics | M1
+47 2021 Italian National Conference  4 | Smartwatch User Authentication by Sensing Tapping Rhythms and Using One-Class DBSCAN | M3
+48 2020 Journal of Physics, Conferen 4 | Network Security Applications Using the Port Knocking Method | M3
+49 2023 Annual Conference of the IEE 4 | Knock-to-Enter Authentication: A Rhythm-Based Smartphone Authentication Mechanism | M3
+50 2019 Malaysian Journal of Compute 4 | AN IMPROVED PORT KNOCKING AUTHENTICATION FRAMEWORK FOR MOBILE CLOUD COMPUTING | M3
+51 2024 International Journal of Amb 4 | Unlocking the potential of novel ternary non-edible seed oil biodiesel: impact on diesel engine knock intensity, performance, combustion, and emissions | M3
+52 2025 npj Mental Health Research 4 | Unlocking deep relaxation: the power of rhythmic breathing on brain rhythms | M3
+53 2016 IEEE International Conferenc 3 | Locking mechanism based on flat, overlapping belt, and ultrasonic vibration | M1
+54 2020 Information and Communicatio 3 | VibAuth: Enabling Accurate, Usable, and Deployable User Authentication by Leveraging Vibration | M1
+55 2022 Wireless Communications and  3 | C-Lock: Local Network Resilient Port Knocking System Based on TOTP | M1
+56 2015 Network and Distributed Syst 3 | Knock Yourself Out: Secure Authentication with Short Re-Usable Passwords | M3
+57 2021 Pacing and clinical electrop 3 | The missing link: Unlocking the power of cardiac rhythm monitoring device based QT interval detection | M3
+58 2017  3 | A Two Factor Authentication System for Touchscreen Mobile Devices Using Static Keystroke Dynamics and Password | M3
+59 2017 International Conference on  2 | Knock Knock to Unlock: A Human-centered Novel Authentication Method for Secure System Fluidity | M1,M3
+60 2026 IEEE Internet of Things Jour 2 | DMPF-CADA: A Confidence-Driven Adaptive Device Authentication With Dual-Modal Physical Fingerprints in Cloud?Edge IIoT | M1
+61 2024 International Symposium on W 2 | Knocking out Security Risks of Smart Video Doorbell Cameras | M1,M3
+62 2024 Diabetes 2 | 2089-LB: An Adult Clock Component Links Circadian Rhythms to Pancreatic ?-Cell Maturation | M3
+63 2018  2 | IMPLEMENTASI AUTHENTICATION SYSTEM PADA PORT KNOCKING UBUNTU SERVER MENGGUNAKAN KNOCKD DAN PYTHON | M3
+64 2021 IJCI. International Journal  2 | Enhanced User Authentication Based on Dynamic Port Knocking Technique | M3
+65 2018 Register: Jurnal Ilmiah Tekn 2 | Secure random port list generator pada mekanisme autentikasi dengan menggunakan Port Knocking dan Secure Socket Layer | M3
+66 2018 Collection Information techn 2 | Analysis of stability of the user?s keyboard handwriting characteristics in the biometric authentication systems | M3
+67 2016 Journal of Supercomputing 2 | A rhythm-based access control system for secure wellness services | M3
+68 2019 Balkan Journal of Electrical 1 | Unlock A Device with Pressure and Rhythm Based Password | M1,M3
+69 2017 International Conference on  1 | Empirical Evaluation of Rhythm-Based Authentication Method for Mobile Devices | M1,M3
+70 2015 International Conference on  1 | Proposal of Rhythm Authentication Method Using Users Classification by Self-Organizing Map | M1,M3
+71 2025 2025 International Conferenc 1 | Knock Detecting Door Unlock System using IOT | M1,M3
+72 2026 IEEE Conference on Computer  1 | EarAuth: Towards Practical Cardiac Vibration Authentication on COTS Wireless Earbuds | M1
+73 2026 Frontiers in Digital Health 1 | Advances in electrocardiogram signal analytics for person identification using fine-grained fusion-driven deep representation learning under arrhythmic conditions | M1,M3
+74 2021  1 | Development of a Fingerprint Lock Safe with Vibration Sensor | M1,M2
+75 2016 International Conference on  1 | Rhythm Authentication Using Multi-touch Technology: A New Method of Biometric Authentication | M1,M3
+76 2016 ACM/IEEE International Confe 1 | PIN number-based authentication leveraging physical vibration: poster | M1
+77 2025 IEEE Internet of Things Jour 1 | Low-Effort Handheld Device User Authentication Using Musical Sounds | M1
+78 2019  1 | A New Approach to Smart Knock Detection Based Security System for Door Lock | M1,M3
+79 2023 Science Journal of Universit 1 | FINGERPRINTS TO AUTHENTICATE TRANSACTIONS IN CONTACTLESS CARDS | M1
+80 2021  1 | Authentication of a User Using a Combination of Hand Gesture and Online Signature | M2
+81 2023 JOURNAL OF INFORMATICS AND T 1 | Design and Build a Network Security System Using Port Knocking, DMZ and IDS Techniques at SMA Negeri 1 Warungkiara | M3
+82 2026 Biomedical engineering and p 1 | Rhythm-adaptive signal processing for effective ECG and PPG-based authentication under dynamic physiological conditions | M3
+83 2018  1 | Algorithm for personal identification in distance learning system based on registration of keyboard rhythm | M3
+84 2017  1 | Enhancing Performance and Usability of Keystroke Dynamics Authentication on Mobile Touchscreen Devices using Features Extraction Scheme | M3
+85 2026 Jurnal Jartel Jurnal Jaringa 0 | Integration of Voice Recognition and Knock Code in an IoT-Based Smart Door System for Inclusive Security | M1,M2,M3
+86 2017  0 | Knock Based Security System | M1,M3
+87 2026  0 | Heart Signal (ECG) as Vibration Signature for Human Authentication Using TinyML | M1,M2
+88 2025 International Journal for Re 0 | Reliable Shuffling Number Pad for Vehicle Lock System Using Touch Screen | M1
+89 2019  0 | Combinational Security Lock System for ATM using Finger Print Identification | M1
+90 2024 International Conference on  0 | Physical Vibration-Enabled Secure Interaction Technology for IoT Devices | M1,M3
+91 2026 International Colloquium on  0 | End-to-End TinyML Vibration Sensing: Quantized ResCNN on STM32L4 with SD-Card Logging and Secure LoRaWAN | M1,M2
+92 2019  0 | VIBAUTH - PHYSICAL VIBRATION BASED USER AUTHENTICATION LEVERAGING DEEP LEARNING | M1
+93 2018  0 | Good vibrations: accessing a?? ?smarta??TM systems by touching any solid surface | M1
+94 2018 KSII Transactions on Interne 0 | Enhanced Knock Code Authentication with High Security and Improved Convenience | M1,M3
+95 2025 International Journal of Lat 0 | Patternized Secret Knock Detecting Smart Door Lock System | M1
+96 2026 Applied Optics 0 | Aircraft-level vibration effects on hyperfine laser locks for Rydberg electric-field sensing. | M1
+97 2025 IEEE Military Communications 0 | mmRhythm: Secure and Usable User Authentication for IoT Devices based on Hand-Tapping Patterns | M1,M3
+98 2023 Volume 13D: Turbomachinery ? 0 | Unsteady Pressures During Frequency Lock-in of a Cylinder Experiencing Non-Synchronous Vibrations | M1
+99 2024 ACM Trans. Sens. Networks 0 | EM-Rhythm: An Authentication Method for Heterogeneous IoT Devices | M1,M3
+100 2024 International Journal for Re 0 | Bluetooth Enabled Fingerprint Lock | M1
+101 2026 International Conference on  0 | Zero-Trust Stealth Authentication for Networked Systems via Port Knocking and TLS Fingerprinting | M1,M3
+102 2016  0 | Bio-Metric Authentication of an User using Hand Gesture Recognition | M2
+103 2025 Control and System Graduate  0 | Design and Development of a Fingerprint-Authenticated Safe Box with Unauthorized Access Detection | M2
+104 2026 Premier Journal of Science 0 | Touchless Voting System with RFID Authentication: An Experimental Study | M2
+105 2026 Physiology 0 | The Quiet Storm: Unlocking the Hidden Rhythms of Sleep to Treat Insomnia. | M3
+106 2015  0 | Automated Finger Vein Identification and Imaging System for Mobile Using Biometrics Signature | M3
+107 2017  0 | Behaviour of Port-knocking authentication mechanism | M3
+108 2023 2023 International Conferenc 0 | One-Time Password Mutual Authentication-Based Port Knocking to Secure Remote Ports from Replay Attack | M3
+109 2017  0 | Use of Personal Rhythm to Authenticate Encrypted Messages | M3
+110 2018  0 | PENERAPAN SECURE RANDOM PORT LISTE GENERATORPADA MEKANISME AUTENTIKASIDENGAN MENGGUNAKAN PORT KNOCKING | M3
+111 2026 Circulation 0 | AI-ECG Atrial Fibrillation Detection: Unlocking Secrets in Sinus Rhythm? | M3
+112 2024 Communications on Applied No 0 | Rhythmic Recognition: Harnessing Deep Learning for Cutting-Edge ECG Biometric Authentication | M3
+113 2015  0 | Keystroke Biometric System for Touch Screen Text Input on Android Devices | M3
+114 2026 International journal of com 0 | Unlocking the Ensemble Rhythm: A Triad of Models for Precision in Parkinson's Disease Detection | M3
+115 2025 Journal of Combinatorial Mat 0 | Study on the Application of SPA-based Single Packet Knocking Technology in Network Security Protection and Resistance Efficacy against DDOS and Web Attacks | M3
+116 2022 2022 International Conferenc 0 | Port-Knocking Method For Enhancing Network Security | M3
+117 2022 Journal of Art, Design and M 0 | Identifying and Transcribing Meter and Rhythmic Elaboration of the Percussion in some of Egyptian Zar Songs | M3
+118 2022 2022 International Conferenc 0 | Security Technique To Prevent Port Knocking And Illegal Access in SDN | M3
+119 2023 Jurnal Teknologi Komputer da 0 | Implementasi Multiple Port knocking dan Port blocking Untuk Peningkatan Keamanan Hak Akses Administrator Pada Router board Mikrotik | M3
+120 2020 International Work-Conferenc 0 | Window Functions in Rhythm Based Biometric Authentication | M3
+121 2016  0 | Rhythm Based Authentication Model: Towards Secure and Convenient Authentication for Mobile Devices | M3
+122 2018 International Conference on  0 | A new mechanism for textual password hardening using adopted typing rhythm | M3
+123 2016 ????? 0 | ??????????????? (Cooperative Address Knocking Based Covert Authentication) | M3
+124 2021 Advance Sustainable Science, 0 | ?Branket? Design as a Safe Deposit Box Security System using Arduino-Based Tap Sensor | M3
+125 2026 The Plant Cell 0 | When fungi knock, nitrilases unlock the auxin arsenal | M3
+126 2024 Future Cardiology 0 | Unlocking the mysteries of cryptogenic stroke: the role of long-term cardiac rhythm monitoring. | M3
+127 2025 Seed research 0 | Unlocking Nature?s Rhythm: Harnessing the Circadian Clock in Seed Production | M3
+128 2024 INOVTEK Polbeng - Seri Infor 0 | Implementation of a Network Security System Using the Port Knocking Method at Taruna Satria Vocational School Pekanbaru | M3
+129 2018  0 | The Security Challenges of The Rhythmprint | M3
+130 2020  0 | iSafe - Authorization using Typing Rhythm: A Survey | M3
+131 2025 2025 International Russian S 0 | Software System for Biometric Human Authentication Based on Handwritten Signature Dynamics | M3
+132 2023 Jurnal Informatika dan Tekno 0 | Implementasi Keamanan Jaringan Metode Port Knocking dan Port Blocking Berbasis Mikrotik PT Securindo Packatama Indonesia | M3
+133 2019  0 | Bring the Break-Beat Back! Authenticity and the Politics of Rhythm in Jungle/Drum ?n? Bass | M3
+134 2026 IEEE Transactions on Mobile  0 | Decoding Air Friction Rhythms: Enabling User Identification With Out-Ear Microphones in COTS Earphones | M3
+135 2018  0 | Security Enhanced Rhythm Authentication using Relative Finger-Tip Positions | M3
+136 2026 Opto-Electronic Advances 0 | Unlocking home-based nocturnal health management: A fiber-optic approach for early detection of cardiorespiratory rhythm disorders | M3

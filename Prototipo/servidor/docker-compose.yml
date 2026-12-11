@@ -1,0 +1,72 @@
+# Servidor da fechadura (PROTOCOLO.md, Secao 8.1). Antes: py preparar.py --servidor <IP do computador>
+# Subir:  docker compose up -d --build        Parar: docker compose down  (os dados ficam nos volumes)
+# NAO foi executado nesta maquina (sem Docker): ver LEIAME.md.
+name: fechadura
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "8883:8883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/senhas:/mosquitto/config/senhas:ro
+      - ./mosquitto/acl:/mosquitto/config/acl:ro
+      - ./certs:/mosquitto/certs:ro
+      - mosquitto_dados:/mosquitto/data
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    # sem "ports": so a rede interna do compose enxerga o banco
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: ${FUSO}
+      PGTZ: ${FUSO}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/01_esquema.sql:/docker-entrypoint-initdb.d/01_esquema.sql:ro
+      - ./postgres/02_usuarios.sql:/docker-entrypoint-initdb.d/02_usuarios.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  nodered:
+    build: ./nodered
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    ports:
+      - "1880:1880"
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "8883"
+      CA_CRT: /certs/ca.crt
+      CERTS_DIR: /certs
+      TZ: ${FUSO}
+      FUSO: ${FUSO}
+    volumes:
+      - ./nodered/settings.js:/data/settings.js:ro
+      - ./nodered/flows.json:/data/flows.json:ro
+      - ./nodered/flows_cred.json:/data/flows_cred.json
+      - ./nodered/lib:/data/lib:ro
+      - ./nodered/painel:/data/painel:ro
+      - ./nodered/segredos:/data/segredos:ro
+      - ./certs:/certs:ro
+
+volumes:
+  mosquitto_dados:
+  pgdata:

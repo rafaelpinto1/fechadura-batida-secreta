@@ -1,0 +1,44 @@
+[2026-12-10 10:28:04] >>> r    (estado da rede)
+    #REDE config=ok
+    meio=wifi enlace=ativo relogio=sincronizado mqtt=conectado pausada=nao
+    publicadas=1 falhas_publicacao=0 conexoes_mqtt=1 fila=0 descartados=0 ultimo_seq_evento=64
+    comandos aceitos=0 rejeitados: formato=0 mac=0 json=0 janela=0 repeticao=0  ultimo_seq_cmd=0 fragmentados=0
+[2026-12-10 10:28:05] >>> q 1796685808    (sequencia acima da ultima aceita pelo servidor)
+    #RES r=seq_avancada s=1796685808
+[2026-12-10 10:28:06] >>> z    (apaga o padrao)
+    #padrao apagado
+[2026-12-10 10:28:08] >>> g    (pede cadastro)
+    #cadastro pedido: bata o ritmo 3 vezes (4 a 16 batidas), 1,5 s de silencio entre as execucoes; expira em 60 s
+    #RES r=cadastro_iniciado
+[2026-12-10 10:28:11] >>> b 0 400 800 1000 1200 1800    (cadastro, execucao 1)
+    #RES r=cadastro_exec i=1 n=6
+[2026-12-10 10:28:14] >>> b 0 410 790 1010 1190 1810    (cadastro, execucao 2)
+    #RES r=cadastro_exec i=2 n=6
+[2026-12-10 10:28:17] >>> b 0 395 805 990 1210 1790    (cadastro, execucao 3)
+    #RES r=cadastro n=6
+[2026-12-10 10:28:25] >>> b 0 405 800 1005 1195 1800    (ritmo cadastrado: espera-se aceito)
+    #RES r=aceito n=6 m=+0.1131
+[2026-12-10 10:28:33] >>> b 0 380 820 1000 1230 1770    (ritmo cadastrado com variacao de ate 30 ms: espera-se aceito)
+    #RES r=aceito n=6 m=+0.0739
+[2026-12-10 10:28:37] >>> b 0 300 600 900 1200 1500    (6 batidas regulares: espera-se rejeitado pela distancia)
+    #RES r=rejeitado n=6 m=-0.0654 rej=1 k=6
+[2026-12-10 10:28:42] >>> b 0 400 800 1000 1200    (5 batidas: espera-se rejeitado pelo numero)
+    #RES r=rejeitado n=5 m=nd rej=2 k=6
+[2026-12-10 10:28:46] >>> b 0 200 400 1000 1600 1800    (outro ritmo de 6 batidas)
+    #RES r=rejeitado n=6 m=-0.2950 rej=3 k=6
+[2026-12-10 10:28:50] >>> b 0 600 700 800 1400 1500    (outro ritmo de 6 batidas)
+    #RES r=rejeitado n=6 m=-0.3399 rej=4 k=6
+[2026-12-10 10:28:54] >>> b 0 300 600 900 1200 1500    (5a rejeicao seguida: espera-se bloqueio)
+    #RES r=rejeitado n=6 m=-0.0654 rej=5 k=6
+[2026-12-10 10:28:58] >>> b 0 405 800 1005 1195 1800    (ritmo certo durante o bloqueio: espera-se bloqueado)
+    #RES r=bloqueado n=6 resta=295
+[2026-12-10 10:29:00] >>> s    (estado final)
+    #ESTADO porta=porta1 estado=bloqueada cadastro=nao(0/3)
+    padrao k=6 intervalos=0.2231,0.2204,0.1120,0.1112,0.3333
+    piso theta=0.10 delta=0.120 rho=3.0 faixa=225-375 Hz fs=1000 Hz  rejeicoes seguidas=5
+    onsets=0 tentativas=11 aceitas=2 rejeitadas=5 bloqueadas=1 sem_padrao=0 cadastros=1 comandos=2
+    #REDE config=ok
+    meio=wifi enlace=ativo relogio=sincronizado mqtt=conectado pausada=nao
+    publicadas=16 falhas_publicacao=0 conexoes_mqtt=1 fila=0 descartados=0 ultimo_seq_evento=1796685817
+    comandos aceitos=0 rejeitados: formato=0 mac=0 json=0 janela=0 repeticao=0  ultimo_seq_cmd=0 fragmentados=0
+    heap livre=387392 B  uptime=72 s  depuracao=desligada

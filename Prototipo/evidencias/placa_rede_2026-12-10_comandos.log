@@ -1,0 +1,27 @@
+[2026-12-10 10:30:15] >>> serial 'a' (destrava pelo console, caso o bloqueio do teste anterior ainda valha)
+[2026-12-10 10:30:15]     #abrir pedido
+[2026-12-10 10:30:18] >>> serial 'r' (contadores antes)
+[2026-12-10 10:30:18]     #REDE config=ok
+[2026-12-10 10:30:18]     meio=wifi enlace=ativo relogio=sincronizado mqtt=conectado pausada=nao
+[2026-12-10 10:30:18]     publicadas=20 falhas_publicacao=0 conexoes_mqtt=1 fila=0 descartados=0 ultimo_seq_evento=1796685818
+[2026-12-10 10:30:18]     comandos aceitos=0 rejeitados: formato=0 mac=0 json=0 janela=0 repeticao=0  ultimo_seq_cmd=0 fragmentados=0
+[2026-12-10 10:30:18] POST /api/comando (usuario morador, tipo abrir) -> {"ok":true,"seq":5}
+[2026-12-10 10:30:25] >>> serial '' (resposta da placa ao comando do painel)
+[2026-12-10 10:30:48] >>> serial 'r' (contadores antes)
+[2026-12-10 10:30:48]     #REDE config=ok
+[2026-12-10 10:30:48]     meio=wifi enlace=ativo relogio=sincronizado mqtt=conectado pausada=nao
+[2026-12-10 10:30:48]     publicadas=23 falhas_publicacao=0 conexoes_mqtt=1 fila=0 descartados=0 ultimo_seq_evento=1796685819
+[2026-12-10 10:30:48]     comandos aceitos=1 rejeitados: formato=0 mac=0 json=0 janela=0 repeticao=0  ultimo_seq_cmd=5 fragmentados=0
+[2026-12-10 10:30:49] POST /api/comando (usuario morador, tipo abrir) -> {"ok":true,"seq":6}
+[2026-12-10 10:30:56] >>> serial '' (resposta da placa ao comando do painel)
+[2026-12-10 10:30:56] publicado comando bem assinado com s=6, ja usado (repeticao)
+[2026-12-10 10:30:59] >>> serial '' (placa)
+[2026-12-10 10:30:59] publicado comando com o corpo alterado depois de assinado (MAC nao confere)
+[2026-12-10 10:31:02] >>> serial '' (placa)
+[2026-12-10 10:31:02] publicado comando bem assinado com horario de 10 min atras
+[2026-12-10 10:31:05] >>> serial '' (placa)
+[2026-12-10 10:31:07] >>> serial 'r' (contadores depois)
+[2026-12-10 10:31:07]     #REDE config=ok
+[2026-12-10 10:31:07]     meio=wifi enlace=ativo relogio=sincronizado mqtt=conectado pausada=nao
+[2026-12-10 10:31:07]     publicadas=28 falhas_publicacao=0 conexoes_mqtt=1 fila=0 descartados=0 ultimo_seq_evento=1796685821
+[2026-12-10 10:31:07]     comandos aceitos=2 rejeitados: formato=0 mac=1 json=0 janela=1 repeticao=1  ultimo_seq_cmd=6 fragmentados=0

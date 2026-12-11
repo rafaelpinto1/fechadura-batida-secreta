@@ -1,0 +1,7 @@
+conexao: {'sem_usuario_tls': 'recusada: Not authorized', 'senha_errada_tls': 'recusada: Not authorized', 'usuario_certo_tls': 'aceita', 'sem_tls_na_8883': 'sem resposta', 'sem_tls_1883_pela_rede': 'recusada: ConnectionRefusedError'}
+acl: {'evento_de_outra_porta': 'Not authorized', 'comando_da_propria_porta': 'Not authorized', 'comando_de_outra_porta': 'Not authorized', 'assinar_evento_de_outra_porta': ['Granted QoS 1'], 'assinar_tudo': ['Granted QoS 1'], 'banco_mudou': False}
+{'modo': 'aleatorio', 'segundos': 98.2, 'esperado_pelo_simulador': {'ok': 30}, 'gravados_no_banco': 30, 'rejeitados_no_banco': {}, 'erro': ''}
+{'modo': 'repeticao', 'segundos': 78.9, 'esperado_pelo_simulador': {'ok': 30, 'repeticao': 10}, 'gravados_no_banco': 30, 'rejeitados_no_banco': {'repeticao': 10}, 'erro': ''}
+{'modo': 'adulterada', 'segundos': 106.8, 'esperado_pelo_simulador': {'ok': 30, 'mac': 10, 'formato': 10}, 'gravados_no_banco': 30, 'rejeitados_no_banco': {'formato': 10, 'mac': 10}, 'erro': ''}
+{'modo': 'relogio', 'segundos': 89.1, 'esperado_pelo_simulador': {'janela': 30}, 'gravados_no_banco': 0, 'rejeitados_no_banco': {'janela': 30}, 'erro': ''}
+gravado em C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Prototipo\dados_pc\teste_broker_real_2026-12-10_103754.json

@@ -1,0 +1,16 @@
+20-220   decai a 50%/10% em 322/1408 ms | razao 2.0: isoladas 1.000 (rep 0.063) | ritmo certo 0.239 todas 0.253 extras 0.15 erro 3.0 ms | por intervalo {'0.25_a_0.5': 0.66, 'acima_de_0.5': 0.92, 'ate_0.25': 0.53}
+20-220   decai a 50%/10% em 322/1408 ms | razao 3.0: isoladas 1.000 (rep 0.001) | ritmo certo 0.025 todas 0.025 extras 0.01 erro 2.0 ms | por intervalo {'0.25_a_0.5': 0.23, 'acima_de_0.5': 0.58, 'ate_0.25': 0.09}
+20-220   decai a 50%/10% em 322/1408 ms | razao 4.0: isoladas 1.000 (rep 0.000) | ritmo certo 0.006 todas 0.006 extras 0.00 erro 3.0 ms | por intervalo {'0.25_a_0.5': 0.08, 'acima_de_0.5': 0.35, 'ate_0.25': 0.02}
+100-450  decai a 50%/10% em 79/250 ms | razao 2.0: isoladas 0.996 (rep 0.001) | ritmo certo 0.953 todas 0.960 extras 0.01 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.97}
+100-450  decai a 50%/10% em 79/250 ms | razao 3.0: isoladas 0.996 (rep 0.000) | ritmo certo 0.894 todas 0.894 extras 0.00 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.92}
+100-450  decai a 50%/10% em 79/250 ms | razao 4.0: isoladas 0.996 (rep 0.000) | ritmo certo 0.790 todas 0.790 extras 0.00 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.82}
+150-450  decai a 50%/10% em 68/197 ms | razao 2.0: isoladas 0.994 (rep 0.001) | ritmo certo 0.960 todas 0.967 extras 0.01 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.98}
+150-450  decai a 50%/10% em 68/197 ms | razao 3.0: isoladas 0.994 (rep 0.000) | ritmo certo 0.939 todas 0.939 extras 0.00 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.96}
+150-450  decai a 50%/10% em 68/197 ms | razao 4.0: isoladas 0.994 (rep 0.000) | ritmo certo 0.892 todas 0.892 extras 0.00 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.91}
+225-375  decai a 50%/10% em 61/130 ms | razao 2.0: isoladas 0.991 (rep 0.002) | ritmo certo 0.954 todas 0.963 extras 0.01 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.98}
+225-375  decai a 50%/10% em 61/130 ms | razao 3.0: isoladas 0.991 (rep 0.001) | ritmo certo 0.951 todas 0.958 extras 0.01 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.98}
+225-375  decai a 50%/10% em 61/130 ms | razao 4.0: isoladas 0.991 (rep 0.001) | ritmo certo 0.939 todas 0.946 extras 0.01 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.99, 'acima_de_0.5': 1.0, 'ate_0.25': 0.97}
+300-450  decai a 50%/10% em 54/114 ms | razao 2.0: isoladas 0.983 (rep 0.000) | ritmo certo 0.942 todas 0.942 extras 0.00 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.98, 'acima_de_0.5': 0.99, 'ate_0.25': 0.98}
+300-450  decai a 50%/10% em 54/114 ms | razao 3.0: isoladas 0.983 (rep 0.000) | ritmo certo 0.942 todas 0.942 extras 0.00 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.98, 'acima_de_0.5': 0.99, 'ate_0.25': 0.98}
+300-450  decai a 50%/10% em 54/114 ms | razao 4.0: isoladas 0.983 (rep 0.000) | ritmo certo 0.936 todas 0.936 extras 0.00 erro 1.0 ms | por intervalo {'0.25_a_0.5': 0.98, 'acima_de_0.5': 0.99, 'ate_0.25': 0.97}
+-> resultados/exp_faixa_deteccao.json

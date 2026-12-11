@@ -1,0 +1,33 @@
+REAL 1000Hz: variancia pessoa/sessao/batida = [0.516 0.208 0.276] | EER LDA = 0.127 +-0.040
+REAL 125Hz: variancia pessoa/sessao/batida = [0.606 0.147 0.247] | EER LDA = 0.131 +-0.043
+  alpha=0.15 alpha_s=0.10: perda=19.771
+  alpha=0.15 alpha_s=0.25: perda=18.398
+  alpha=0.15 alpha_s=0.50: perda=16.464
+  alpha=0.15 alpha_s=0.80: perda=14.705
+  alpha=0.15 alpha_s=1.20: perda=13.326
+  alpha=0.25 alpha_s=0.10: perda=12.991
+  alpha=0.25 alpha_s=0.25: perda=12.380
+  alpha=0.25 alpha_s=0.50: perda=12.116
+  alpha=0.25 alpha_s=0.80: perda=12.054
+  alpha=0.25 alpha_s=1.20: perda=11.935
+  alpha=0.40 alpha_s=0.10: perda=8.064
+  alpha=0.40 alpha_s=0.25: perda=7.485
+  alpha=0.40 alpha_s=0.50: perda=7.581
+  alpha=0.40 alpha_s=0.80: perda=8.492
+  alpha=0.40 alpha_s=1.20: perda=9.634
+  alpha=0.60 alpha_s=0.10: perda=5.203
+  alpha=0.60 alpha_s=0.25: perda=4.414
+  alpha=0.60 alpha_s=0.50: perda=4.194
+  alpha=0.60 alpha_s=0.80: perda=5.199
+  alpha=0.60 alpha_s=1.20: perda=6.966
+  alpha=0.90 alpha_s=0.10: perda=3.880
+  alpha=0.90 alpha_s=0.25: perda=2.850
+  alpha=0.90 alpha_s=0.50: perda=2.162
+  alpha=0.90 alpha_s=0.80: perda=2.898
+  alpha=0.90 alpha_s=1.20: perda=4.716
+
+MELHOR: 0.9 0.5 perda 2.162
+VALIDACAO 1000Hz: EER sintetico (calibrado so em variancia) = 0.221  |  EER real = 0.127
+VALIDACAO 125Hz: EER sintetico (calibrado so em variancia) = 0.226  |  EER real = 0.131
+
+total 247s -> resultados/calibracao.json

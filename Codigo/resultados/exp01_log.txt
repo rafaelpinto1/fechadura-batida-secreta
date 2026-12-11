@@ -1,0 +1,73 @@
+== 1. Linha de base e familias de caracteristicas (1 kHz, 300 ms, 4 canais) ==
+  tempo                                  EER=0.272 IC95=[0.231,0.305]  FRR@val=0.267 FAR@val=0.300  ident(15)=0.529
+  bandas8                                EER=0.296 IC95=[0.251,0.335]  FRR@val=0.288 FAR@val=0.319  ident(15)=0.544
+  bandas16                               EER=0.248 IC95=[0.208,0.284]  FRR@val=0.244 FAR@val=0.267  ident(15)=0.658
+  centroide                              EER=0.347 IC95=[0.311,0.376]  FRR@val=0.338 FAR@val=0.369  ident(15)=0.312
+  canais                                 EER=0.223 IC95=[0.194,0.255]  FRR@val=0.191 FAR@val=0.263  ident(15)=0.393
+  tempo+bandas8                          EER=0.263 IC95=[0.221,0.301]  FRR@val=0.258 FAR@val=0.283  ident(15)=0.588
+  tempo+bandas8+canais                   EER=0.237 IC95=[0.200,0.271]  FRR@val=0.228 FAR@val=0.270  ident(15)=0.616
+  tempo+bandas8+centroide+canais         EER=0.250 IC95=[0.213,0.283]  FRR@val=0.242 FAR@val=0.285  ident(15)=0.610
+  tempo+bandas16+centroide+canais        EER=0.234 IC95=[0.195,0.265]  FRR@val=0.227 FAR@val=0.270  ident(15)=0.694
+
+== 2. Taxa de amostragem: com anti-aliasing x sem ==
+  1000Hz_aa                              EER=0.250 IC95=[0.213,0.283]  FRR@val=0.242 FAR@val=0.285  ident(15)=0.610
+  500Hz_aa                               EER=0.191 IC95=[0.149,0.231]  FRR@val=0.181 FAR@val=0.233  ident(15)=0.744
+  500Hz_sem_filtro                       EER=0.216 IC95=[0.180,0.252]  FRR@val=0.209 FAR@val=0.243  ident(15)=0.702
+  250Hz_aa                               EER=0.140 IC95=[0.108,0.171]  FRR@val=0.131 FAR@val=0.193  ident(15)=0.802
+  250Hz_sem_filtro                       EER=0.186 IC95=[0.155,0.221]  FRR@val=0.174 FAR@val=0.233  ident(15)=0.752
+  125Hz_aa                               EER=0.110 IC95=[0.084,0.134]  FRR@val=0.087 FAR@val=0.181  ident(15)=0.835
+  125Hz_sem_filtro                       EER=0.187 IC95=[0.152,0.212]  FRR@val=0.169 FAR@val=0.245  ident(15)=0.733
+
+== 3. Resolucao do ADC (18 bits nativos; reduzida com ruido de LSB do ESP32) ==
+  18 bits                                EER=0.250 IC95=[0.213,0.283]  FRR@val=0.242 FAR@val=0.285  ident(15)=0.610
+  12 bits                                EER=0.249 IC95=[0.210,0.282]  FRR@val=0.240 FAR@val=0.283  ident(15)=0.613
+  10 bits                                EER=0.235 IC95=[0.197,0.269]  FRR@val=0.224 FAR@val=0.265  ident(15)=0.634
+  8 bits                                 EER=0.211 IC95=[0.173,0.241]  FRR@val=0.198 FAR@val=0.255  ident(15)=0.698
+  6 bits                                 EER=0.239 IC95=[0.200,0.277]  FRR@val=0.213 FAR@val=0.294  ident(15)=0.593
+  4 bits                                 EER=0.335 IC95=[0.299,0.370]  FRR@val=0.316 FAR@val=0.363  ident(15)=0.372
+
+== 4. Janela temporal (tempo apos o pico, a partir do inicio da janela) ==
+  60 ms                                  EER=0.285 IC95=[0.266,0.306]  FRR@val=0.253 FAR@val=0.330  ident(15)=0.362
+  100 ms                                 EER=0.326 IC95=[0.287,0.354]  FRR@val=0.325 FAR@val=0.343  ident(15)=0.435
+  150 ms                                 EER=0.294 IC95=[0.259,0.325]  FRR@val=0.278 FAR@val=0.344  ident(15)=0.570
+  200 ms                                 EER=0.277 IC95=[0.240,0.314]  FRR@val=0.267 FAR@val=0.325  ident(15)=0.624
+  300 ms                                 EER=0.250 IC95=[0.213,0.283]  FRR@val=0.242 FAR@val=0.285  ident(15)=0.610
+
+== 5. Numero de canais (sensores) ==
+  canais [0]                             EER=0.314 IC95=[0.266,0.350]  FRR@val=0.322 FAR@val=0.317  ident(15)=0.457
+  canais [1]                             EER=0.274 IC95=[0.235,0.308]  FRR@val=0.284 FAR@val=0.281  ident(15)=0.474
+  canais [0, 1]                          EER=0.245 IC95=[0.202,0.276]  FRR@val=0.251 FAR@val=0.261  ident(15)=0.573
+  canais [0, 1, 2]                       EER=0.251 IC95=[0.211,0.284]  FRR@val=0.249 FAR@val=0.270  ident(15)=0.578
+  canais [0, 1, 2, 3]                    EER=0.250 IC95=[0.213,0.283]  FRR@val=0.242 FAR@val=0.285  ident(15)=0.610
+
+== 6. Numero de batidas de cadastro (k_enroll) ==
+  1 batidas no cadastro                  EER=0.326 IC95=[0.295,0.353]  FRR@val=0.336 FAR@val=0.331  ident(15)=0.610
+  2 batidas no cadastro                  EER=0.269 IC95=[0.225,0.309]  FRR@val=0.271 FAR@val=0.296  ident(15)=0.610
+  3 batidas no cadastro                  EER=0.267 IC95=[0.221,0.312]  FRR@val=0.268 FAR@val=0.284  ident(15)=0.610
+  5 batidas no cadastro                  EER=0.270 IC95=[0.234,0.301]  FRR@val=0.268 FAR@val=0.298  ident(15)=0.610
+  10 batidas no cadastro                 EER=0.259 IC95=[0.224,0.290]  FRR@val=0.253 FAR@val=0.295  ident(15)=0.610
+  20 batidas no cadastro                 EER=0.250 IC95=[0.213,0.283]  FRR@val=0.242 FAR@val=0.285  ident(15)=0.610
+
+== 7. Deriva: cadastro em sessoes 0-1, teste por sessao ==
+  teste so na sessao 2                   EER=0.218 IC95=[0.179,0.264]  FRR@val=0.204 FAR@val=0.258  ident(15)=0.653
+  teste so na sessao 3                   EER=0.194 IC95=[0.152,0.236]  FRR@val=0.203 FAR@val=0.228  ident(15)=0.720
+  teste so na sessao 4                   EER=0.258 IC95=[0.208,0.291]  FRR@val=0.252 FAR@val=0.317  ident(15)=0.513
+  teste so na sessao 5                   EER=0.282 IC95=[0.218,0.335]  FRR@val=0.278 FAR@val=0.329  ident(15)=0.633
+  teste so na sessao 6                   EER=0.279 IC95=[0.191,0.350]  FRR@val=0.275 FAR@val=0.330  ident(15)=0.560
+  teste so na sessao 7                   EER=0.241 IC95=[0.191,0.287]  FRR@val=0.261 FAR@val=0.240  ident(15)=0.573
+  teste so na sessao 8                   EER=0.269 IC95=[0.204,0.320]  FRR@val=0.258 FAR@val=0.334  ident(15)=0.600
+  teste so na sessao 9                   EER=0.267 IC95=[0.169,0.336]  FRR@val=0.257 FAR@val=0.363  ident(15)=0.627
+   (cadastro em outras sessoes)
+  cadastro [0, 1]                        EER=0.250 IC95=[0.213,0.283]  FRR@val=0.242 FAR@val=0.285  ident(15)=0.610
+  cadastro [4, 5]                        EER=0.248 IC95=[0.216,0.277]  FRR@val=0.238 FAR@val=0.298  ident(15)=0.652
+  cadastro [8, 9]                        EER=0.223 IC95=[0.186,0.256]  FRR@val=0.223 FAR@val=0.236  ident(15)=0.642
+  cadastro [0, 3, 6, 9]                  EER=0.232 IC95=[0.188,0.267]  FRR@val=0.226 FAR@val=0.270  ident(15)=0.649
+
+== 8. Batidas por tentativa (media das distancias de k batidas da mesma sessao) ==
+  k=1 batidas por tentativa: EER=0.2521  (genuinas=1200, impostoras=16800)
+  k=2 batidas por tentativa: EER=0.2467  (genuinas=600, impostoras=8400)
+  k=3 batidas por tentativa: EER=0.2461  (genuinas=360, impostoras=5040)
+  k=5 batidas por tentativa: EER=0.2382  (genuinas=240, impostoras=3360)
+  k=8 batidas por tentativa: EER=0.2414  (genuinas=120, impostoras=1680)
+
+total 177s -> resultados/exp01_real.json

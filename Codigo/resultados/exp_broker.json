@@ -1,0 +1,29 @@
+{
+ "publicadas": 500,
+ "recebidas_evento": 500,
+ "assinatura_ok": 500,
+ "rejeitadas": 0,
+ "latencia_p50_ms": 1.4081001281738281,
+ "latencia_p99_ms": 2.5055408477783203,
+ "vazao_msg_s": 933.0150842077398,
+ "replay_enviado": 50,
+ "rejeitadas_apos_replay": 50,
+ "retained_ao_assinar_depois": [
+  [
+   "casa/porta/porta1/estado",
+   "online",
+   true
+  ],
+  [
+   "casa/porta/porta1/estado",
+   "online",
+   true
+  ]
+ ],
+ "ultimo_estado_visto": [
+  [
+   "casa/porta/porta1/estado",
+   "offline"
+  ]
+ ]
+}

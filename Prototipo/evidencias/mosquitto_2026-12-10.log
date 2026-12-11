@@ -1,0 +1,266 @@
+Mosquitto na porta 8885 (conf: C:\Users\Rafael\AppData\Local\fechadura\mosquitto\mosquitto_local.conf). Ctrl+C para parar.
+1796908211: The 'per_listener_settings' option is now deprecated and will be removed in version 3.0. Please see the documentation for how to achieve the same effect.
+1796908211: You are using the 'allow_anonymous' option with 'per_listener_settings true'. Please replace this with 'listener_allow_anonymous'.
+1796908211: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+1796908211: Restored 0 base messages
+1796908211: Restored 0 retained messages
+1796908211: Restored 0 clients
+1796908211: Restored 0 subscriptions
+1796908211: Restored 0 client messages
+1796908211: mosquitto version 2.1.4 starting
+1796908211: Config loaded from C:\Users\Rafael\AppData\Local\fechadura\mosquitto\mosquitto_local.conf.
+1796908211: Bridge support available.
+1796908211: Persistence support available.
+1796908211: TLS support available.
+1796908211: TLS-PSK support available.
+1796908211: Websockets support available.
+1796908211: Plugin builtin-security has registered to receive 'basic-auth' events.
+1796908211: Plugin builtin-security has registered to receive 'acl-check' events.
+1796908211: Opening ipv6 listen socket on port 8885.
+1796908211: Opening ipv4 listen socket on port 8885.
+1796908211: mosquitto version 2.1.4 running
+1796908215: New connection from 127.0.0.1:56341 on port 8885.
+1796908215: New client connected from 127.0.0.1:56341 as nodered-fechadura (p4, c1, k30, u'nodered').
+1796908215: No will message specified.
+1796908215: Client nodered-fechadura negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796908215: Sending CONNACK to nodered-fechadura (0, 0)
+1796908215: Received SUBSCRIBE from nodered-fechadura
+1796908215: 	casa/porta/+/evento (QoS 1)
+1796908215: nodered-fechadura 1 casa/porta/+/evento
+1796908215: Sending SUBACK to nodered-fechadura
+1796908215: Received SUBSCRIBE from nodered-fechadura
+1796908215: 	casa/porta/+/estado (QoS 1)
+1796908215: nodered-fechadura 1 casa/porta/+/estado
+1796908215: Sending SUBACK to nodered-fechadura
+1796908215: Received SUBSCRIBE from nodered-fechadura
+1796908215: 	casa/porta/+/telemetria (QoS 0)
+1796908215: nodered-fechadura 0 casa/porta/+/telemetria
+1796908215: Sending SUBACK to nodered-fechadura
+1796908245: Received PINGREQ from nodered-fechadura
+1796908245: Sending PINGRESP to nodered-fechadura
+1796908275: Received PINGREQ from nodered-fechadura
+1796908275: Sending PINGRESP to nodered-fechadura
+1796908305: Received PINGREQ from nodered-fechadura
+1796908305: Sending PINGRESP to nodered-fechadura
+1796908335: Received PINGREQ from nodered-fechadura
+1796908335: Sending PINGRESP to nodered-fechadura
+1796908365: Received PINGREQ from nodered-fechadura
+1796908365: Sending PINGRESP to nodered-fechadura
+1796908395: Received PINGREQ from nodered-fechadura
+1796908395: Sending PINGRESP to nodered-fechadura
+1796908425: Received PINGREQ from nodered-fechadura
+1796908425: Sending PINGRESP to nodered-fechadura
+1796908455: Received PINGREQ from nodered-fechadura
+1796908455: Sending PINGRESP to nodered-fechadura
+1796908485: Received PINGREQ from nodered-fechadura
+1796908485: Sending PINGRESP to nodered-fechadura
+1796908515: Received PINGREQ from nodered-fechadura
+1796908515: Sending PINGRESP to nodered-fechadura
+1796908545: Received PINGREQ from nodered-fechadura
+1796908545: Sending PINGRESP to nodered-fechadura
+1796908575: Received PINGREQ from nodered-fechadura
+1796908575: Sending PINGRESP to nodered-fechadura
+1796908605: Received PINGREQ from nodered-fechadura
+1796908605: Sending PINGRESP to nodered-fechadura
+1796908635: Received PINGREQ from nodered-fechadura
+1796908635: Sending PINGRESP to nodered-fechadura
+1796908665: Received PINGREQ from nodered-fechadura
+1796908665: Sending PINGRESP to nodered-fechadura
+1796908695: Received PINGREQ from nodered-fechadura
+1796908695: Sending PINGRESP to nodered-fechadura
+1796908725: Received PINGREQ from nodered-fechadura
+1796908725: Sending PINGRESP to nodered-fechadura
+1796908755: Received PINGREQ from nodered-fechadura
+1796908755: Sending PINGRESP to nodered-fechadura
+1796908785: Received PINGREQ from nodered-fechadura
+1796908785: Sending PINGRESP to nodered-fechadura
+1796908815: Received PINGREQ from nodered-fechadura
+1796908815: Sending PINGRESP to nodered-fechadura
+1796908845: Received PINGREQ from nodered-fechadura
+1796908845: Sending PINGRESP to nodered-fechadura
+1796908876: Received PINGREQ from nodered-fechadura
+1796908876: Sending PINGRESP to nodered-fechadura
+1796908906: Received PINGREQ from nodered-fechadura
+1796908906: Sending PINGRESP to nodered-fechadura
+1796908936: Received PINGREQ from nodered-fechadura
+1796908936: Sending PINGRESP to nodered-fechadura
+1796908966: Received PINGREQ from nodered-fechadura
+1796908966: Sending PINGRESP to nodered-fechadura
+1796908996: Received PINGREQ from nodered-fechadura
+1796908996: Sending PINGRESP to nodered-fechadura
+1796909016: New connection from 192.168.0.XX:53018 on port 8885.
+1796909016: New client connected from 192.168.0.XX:53018 as porta1 (p4, c1, k30, u'porta1').
+1796909016: Will message specified (7 bytes) (r1, q1).
+1796909016: 	casa/porta/porta1/estado
+1796909016: Client porta1 negotiated TLSv1.2 cipher ECDHE-ECDSA-AES256-GCM-SHA384
+1796909016: Sending CONNACK to porta1 (0, 0)
+1796909017: Received PUBLISH from porta1 (d0, q1, r1, m17431, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909017: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m1, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909017: Sending PUBACK to porta1 (m17431, rc0)
+1796909017: Received PUBACK from nodered-fechadura (Mid: 1, RC:0)
+1796909017: Received SUBSCRIBE from porta1
+1796909017: 	casa/porta/porta1/comando (QoS 1)
+1796909017: porta1 1 casa/porta/porta1/comando
+1796909017: Sending SUBACK to porta1
+1796909026: Received PINGREQ from nodered-fechadura
+1796909026: Sending PINGRESP to nodered-fechadura
+1796909032: Received PINGREQ from porta1
+1796909032: Sending PINGRESP to porta1
+1796909046: Received PUBLISH from porta1 (d0, q1, r0, m28495, 'casa/porta/porta1/evento', ... (170 bytes))
+1796909046: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m2, 'casa/porta/porta1/evento', ... (170 bytes))
+1796909046: Sending PUBACK to porta1 (m28495, rc0)
+1796909046: Received PUBACK from nodered-fechadura (Mid: 2, RC:0)
+1796909047: Received PINGREQ from porta1
+1796909047: Sending PINGRESP to porta1
+1796909049: Received PUBLISH from porta1 (d0, q1, r0, m27029, 'casa/porta/porta1/evento', ... (169 bytes))
+1796909049: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m3, 'casa/porta/porta1/evento', ... (169 bytes))
+1796909049: Sending PUBACK to porta1 (m27029, rc0)
+1796909049: Received PUBACK from nodered-fechadura (Mid: 3, RC:0)
+1796909049: Received PUBLISH from porta1 (d0, q1, r1, m2939, 'casa/porta/porta1/estado', ... (6 bytes))
+1796909049: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m4, 'casa/porta/porta1/estado', ... (6 bytes))
+1796909049: Sending PUBACK to porta1 (m2939, rc0)
+1796909049: Received PUBACK from nodered-fechadura (Mid: 4, RC:0)
+1796909054: Received PUBLISH from porta1 (d0, q1, r1, m20395, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909054: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m5, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909054: Sending PUBACK to porta1 (m20395, rc0)
+1796909054: Received PUBACK from nodered-fechadura (Mid: 5, RC:0)
+1796909056: Received PINGREQ from nodered-fechadura
+1796909056: Sending PINGRESP to nodered-fechadura
+1796909057: Received PUBLISH from porta1 (d0, q1, r0, m59977, 'casa/porta/porta1/evento', ... (173 bytes))
+1796909057: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m6, 'casa/porta/porta1/evento', ... (173 bytes))
+1796909057: Sending PUBACK to porta1 (m59977, rc0)
+1796909057: Received PUBACK from nodered-fechadura (Mid: 6, RC:0)
+1796909061: Received PUBLISH from porta1 (d0, q1, r0, m47002, 'casa/porta/porta1/evento', ... (171 bytes))
+1796909061: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m7, 'casa/porta/porta1/evento', ... (171 bytes))
+1796909061: Sending PUBACK to porta1 (m47002, rc0)
+1796909061: Received PUBACK from nodered-fechadura (Mid: 7, RC:0)
+1796909063: Received PUBLISH from porta1 (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (111 bytes))
+1796909063: Sending PUBLISH to nodered-fechadura (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (111 bytes))
+1796909063: Received PINGREQ from porta1
+1796909063: Sending PINGRESP to porta1
+1796909078: Received PINGREQ from porta1
+1796909078: Sending PINGRESP to porta1
+1796909086: Received PINGREQ from nodered-fechadura
+1796909086: Sending PINGRESP to nodered-fechadura
+1796909093: Received PINGREQ from porta1
+1796909093: Sending PINGRESP to porta1
+1796909108: Received PINGREQ from porta1
+1796909108: Sending PINGRESP to porta1
+1796909116: Received PINGREQ from nodered-fechadura
+1796909116: Sending PINGRESP to nodered-fechadura
+1796909123: Received PUBLISH from porta1 (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (112 bytes))
+1796909123: Sending PUBLISH to nodered-fechadura (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (112 bytes))
+1796909123: Received PINGREQ from porta1
+1796909123: Sending PINGRESP to porta1
+1796909138: Received PINGREQ from porta1
+1796909138: Sending PINGRESP to porta1
+1796909146: Received PINGREQ from nodered-fechadura
+1796909146: Sending PINGRESP to nodered-fechadura
+1796909153: Received PINGREQ from porta1
+1796909153: Sending PINGRESP to porta1
+1796909168: Received PINGREQ from porta1
+1796909168: Sending PINGRESP to porta1
+1796909176: Received PINGREQ from nodered-fechadura
+1796909176: Sending PINGRESP to nodered-fechadura
+1796909183: Received PUBLISH from porta1 (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (112 bytes))
+1796909183: Sending PUBLISH to nodered-fechadura (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (112 bytes))
+1796909183: Received PINGREQ from porta1
+1796909183: Sending PINGRESP to porta1
+1796909198: Received PINGREQ from porta1
+1796909198: Sending PINGRESP to porta1
+1796909206: Received PINGREQ from nodered-fechadura
+1796909206: Sending PINGRESP to nodered-fechadura
+1796909213: Received PINGREQ from porta1
+1796909213: Sending PINGRESP to porta1
+1796909228: Received PINGREQ from porta1
+1796909228: Sending PINGRESP to porta1
+1796909236: Received PINGREQ from nodered-fechadura
+1796909236: Sending PINGRESP to nodered-fechadura
+1796909243: Received PUBLISH from porta1 (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (112 bytes))
+1796909243: Sending PUBLISH to nodered-fechadura (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (112 bytes))
+1796909243: Received PINGREQ from porta1
+1796909243: Sending PINGRESP to porta1
+1796909266: Received PINGREQ from nodered-fechadura
+1796909266: Sending PINGRESP to nodered-fechadura
+1796909276: New connection from 192.168.0.XX:52036 on port 8885.
+1796909276: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m8, 'casa/porta/porta1/estado', ... (7 bytes))
+1796909276: Client porta1 [192.168.0.XX:53018] disconnected: session taken over.
+1796909276: New client connected from 192.168.0.XX:52036 as porta1 (p4, c1, k30, u'porta1').
+1796909276: Will message specified (7 bytes) (r1, q1).
+1796909276: 	casa/porta/porta1/estado
+1796909276: Client porta1 negotiated TLSv1.2 cipher ECDHE-ECDSA-AES256-GCM-SHA384
+1796909276: Sending CONNACK to porta1 (0, 0)
+1796909276: Received PUBACK from nodered-fechadura (Mid: 8, RC:0)
+1796909276: Received PUBLISH from porta1 (d0, q1, r1, m62619, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909276: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m9, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909276: Sending PUBACK to porta1 (m62619, rc0)
+1796909276: Received PUBACK from nodered-fechadura (Mid: 9, RC:0)
+1796909276: Received SUBSCRIBE from porta1
+1796909276: 	casa/porta/porta1/comando (QoS 1)
+1796909276: porta1 1 casa/porta/porta1/comando
+1796909276: Sending SUBACK to porta1
+1796909292: Received PINGREQ from porta1
+1796909292: Sending PINGRESP to porta1
+1796909294: Received PUBLISH from porta1 (d0, q1, r0, m47902, 'casa/porta/porta1/evento', ... (179 bytes))
+1796909294: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m10, 'casa/porta/porta1/evento', ... (179 bytes))
+1796909294: Sending PUBACK to porta1 (m47902, rc0)
+1796909294: Received PUBACK from nodered-fechadura (Mid: 10, RC:0)
+1796909296: Received PINGREQ from nodered-fechadura
+1796909296: Sending PINGRESP to nodered-fechadura
+1796909297: Received PUBLISH from porta1 (d0, q1, r0, m25904, 'casa/porta/porta1/evento', ... (178 bytes))
+1796909297: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m11, 'casa/porta/porta1/evento', ... (178 bytes))
+1796909297: Sending PUBACK to porta1 (m25904, rc0)
+1796909297: Received PUBACK from nodered-fechadura (Mid: 11, RC:0)
+1796909297: Received PUBLISH from porta1 (d0, q1, r1, m60881, 'casa/porta/porta1/estado', ... (6 bytes))
+1796909297: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m12, 'casa/porta/porta1/estado', ... (6 bytes))
+1796909297: Sending PUBACK to porta1 (m60881, rc0)
+1796909297: Received PUBACK from nodered-fechadura (Mid: 12, RC:0)
+1796909302: Received PUBLISH from porta1 (d0, q1, r1, m21504, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909302: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m13, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909302: Sending PUBACK to porta1 (m21504, rc0)
+1796909302: Received PUBACK from nodered-fechadura (Mid: 13, RC:0)
+1796909305: Received PUBLISH from porta1 (d0, q1, r0, m11229, 'casa/porta/porta1/evento', ... (178 bytes))
+1796909305: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m14, 'casa/porta/porta1/evento', ... (178 bytes))
+1796909305: Sending PUBACK to porta1 (m11229, rc0)
+1796909305: Received PUBACK from nodered-fechadura (Mid: 14, RC:0)
+1796909305: Received PUBLISH from porta1 (d0, q1, r1, m43127, 'casa/porta/porta1/estado', ... (6 bytes))
+1796909305: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m15, 'casa/porta/porta1/estado', ... (6 bytes))
+1796909305: Sending PUBACK to porta1 (m43127, rc0)
+1796909305: Received PUBACK from nodered-fechadura (Mid: 15, RC:0)
+1796909307: Received PINGREQ from porta1
+1796909307: Sending PINGRESP to porta1
+1796909310: Received PUBLISH from porta1 (d0, q1, r1, m44267, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909310: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m16, 'casa/porta/porta1/estado', ... (8 bytes))
+1796909310: Sending PUBACK to porta1 (m44267, rc0)
+1796909310: Received PUBACK from nodered-fechadura (Mid: 16, RC:0)
+1796909313: Received PUBLISH from porta1 (d0, q1, r0, m22012, 'casa/porta/porta1/evento', ... (182 bytes))
+1796909313: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m17, 'casa/porta/porta1/evento', ... (182 bytes))
+1796909313: Sending PUBACK to porta1 (m22012, rc0)
+1796909313: Received PUBACK from nodered-fechadura (Mid: 17, RC:0)
+1796909317: Received PUBLISH from porta1 (d0, q1, r0, m24579, 'casa/porta/porta1/evento', ... (180 bytes))
+1796909317: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m18, 'casa/porta/porta1/evento', ... (180 bytes))
+1796909317: Sending PUBACK to porta1 (m24579, rc0)
+1796909317: Received PUBACK from nodered-fechadura (Mid: 18, RC:0)
+1796909322: Received PUBLISH from porta1 (d0, q1, r0, m51255, 'casa/porta/porta1/evento', ... (182 bytes))
+1796909322: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m19, 'casa/porta/porta1/evento', ... (182 bytes))
+1796909322: Sending PUBACK to porta1 (m51255, rc0)
+1796909322: Received PUBACK from nodered-fechadura (Mid: 19, RC:0)
+1796909323: Received PINGREQ from porta1
+1796909323: Sending PINGRESP to porta1
+1796909326: Received PINGREQ from nodered-fechadura
+1796909326: Sending PINGRESP to nodered-fechadura
+1796909326: Received PUBLISH from porta1 (d0, q1, r0, m47014, 'casa/porta/porta1/evento', ... (182 bytes))
+1796909326: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m20, 'casa/porta/porta1/evento', ... (182 bytes))
+1796909326: Sending PUBACK to porta1 (m47014, rc0)
+1796909326: Received PUBACK from nodered-fechadura (Mid: 20, RC:0)
+1796909326: Received PUBLISH from porta1 (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (111 bytes))
+1796909326: Sending PUBLISH to nodered-fechadura (d0, q0, r0, m0, 'casa/porta/porta1/telemetria', ... (111 bytes))
+1796909330: Received PUBLISH from porta1 (d0, q1, r0, m43397, 'casa/porta/porta1/evento', ... (182 bytes))
+1796909330: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m21, 'casa/porta/porta1/evento', ... (182 bytes))
+1796909330: Sending PUBACK to porta1 (m43397, rc0)
+1796909330: Received PUBACK from nodered-fechadura (Mid: 21, RC:0)
+1796909330: Received PUBLISH from porta1 (d0, q1, r1, m65233, 'casa/porta/porta1/estado', ... (9 bytes))
+1796909330: Sending PUBLISH to nodered-fechadura (d0, q1, r0, m22, 'casa/porta/porta1/estado', ... (9 bytes))
+1796909330: Sending PUBACK to porta1 (m65233, rc0)
+1796909330: Received PUBACK from nodered-fechadura (Mid: 22, RC:0)
+1796909334: Received PUBLISH from porta1 (d0, q1, r0, m226, 'casa/porta/porta1/

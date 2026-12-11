@@ -1,0 +1,385 @@
+{
+ "premissas": {
+  "sram_total_kb": 520,
+  "ram_livre_app_kb": {
+   "min": 120,
+   "tipico": 180,
+   "max": 260
+  },
+  "tls_pico_kb": {
+   "min": 36,
+   "tipico": 52,
+   "max": 70
+  },
+  "flash_total_mb": 4,
+  "flash_app_livre_kb": {
+   "min": 600,
+   "tipico": 1100,
+   "max": 1500
+  },
+  "cpu_mhz": 240,
+  "ciclos_por_mac_int8": {
+   "min": 4,
+   "tipico": 10,
+   "max": 20
+  },
+  "ciclos_por_butterfly_fft_float": {
+   "min": 20,
+   "tipico": 40,
+   "max": 70
+  },
+  "adc_bits_nominal": 12,
+  "adc_enob": {
+   "min": 8.5,
+   "tipico": 9.5,
+   "max": 10.5
+  },
+  "adc_inl_lsb": {
+   "min": 2,
+   "tipico": 6,
+   "max": 12
+  },
+  "adc_ruido_lsb_rms": {
+   "min": 1.5,
+   "tipico": 3.0,
+   "max": 6.0
+  },
+  "adc_taxa_max_hz": 20000,
+  "corrente_ma": {
+   "cpu_240": 45,
+   "wifi_tx": 240,
+   "wifi_rx": 100,
+   "modem_sleep": 22,
+   "light_sleep": 0.8,
+   "deep_sleep": 0.01,
+   "servo_pico": 450,
+   "servo_movendo": 160
+  },
+  "nvs_ciclos_por_setor": 100000
+ },
+ "pipelines": [
+  {
+   "pipeline": "1000Hz 300amostras caracteristicas",
+   "ram_pico_B": 11328.0,
+   "ram_com_tls_B": 64576.0,
+   "ram_livre_B": 184320,
+   "flash_B": 576,
+   "ms": {
+    "min": 1.8056666666666668,
+    "tipico": 3.4513333333333334,
+    "max": 5.919833333333333
+   },
+   "folga_tempo_real": 0.988,
+   "cabe": true
+  },
+  {
+   "pipeline": "1000Hz 300amostras so bandas8",
+   "ram_pico_B": 11328.0,
+   "ram_com_tls_B": 64576.0,
+   "ram_livre_B": 184320,
+   "flash_B": 576,
+   "ms": {
+    "min": 0.8228333333333333,
+    "tipico": 1.6456666666666666,
+    "max": 2.8799166666666665
+   },
+   "folga_tempo_real": 0.995,
+   "cabe": true
+  },
+  {
+   "pipeline": "1000Hz 300amostras rede tiny w8 d3 (1,4 mil params)",
+   "ram_pico_B": 7600.0,
+   "ram_com_tls_B": 60848.0,
+   "ram_livre_B": 184320,
+   "flash_B": 2028,
+   "ms": {
+    "min": 0.48186666666666667,
+    "tipico": 1.2046666666666668,
+    "max": 2.4093333333333335
+   },
+   "folga_tempo_real": 0.996,
+   "cabe": true
+  },
+  {
+   "pipeline": "1000Hz 300amostras rede tiny w16 d3 (4,1 mil params)",
+   "ram_pico_B": 8800.0,
+   "ram_com_tls_B": 62048.0,
+   "ram_livre_B": 184320,
+   "flash_B": 4724,
+   "ms": {
+    "min": 1.5704,
+    "tipico": 3.926,
+    "max": 7.852
+   },
+   "folga_tempo_real": 0.987,
+   "cabe": true
+  },
+  {
+   "pipeline": "500Hz 150amostras caracteristicas",
+   "ram_pico_B": 5728.0,
+   "ram_com_tls_B": 58976.0,
+   "ram_livre_B": 184320,
+   "flash_B": 576,
+   "ms": {
+    "min": 0.8026666666666666,
+    "tipico": 1.5253333333333334,
+    "max": 2.6093333333333333
+   },
+   "folga_tempo_real": 0.995,
+   "cabe": true
+  },
+  {
+   "pipeline": "500Hz 150amostras so bandas8",
+   "ram_pico_B": 5728.0,
+   "ram_com_tls_B": 58976.0,
+   "ram_livre_B": 184320,
+   "flash_B": 576,
+   "ms": {
+    "min": 0.36133333333333334,
+    "tipico": 0.7226666666666667,
+    "max": 1.2646666666666666
+   },
+   "folga_tempo_real": 0.998,
+   "cabe": true
+  },
+  {
+   "pipeline": "500Hz 150amostras rede tiny w8 d3 (1,4 mil params)",
+   "ram_pico_B": 4400.0,
+   "ram_com_tls_B": 57648.0,
+   "ram_livre_B": 184320,
+   "flash_B": 2028,
+   "ms": {
+    "min": 0.48186666666666667,
+    "tipico": 1.2046666666666668,
+    "max": 2.4093333333333335
+   },
+   "folga_tempo_real": 0.996,
+   "cabe": true
+  },
+  {
+   "pipeline": "500Hz 150amostras rede tiny w16 d3 (4,1 mil params)",
+   "ram_pico_B": 5600.0,
+   "ram_com_tls_B": 58848.0,
+   "ram_livre_B": 184320,
+   "flash_B": 4724,
+   "ms": {
+    "min": 1.5704,
+    "tipico": 3.926,
+    "max": 7.852
+   },
+   "folga_tempo_real": 0.987,
+   "cabe": true
+  },
+  {
+   "pipeline": "250Hz 75amostras caracteristicas",
+   "ram_pico_B": 2928.0,
+   "ram_com_tls_B": 56176.0,
+   "ram_livre_B": 184320,
+   "flash_B": 576,
+   "ms": {
+    "min": 0.35133333333333333,
+    "tipico": 0.6626666666666666,
+    "max": 1.1296666666666666
+   },
+   "folga_tempo_real": 0.998,
+   "cabe": true
+  },
+  {
+   "pipeline": "250Hz 75amostras so bandas8",
+   "ram_pico_B": 2928.0,
+   "ram_com_tls_B": 56176.0,
+   "ram_livre_B": 184320,
+   "flash_B": 576,
+   "ms": {
+    "min": 0.15566666666666668,
+    "tipico": 0.31133333333333335,
+    "max": 0.5448333333333333
+   },
+   "folga_tempo_real": 0.999,
+   "cabe": true
+  },
+  {
+   "pipeline": "250Hz 75amostras rede tiny w8 d3 (1,4 mil params)",
+   "ram_pico_B": 2800.0,
+   "ram_com_tls_B": 56048.0,
+   "ram_livre_B": 184320,
+   "flash_B": 2028,
+   "ms": {
+    "min": 0.48186666666666667,
+    "tipico": 1.2046666666666668,
+    "max": 2.4093333333333335
+   },
+   "folga_tempo_real": 0.996,
+   "cabe": true
+  },
+  {
+   "pipeline": "250Hz 75amostras rede tiny w16 d3 (4,1 mil params)",
+   "ram_pico_B": 4000.0,
+   "ram_com_tls_B": 57248.0,
+   "ram_livre_B": 184320,
+   "flash_B": 4724,
+   "ms": {
+    "min": 1.5704,
+    "tipico": 3.926,
+    "max": 7.852
+   },
+   "folga_tempo_real": 0.987,
+   "cabe": true
+  },
+  {
+   "pipeline": "125Hz 38amostras caracteristicas",
+   "ram_pico_B": 1540.0,
+   "ram_com_tls_B": 54788.0,
+   "ram_livre_B": 184320,
+   "flash_B": 576,
+   "ms": {
+    "min": 0.15293333333333334,
+    "tipico": 0.2856,
+    "max": 0.4846
+   },
+   "folga_tempo_real": 0.999,
+   "cabe": true
+  },
+  {
+   "pipeline": "125Hz 38amostras so bandas8",
+   "ram_pico_B": 1540.0,
+   "ram_com_tls_B": 54788.0,
+   "ram_livre_B": 184320,
+   "flash_B": 576,
+   "ms": {
+    "min": 0.06633333333333333,
+    "tipico": 0.13266666666666665,
+    "max": 0.23216666666666666
+   },
+   "folga_tempo_real": 1.0,
+   "cabe": true
+  },
+  {
+   "pipeline": "125Hz 38amostras rede tiny w8 d3 (1,4 mil params)",
+   "ram_pico_B": 2004.0,
+   "ram_com_tls_B": 55252.0,
+   "ram_livre_B": 184320,
+   "flash_B": 2028,
+   "ms": {
+    "min": 0.48186666666666667,
+    "tipico": 1.2046666666666668,
+    "max": 2.4093333333333335
+   },
+   "folga_tempo_real": 0.996,
+   "cabe": true
+  },
+  {
+   "pipeline": "125Hz 38amostras rede tiny w16 d3 (4,1 mil params)",
+   "ram_pico_B": 3204.0,
+   "ram_com_tls_B": 56452.0,
+   "ram_livre_B": 184320,
+   "flash_B": 4724,
+   "ms": {
+    "min": 1.5704,
+    "tipico": 3.926,
+    "max": 7.852
+   },
+   "folga_tempo_real": 0.987,
+   "cabe": true
+  }
+ ],
+ "bateria": [
+  {
+   "escuta": "always_on",
+   "batidas_dia": 5,
+   "mAh_dia": 1200.64,
+   "dias": 1.7
+  },
+  {
+   "escuta": "always_on",
+   "batidas_dia": 20,
+   "mAh_dia": 1201.11,
+   "dias": 1.7
+  },
+  {
+   "escuta": "always_on",
+   "batidas_dia": 60,
+   "mAh_dia": 1202.38,
+   "dias": 1.7
+  },
+  {
+   "escuta": "modem_sleep",
+   "batidas_dia": 5,
+   "mAh_dia": 528.64,
+   "dias": 3.9
+  },
+  {
+   "escuta": "modem_sleep",
+   "batidas_dia": 20,
+   "mAh_dia": 529.11,
+   "dias": 3.9
+  },
+  {
+   "escuta": "modem_sleep",
+   "batidas_dia": 60,
+   "mAh_dia": 530.38,
+   "dias": 3.9
+  },
+  {
+   "escuta": "light_sleep",
+   "batidas_dia": 5,
+   "mAh_dia": 28.43,
+   "dias": 73.2
+  },
+  {
+   "escuta": "light_sleep",
+   "batidas_dia": 20,
+   "mAh_dia": 29.01,
+   "dias": 71.7
+  },
+  {
+   "escuta": "light_sleep",
+   "batidas_dia": 60,
+   "mAh_dia": 30.58,
+   "dias": 68.0
+  },
+  {
+   "escuta": "wake_on_knock",
+   "batidas_dia": 5,
+   "mAh_dia": 5.15,
+   "dias": 404.2
+  },
+  {
+   "escuta": "wake_on_knock",
+   "batidas_dia": 20,
+   "mAh_dia": 5.73,
+   "dias": 362.8
+  },
+  {
+   "escuta": "wake_on_knock",
+   "batidas_dia": 60,
+   "mAh_dia": 7.3,
+   "dias": 284.9
+  }
+ ],
+ "desgaste_anos": {
+  "1": 547.945205479452,
+  "10": 54.794520547945204,
+  "100": 5.47945205479452,
+  "1000": 0.547945205479452
+ },
+ "adc_esp32": {
+  "min": 0.24479545454545454,
+  "tipico": 0.2444602272727273,
+  "max": 0.2435681818181818
+ },
+ "int8": {
+  "relu": {
+   "cos_float_int8_medio": 0.9950272043546041,
+   "cos_pior": 0.9561628103256226,
+   "eer_float": 0.1746875,
+   "eer_int8": 0.1780208333333333
+  },
+  "pau": {
+   "cos_float_int8_medio": 0.9956734577814738,
+   "cos_pior": 0.9710577925046285,
+   "eer_float": 0.18427083333333336,
+   "eer_int8": 0.18458333333333332
+  }
+ }
+}

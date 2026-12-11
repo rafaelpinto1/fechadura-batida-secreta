@@ -1,0 +1,614 @@
+{
+ "frota_10k": {
+  "dispositivos": 10000,
+  "dias": 1.0,
+  "qos": 1,
+  "perda": 0.05,
+  "rtt_ms": 60,
+  "heartbeat_s": 300,
+  "enviadas": 3413282,
+  "entregues_unicas": 3080165,
+  "duplicadas_descartadas": 161893,
+  "retransmissoes": 332832,
+  "lat_p50_s": 0.03323276143055409,
+  "lat_p99_s": 4.0566144366878865,
+  "assinaturas": {
+   "ok": 3080165,
+   "mac_invalido": 0,
+   "repetida": 162191,
+   "fora_da_janela": 0
+  },
+  "tempo_real_s": 293.2
+ },
+ "varredura": [
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.0,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 2920063,
+   "entregues_unicas": 2920043,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.03200512632338359,
+   "lat_p99_s": 0.12302612743642394,
+   "assinaturas": {
+    "ok": 2920043,
+    "mac_invalido": 0,
+    "repetida": 19,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 507.4,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.0,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 615807,
+   "entregues_unicas": 615804,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.0319946468098351,
+   "lat_p99_s": 0.12329492936878506,
+   "assinaturas": {
+    "ok": 615804,
+    "mac_invalido": 0,
+    "repetida": 3,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 128.6,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.01,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 2919835,
+   "entregues_unicas": 2890537,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.03197858797648223,
+   "lat_p99_s": 0.12318404231366036,
+   "assinaturas": {
+    "ok": 2890537,
+    "mac_invalido": 0,
+    "repetida": 14,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 310.8,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.01,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 616275,
+   "entregues_unicas": 610115,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.032001937556287885,
+   "lat_p99_s": 0.12325823718820171,
+   "assinaturas": {
+    "ok": 610115,
+    "mac_invalido": 0,
+    "repetida": 5,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 43.7,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.05,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 2919627,
+   "entregues_unicas": 2773039,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.03201250145502854,
+   "lat_p99_s": 0.12306026847886202,
+   "assinaturas": {
+    "ok": 2773039,
+    "mac_invalido": 0,
+    "repetida": 20,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 178.9,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.05,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 615865,
+   "entregues_unicas": 585120,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.031987860769731924,
+   "lat_p99_s": 0.1230994267958162,
+   "assinaturas": {
+    "ok": 585120,
+    "mac_invalido": 0,
+    "repetida": 0,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 51.9,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.15,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 2920294,
+   "entregues_unicas": 2482149,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.03202381250594044,
+   "lat_p99_s": 0.12271505171025639,
+   "assinaturas": {
+    "ok": 2482149,
+    "mac_invalido": 0,
+    "repetida": 12,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 176.6,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.15,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 615834,
+   "entregues_unicas": 523473,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.03207315303734504,
+   "lat_p99_s": 0.12400682637526188,
+   "assinaturas": {
+    "ok": 523473,
+    "mac_invalido": 0,
+    "repetida": 3,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 36.8,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.3,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 2920171,
+   "entregues_unicas": 2044388,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.032005819552068715,
+   "lat_p99_s": 0.12295125910904924,
+   "assinaturas": {
+    "ok": 2044388,
+    "mac_invalido": 0,
+    "repetida": 12,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 153.6,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 0,
+   "perda": 0.3,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 615751,
+   "entregues_unicas": 430640,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.0320285412492467,
+   "lat_p99_s": 0.12251804586907378,
+   "assinaturas": {
+    "ok": 430640,
+    "mac_invalido": 0,
+    "repetida": 2,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 34.0,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.0,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 2919587,
+   "entregues_unicas": 2919567,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.031980731728253886,
+   "lat_p99_s": 0.12353108591094492,
+   "assinaturas": {
+    "ok": 2919567,
+    "mac_invalido": 0,
+    "repetida": 20,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 191.6,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.0,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 615803,
+   "entregues_unicas": 615800,
+   "duplicadas_descartadas": 0,
+   "retransmissoes": 0,
+   "lat_p50_s": 0.03206487432180438,
+   "lat_p99_s": 0.1235506612118843,
+   "assinaturas": {
+    "ok": 615800,
+    "mac_invalido": 0,
+    "repetida": 3,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 42.3,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.01,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 2979103,
+   "entregues_unicas": 2919896,
+   "duplicadas_descartadas": 29661,
+   "retransmissoes": 59142,
+   "lat_p50_s": 0.03222551920782735,
+   "lat_p99_s": 0.26712681862407534,
+   "assinaturas": {
+    "ok": 2919896,
+    "mac_invalido": 0,
+    "repetida": 29726,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 192.1,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.01,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 628351,
+   "entregues_unicas": 615902,
+   "duplicadas_descartadas": 6222,
+   "retransmissoes": 12438,
+   "lat_p50_s": 0.032219099750818714,
+   "lat_p99_s": 0.276618475436552,
+   "assinaturas": {
+    "ok": 615902,
+    "mac_invalido": 0,
+    "repetida": 6233,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 42.4,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.05,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 3236044,
+   "entregues_unicas": 2919830,
+   "duplicadas_descartadas": 153905,
+   "retransmissoes": 315956,
+   "lat_p50_s": 0.033205634211299184,
+   "lat_p99_s": 4.057053480919349,
+   "assinaturas": {
+    "ok": 2919830,
+    "mac_invalido": 0,
+    "repetida": 154188,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 198.8,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.05,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 682680,
+   "entregues_unicas": 616059,
+   "duplicadas_descartadas": 32649,
+   "retransmissoes": 66564,
+   "lat_p50_s": 0.03324862027875497,
+   "lat_p99_s": 4.056167623106157,
+   "assinaturas": {
+    "ok": 616059,
+    "mac_invalido": 0,
+    "repetida": 32707,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 43.7,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.15,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 4033480,
+   "entregues_unicas": 2919237,
+   "duplicadas_descartadas": 509819,
+   "retransmissoes": 1113189,
+   "lat_p50_s": 0.03628102616130491,
+   "lat_p99_s": 8.039581486936077,
+   "assinaturas": {
+    "ok": 2919237,
+    "mac_invalido": 0,
+    "repetida": 510836,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 215.9,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.15,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 851602,
+   "entregues_unicas": 615727,
+   "duplicadas_descartadas": 107385,
+   "retransmissoes": 235657,
+   "lat_p50_s": 0.036340868024126394,
+   "lat_p99_s": 8.040073636943598,
+   "assinaturas": {
+    "ok": 615727,
+    "mac_invalido": 0,
+    "repetida": 107583,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 46.4,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.3,
+   "rtt_ms": 60,
+   "heartbeat_s": 60,
+   "enviadas": 5751882,
+   "entregues_unicas": 2911256,
+   "duplicadas_descartadas": 1114836,
+   "retransmissoes": 2832018,
+   "lat_p50_s": 0.04393882679869421,
+   "lat_p99_s": 12.048404162637054,
+   "assinaturas": {
+    "ok": 2911256,
+    "mac_invalido": 0,
+    "repetida": 1117099,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 240.3,
+   "perda_de_eventos_%": 0.0
+  },
+  {
+   "dispositivos": 2000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.3,
+   "rtt_ms": 60,
+   "heartbeat_s": 300,
+   "enviadas": 1212907,
+   "entregues_unicas": 614272,
+   "duplicadas_descartadas": 234682,
+   "retransmissoes": 596686,
+   "lat_p50_s": 0.04397996468105703,
+   "lat_p99_s": 12.048976876737798,
+   "assinaturas": {
+    "ok": 614272,
+    "mac_invalido": 0,
+    "repetida": 235199,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 51.1,
+   "perda_de_eventos_%": 0.0
+  }
+ ],
+ "rtt": [
+  {
+   "dispositivos": 1000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.05,
+   "rtt_ms": 30,
+   "heartbeat_s": 300,
+   "enviadas": 340957,
+   "entregues_unicas": 307968,
+   "duplicadas_descartadas": 16098,
+   "retransmissoes": 32964,
+   "lat_p50_s": 0.017589631674127304,
+   "lat_p99_s": 4.029001642112471,
+   "assinaturas": {
+    "ok": 307968,
+    "mac_invalido": 0,
+    "repetida": 16125,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 21.5
+  },
+  {
+   "dispositivos": 1000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.05,
+   "rtt_ms": 100,
+   "heartbeat_s": 300,
+   "enviadas": 341328,
+   "entregues_unicas": 307994,
+   "duplicadas_descartadas": 16342,
+   "retransmissoes": 33302,
+   "lat_p50_s": 0.05412038262875285,
+   "lat_p99_s": 4.093116701108884,
+   "assinaturas": {
+    "ok": 307994,
+    "mac_invalido": 0,
+    "repetida": 16375,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 21.2
+  },
+  {
+   "dispositivos": 1000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.05,
+   "rtt_ms": 300,
+   "heartbeat_s": 300,
+   "enviadas": 341162,
+   "entregues_unicas": 307665,
+   "duplicadas_descartadas": 16241,
+   "retransmissoes": 33460,
+   "lat_p50_s": 0.15811524688615464,
+   "lat_p99_s": 4.278780054881354,
+   "assinaturas": {
+    "ok": 307665,
+    "mac_invalido": 0,
+    "repetida": 16281,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 21.1
+  },
+  {
+   "dispositivos": 1000,
+   "dias": 1.0,
+   "qos": 1,
+   "perda": 0.05,
+   "rtt_ms": 1000,
+   "heartbeat_s": 300,
+   "enviadas": 341170,
+   "entregues_unicas": 307834,
+   "duplicadas_descartadas": 16328,
+   "retransmissoes": 33282,
+   "lat_p50_s": 0.5228617718057649,
+   "lat_p99_s": 4.925724487276638,
+   "assinaturas": {
+    "ok": 307834,
+    "mac_invalido": 0,
+    "repetida": 16383,
+    "fora_da_janela": 0
+   },
+   "tempo_real_s": 20.8
+  }
+ ],
+ "relogio": [
+  {
+   "skew_s": 0,
+   "rejeitadas_fora_da_janela": 0,
+   "aceitas": 12342
+  },
+  {
+   "skew_s": 10,
+   "rejeitadas_fora_da_janela": 0,
+   "aceitas": 12342
+  },
+  {
+   "skew_s": 25,
+   "rejeitadas_fora_da_janela": 4,
+   "aceitas": 12341
+  },
+  {
+   "skew_s": 31,
+   "rejeitadas_fora_da_janela": 12478,
+   "aceitas": 0
+  },
+  {
+   "skew_s": 60,
+   "rejeitadas_fora_da_janela": 12478,
+   "aceitas": 0
+  },
+  {
+   "skew_s": 300,
+   "rejeitadas_fora_da_janela": 12478,
+   "aceitas": 0
+  }
+ ],
+ "banco": {
+  "dispositivos": 10000,
+  "linhas_amostra": 3080000,
+  "mb_amostra": 294.3,
+  "insercao_linhas_por_s": 61219,
+  "mb_por_dia": 294.3,
+  "gb_por_ano": 107.4,
+  "linhas_por_ano": 1124200000,
+  "consultas": {
+   "ultimos_20_eventos_de_1_porta": {
+    "ms": 0.14,
+    "linhas": 20
+   },
+   "falhas_ultimas_24h_todas_as_portas": {
+    "ms": 477.36,
+    "linhas": 9508
+   },
+   "margem_media_por_dia_1_porta (deriva)": {
+    "ms": 0.22,
+    "linhas": 1
+   },
+   "portas_sem_sinal_ha_1h": {
+    "ms": 284.49,
+    "linhas": 0
+   },
+   "contagem_total": {
+    "ms": 70.6,
+    "linhas": 1
+   }
+  }
+ }
+}

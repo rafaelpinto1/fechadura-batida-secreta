@@ -1,0 +1,115 @@
+{
+ "alvo_eer_mesmo_dia": 0.2610294117647059,
+ "alvo_razao_sessao_batida": 0.8343317011677365,
+ "proporcoes_reais_dentro_do_dia": [
+  0.45832637273832444,
+  0.24637609360576923,
+  0.29529753365590633
+ ],
+ "grade": [
+  {
+   "alpha": 0.9,
+   "alpha_s": 0.7,
+   "eer": 0.29403124999999997,
+   "razao_sessao_batida": 0.5186613151579017,
+   "perda": 5.6389255900582675,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 1.2,
+   "alpha_s": 0.7,
+   "eer": 0.23111718750000002,
+   "razao_sessao_batida": 0.5276253053131108,
+   "perda": 5.174992989763815,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 1.6,
+   "alpha_s": 0.7,
+   "eer": 0.1793046875,
+   "razao_sessao_batida": 0.5374960111672124,
+   "perda": 11.33709736718411,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 2.0,
+   "alpha_s": 0.7,
+   "eer": 0.1442421875,
+   "razao_sessao_batida": 0.5334897595415379,
+   "perda": 19.177211894568394,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 0.9,
+   "alpha_s": 1.0,
+   "eer": 0.3735859375,
+   "razao_sessao_batida": 0.8165213836389994,
+   "perda": 14.090733091132117,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 1.2,
+   "alpha_s": 1.0,
+   "eer": 0.32060937500000003,
+   "razao_sessao_batida": 0.8286199275139624,
+   "perda": 3.945641103833198,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 1.6,
+   "alpha_s": 1.0,
+   "eer": 0.2606953125,
+   "razao_sessao_batida": 0.8347315493679834,
+   "perda": 0.00013113051334072542,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 2.0,
+   "alpha_s": 1.0,
+   "eer": 0.2150234375,
+   "razao_sessao_batida": 0.8250818456532226,
+   "perda": 2.355524512362619,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 0.9,
+   "alpha_s": 1.3,
+   "eer": 0.4166484375,
+   "razao_sessao_batida": 1.1357889232098783,
+   "perda": 30.94704382184083,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 1.2,
+   "alpha_s": 1.3,
+   "eer": 0.3760703125,
+   "razao_sessao_batida": 1.1472543304980896,
+   "perda": 19.056924133187394,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 1.6,
+   "alpha_s": 1.3,
+   "eer": 0.3216953125,
+   "razao_sessao_batida": 1.1424413161130726,
+   "perda": 8.308458783216768,
+   "n_sementes": 4
+  },
+  {
+   "alpha": 2.0,
+   "alpha_s": 1.3,
+   "eer": 0.27470312500000005,
+   "razao_sessao_batida": 1.1459510419573322,
+   "perda": 4.523594417563054,
+   "n_sementes": 2
+  }
+ ],
+ "escolhido": {
+  "alpha": 1.6,
+  "alpha_s": 1.0,
+  "eer": 0.2606953125,
+  "razao_sessao_batida": 0.8347315493679834,
+  "perda": 0.00013113051334072542,
+  "n_sementes": 4
+ }
+}

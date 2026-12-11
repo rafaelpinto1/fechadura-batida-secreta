@@ -1,0 +1,384 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,array,amsmath,amssymb}
+\usepackage{flafter}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\urlstyle{same}
+\sloppy
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\makeatletter\@secpenalty=0\makeatother % evita a quebra de pagina antecipada antes de um titulo (sobrava espaco em branco)
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\algorithmicrequire}{\textbf{Entrada:}}
+\renewcommand{\algorithmicensure}{\textbf{Saída:}}
+\renewcommand{\algorithmicwhile}{\textbf{enquanto}}
+\renewcommand{\algorithmicdo}{\textbf{faça}}
+\renewcommand{\algorithmicif}{\textbf{se}}
+\renewcommand{\algorithmicthen}{\textbf{então}}
+
+% VERSAO DE 10/12/2026 (entrega da P2): prototipo PARCIAL e os testes feitos nele em 07/12 e 10/12/2026.
+% Este texto so afirma o que foi feito. Desde 10/12/2026: as batidas vem do microfone de um computador, que executa so a
+% regra de inicio e manda os instantes pela USB; a placa ESP32-P4, na rede Wi-Fi, verifica, assina, publica por MQTT/TLS,
+% recebe comandos e aciona servomotor e buzzer. A amostragem do sensor na placa NAO foi executada (nao ha sensor).
+% Versoes anteriores: main_antes_prototipo_07-12.tex e main_antes_placa_rede_10-12.tex.
+% A versao longa anterior (21 paginas) esta no git (commit 6ce014d) e em versao_longa_21p_01-12-2026.pdf.
+
+\title{Fechadura Inteligente Acessível por Batida Secreta com MQTT Seguro:\\ Projeto e Análise de Viabilidade do Ritmo e da Vibração}
+
+\author{Rafael Pinto\inst{1}}
+
+\address{Programa de Pós-Graduação em Ciência da Computação (PPCIC)\\
+  Universidade Federal de Ciência e Inovação do Rio de Janeiro (UFCI/RJ)\\
+  Rio de Janeiro -- RJ -- Brasil
+  \email{rafael.pinto.1@aluno.cefet-rj.br}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Opening a door with a key is hard for people with visual impairment, and smart locks often require screens and have had security flaws. This work proposes a low-cost lock in which a sensor on the door captures the knocks and a microcontroller verifies the secret rhythm. The feedback is the movement of the latch, and each attempt is recorded through encrypted MQTT messages. In a public dataset of real knocks, an impact onset rule detects 99\% of the knocks, and the knock vibration, studied as a second factor, has an equal error rate of 26\% between people recorded on the same day. In a partial prototype, in which a microphone replaces the sensor, a networked ESP32-P4 board verifies the rhythms, publishes the events and refuses the invalid connections and messages tested.
+\end{abstract}
+
+\begin{resumo}
+Abrir uma porta com chave é difícil para pessoas com deficiência visual, e as fechaduras inteligentes costumam exigir telas e já tiveram falhas de segurança. Este trabalho propõe uma fechadura de baixo custo em que um sensor na porta capta as batidas e um microcontrolador verifica o ritmo secreto. O retorno é o movimento da trava, e cada tentativa é registrada por mensagens MQTT cifradas. Em uma base pública de batidas reais, uma regra de início de impacto detecta 99\% das batidas, e a vibração da batida, estudada como segundo fator, tem taxa de erro igual de 26\% entre pessoas gravadas no mesmo dia. Em um protótipo parcial, em que um microfone substitui o sensor, uma placa ESP32-P4 ligada à rede verifica os ritmos, publica os eventos e recusa as conexões e mensagens inválidas testadas.
+\end{resumo}
+
+% =====================================================================================
+\section{Introdução}
+\label{sec:intro}
+
+A chave mecânica exige localizar a fechadura e encaixar a chave, tarefas que dependem da visão. Pelo menos 2,2 bilhões de pessoas no mundo têm alguma deficiência visual \cite{WHO2019}. Para essas pessoas, abrir a própria casa sem depender da visão é uma questão de autonomia e de segurança \cite{Barsha2019}.
+
+As fechaduras inteligentes substituem a chave por cartão, teclado, biometria ou aplicativo de celular. Esses meios pressupõem que o usuário encontre um leitor, um teclado ou uma tela. Além disso, a ligação da porta à rede traz os riscos da Internet das Coisas (IoT, \textit{Internet of Things}): em cinco fechaduras comerciais, falhas de projeto permitem o acesso não autorizado à residência \cite{Ho2016}.
+
+Bater na porta é uma forma de entrada que dispensa a visão, e fechaduras por batida secreta já foram construídas com sensor piezoelétrico e microcontrolador \cite{HarshaVardhini2025,Ardiansyah2026}. O ritmo das batidas, porém, é um segredo fraco, pois é recuperado de forma automática, a partir do som, em mais de 85\% dos casos \cite{BadSounds2015}. A vibração que a batida produz na porta é investigada como biometria, com 1,87\% de impostores aceitos, mas com processamento em um \textit{notebook} \cite{HandKey2024}. Nas fontes consultadas, nenhum trabalho reúne verificação em microcontrolador, avaliação contra impostores e comunicação protegida.
+
+Este trabalho propõe uma fechadura em que um sensor piezoelétrico preso à porta capta as batidas e um microcontrolador ESP32 verifica o ritmo no próprio dispositivo. O retorno ao usuário é o movimento da trava, percebido pelo tato. Cada tentativa é publicada pelo protocolo MQTT (\textit{Message Queuing Telemetry Transport}) \cite{MQTT2019} e gravada em um banco de dados, que o morador ou um familiar consulta. A vibração das batidas é estudada como segundo fator, porque depende de quem bate, e não só do ritmo.
+
+O objetivo geral é projetar essa fechadura, avaliar a viabilidade de seus componentes e implementar um protótipo parcial. Os objetivos específicos são três: (i) definir uma regra de detecção das batidas com sinais reais; (ii) medir quanto a vibração distingue as pessoas; e (iii) verificar, no protótipo, o registro das tentativas e a rejeição de mensagens forjadas, repetidas ou fora da janela de tempo. A avaliação usa uma base pública com batidas de 15 pessoas em uma mesa \cite{Hettstedt2026} e um protótipo de bancada. O escopo se limita a sinais amostrados a 1~kHz e não inclui testes com pessoas cegas.
+
+As contribuições em relação ao estado da arte são três. A primeira é o projeto de uma fechadura por batida para uso sem visão, com verificação local e comunicação protegida. A segunda é uma regra de detecção fundamentada no decaimento medido do sinal. A terceira é a evidência de que a avaliação usual superestima a vibração como biometria quando cada pessoa é gravada em um único dia.
+
+Os resultados indicam que a regra de detecção proposta encontra 99,1\% das batidas reais. A vibração tem taxa de erro igual de 13\% na avaliação usual, mas de 26\% entre pessoas gravadas no mesmo dia. No protótipo, em que um microfone substitui o sensor piezoelétrico, uma placa ESP32-P4 ligada à rede verifica os ritmos e recusa as conexões e mensagens inválidas testadas.
+
+O restante do texto está organizado como segue. A Seção~\ref{sec:estado} trata dos trabalhos relacionados, e a Seção~\ref{sec:proposta} apresenta a proposta. A Seção~\ref{sec:resultados} descreve os testes e discute os resultados, e a Seção~\ref{sec:conclusao} conclui o texto.
+
+% =====================================================================================
+\section{Estado da Arte}
+\label{sec:estado}
+
+Esta seção descreve a busca na literatura e compara os trabalhos relacionados. A busca combina \textit{snowballing}, a partir de nove trabalhos, e um mapa sistemático feito em 17/11/2026 na base aberta Semantic Scholar, em títulos e resumos de 2015 a 2026. A cadeia principal é (\textit{knock} OU \textit{tap} OU \textit{rhythm} OU \textit{vibration}) E (\textit{authentication} OU \textit{unlock} OU \textit{keyless} OU ``\textit{access control}'') E (\textit{door} OU \textit{lock} OU IoT OU ``\textit{smart home}'' OU \textit{microcontroller} OU \textit{embedded}), e outras duas cadeias tratam de senhas por ritmo e de biometria em microcontrolador. As três cadeias retornam 920 trabalhos distintos. São incluídos 52, que tratam de autenticação de pessoas por batida, toque, ritmo ou vibração, ou de biometria em microcontrolador.
+
+Os trabalhos selecionados formam três grupos: sistemas de acesso de baixo custo, vibração como biometria e senhas por ritmo. A Tabela~\ref{tab:comparacao} compara os principais trabalhos lidos por completo. A coluna Avaliação indica o tamanho do teste e se há imitação, e a coluna Sem visão indica se o uso por pessoas sem visão é projetado, apenas alegado ou não tratado.
+
+O primeiro grupo reúne sistemas construídos com microcontrolador ou computador de baixo custo. Uma fechadura por batida secreta compara o número de batidas e os intervalos e bloqueia após falhas; ela dispensa chave e cartão, mas não tem rede, registro nem medida de erro \cite{HarshaVardhini2025}. Outra combina batida e comando de voz em um ESP32, com foco em idosos e pessoas com deficiência, mas é avaliada com dez tentativas, sem impostores \cite{Ardiansyah2026}. Uma terceira verifica o ritmo e a força das batidas em um botão sensível à pressão, e seis pessoas entram depois de instruídas sobre o ritmo e a força \cite{Aydemir2019}. Para pessoas com deficiência visual, há um sistema com reconhecimento facial e de voz, de custo maior e sensível à iluminação e ao ruído \cite{Barsha2019}.
+
+\begin{table}[!ht]
+\centering
+\caption{Trabalhos relacionados e a proposta (elaboração própria).}
+\label{tab:comparacao}
+{\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{1.4cm}@{}}
+\toprule
+\textbf{Trabalho} & \textbf{Sensor} & \textbf{Verificação} & \textbf{Fator} & \textbf{Avaliação} & \textbf{Canal} & \textbf{Sem visão} \\
+\midrule
+Harsha Vardhini et al. (2025) & piezoelétrico & microcontrolador & ritmo & não relatada & sem rede & não \\
+Ardiansyah et al. (2026) & piezoelétrico e voz & ESP32 e nuvem & ritmo & 10 tentativas & não descrito & não \\
+Aydemir e Toslak (2019) & botão de pressão & computador & ritmo e força & 50 tentativas, imitação & não descrito & não \\
+Barsha et al. (2019) & câmera e voz & Raspberry Pi & rosto e voz & 5 videntes & não descrito & projetado \\
+Cao et al. (2024) & acelerômetro & \textit{notebook} & vibração & 47 pessoas, imitação & não descrito & não \\
+Chen et al. (2015) & tela de toque & \textit{tablet} & ritmo e toque & 32 pessoas, imitação & não descrito & alegado \\
+Proposta & piezoelétrico (protótipo: microfone) & ESP32 & ritmo & 1 usuário, sem imitação & cifrado e assinado & projetado \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+O segundo grupo usa a vibração do toque como biometria. Esses trabalhos relatam três taxas. A taxa de falsa aceitação (FAR) é a fração de tentativas de impostores aceitas, e a taxa de falsa rejeição é a fração de tentativas legítimas rejeitadas. A taxa de erro igual (EER) é o valor em que as duas se igualam. A vibração da batida na porta, captada por um acelerômetro amostrado a 10~kHz, resulta em FAR de 1,87\% e falsa rejeição de 2,72\% com 47 pessoas, e em FAR de 2,04\% sob imitação \cite{HandKey2024}. As limitações desse trabalho são o processamento em um \textit{notebook}, a batida restrita a uma área marcada da porta e o uso de uma única batida, sem ritmo.
+
+O terceiro grupo trata de senhas por ritmo. Um único sensor binário é suficiente para verificar um ritmo, com 83,2\% de aceitação do usuário legítimo e 10,7\% de sucesso de quem ouviu e viu a entrada \cite{TapSongs2009}. A combinação do ritmo com o modo de executá-lo em telas sensíveis ao toque é avaliada com 32 voluntários, com classificador treinado em um computador \cite{RhyAuth2015}.
+
+A Tabela~\ref{tab:comparacao} mostra que os elementos do problema existem em separado. As fechaduras por batida verificam em microcontrolador, mas não relatam erro contra impostores nem protegem a comunicação, e os trabalhos de vibração e de ritmo avaliam a imitação, mas verificam em \textit{notebook} ou \textit{tablet}. Dois trabalhos próximos, sem texto completo disponível, foram analisados pelo resumo: um reconhece batidas com ESP32 e sensor piezoelétrico \cite{Arora2025}, e o outro autentica usuários pela vibração da batida \cite{Xu2024ICMC}.
+% =====================================================================================
+\section{Apresentação da Proposta}
+\label{sec:proposta}
+
+A proposta acrescenta um módulo eletrônico a uma porta comum. As Seções~\ref{sec:algoritmo} a~\ref{sec:seguranca} descrevem o projeto, e a Seção~\ref{sec:prototipo}, o que foi implementado e no que difere dele. A Figura~\ref{fig:arquitetura} apresenta a arquitetura em três camadas. Na percepção, um sensor piezoelétrico colado à porta capta as batidas, o ESP32 verifica a tentativa e um servomotor move a trava. Na rede, o ESP32 troca mensagens com um \textit{broker} MQTT por Wi-Fi, com TLS (\textit{Transport Layer Security}). Na aplicação, o Node-RED grava os eventos no PostgreSQL e atende o painel \textit{web}.
+
+% Para voltar a figura em 3D de 12/11/2026, troque o ambiente tikzpicture por:
+%   \includegraphics[width=\linewidth]{figura_arquitetura.png}
+% O diagrama abaixo segue as regras de mc-07: tons de cinza, fundo branco, sem 3D e fonte de 10 pt (a menor do texto).
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >={Latex[length=4.5pt]},
+  camada/.style={draw=black!40, fill=black!5, rounded corners=3pt},
+  bloco/.style={draw, fill=white, align=center, inner sep=3pt, minimum height=0.72cm, text width=#1},
+  ator/.style={draw, dashed, fill=white, align=center, inner sep=3pt, minimum height=0.72cm, rounded corners=8pt, text width=#1}]
+\path[camada] (0,-1.75) rectangle (3.4,1.95);
+\path[camada] (6.1,-1.75) rectangle (9.0,1.95);
+\path[camada] (9.9,-1.75) rectangle (15.0,1.95);
+\node[anchor=north west, font=\footnotesize\bfseries] at (0.05,1.93) {Percepção};
+\node[anchor=north west, font=\footnotesize\bfseries] at (6.15,1.93) {Rede};
+\node[anchor=north west, font=\footnotesize\bfseries] at (9.95,1.93) {Aplicação};
+\node[bloco=2.9cm] (piezo) at (1.7,0.85) {Sensor piezoelétrico};
+\node[bloco=2.9cm] (esp) at (1.7,-0.1) {ESP32};
+\node[bloco=2.9cm] (servo) at (1.7,-1.1) {Servomotor (trava)};
+\node[bloco=2.2cm] (broker) at (7.55,-0.1) {\textit{Broker} MQTT (Mosquitto)};
+\node[bloco=1.6cm] (nodered) at (11.0,-0.1) {Node-RED};
+\node[bloco=1.9cm] (banco) at (13.7,0.85) {PostgreSQL};
+\node[bloco=1.9cm] (painel) at (13.7,-0.1) {Painel \textit{web}};
+\node[ator=1.9cm] (usuario) at (13.7,-1.17) {Morador ou familiar};
+\draw[->] (piezo) -- (esp);
+\draw[->] (esp) -- (servo);
+\draw[<->] (esp) -- node[above]{Wi-Fi} node[below]{MQTT com TLS} (broker);
+\draw[<->] (broker) -- (nodered);
+\draw[<->] (nodered) |- (banco);
+\draw[<->] (nodered) -- (painel);
+\draw[<->] (painel) -- (usuario);
+\end{tikzpicture}
+\caption{Arquitetura da proposta em três camadas. As setas indicam o sentido dos dados, e o contorno tracejado, o usuário da aplicação (elaboração própria).}
+\label{fig:arquitetura}
+\end{figure}
+
+\subsection{Módulo da porta e algoritmo de verificação}
+\label{sec:algoritmo}
+
+O sensor piezoelétrico é um disco que gera tensão quando a porta vibra. A tensão passa por um limitador e é amostrada a 1~kHz pelo conversor analógico-digital do ESP32. O Algoritmo~\ref{alg:verifica} descreve a verificação de uma tentativa, que é uma sequência de batidas. A envoltória $e_t$ é o módulo da amostra do instante $t$, depois de um filtro passa-faixa e de uma média móvel de 4~ms. As médias $a_t$ e $b_t$ resumem a envoltória nos 8~ms mais recentes e nos 100~ms anteriores, com uma folga de 5~ms entre os dois trechos. A lista $T$ guarda os instantes de início das batidas, e o padrão cadastrado $\mathbf{p}$ guarda os $K-1$ intervalos entre as $K$ batidas do ritmo, divididos pela duração total.
+
+\begin{algorithm}[!ht]
+\caption{Verificação de uma tentativa de abertura}
+\label{alg:verifica}
+\small
+\begin{algorithmic}[1]
+\Require amostras do sensor; padrão $\mathbf{p}$ de $K$ batidas; razão $\rho$; piso $\theta$; tolerância $\delta$
+\Ensure \textsc{aceita} ou \textsc{rejeita}
+\State $T \gets$ lista vazia
+\While{$|T| < 16$ \textbf{e} ($T$ está vazia \textbf{ou} o último início ocorreu há menos de 1,5~s)}
+  \State $e_t \gets$ \Call{Envoltória}{amostra do instante $t$} \Comment{filtro, módulo e média móvel}
+  \State $a_t \gets$ média de $e$ nos últimos 8~ms; $b_t \gets$ média de $e$ nos 100~ms anteriores
+  \If{$a_t > \rho\, b_t$ \textbf{e} $a_t > \theta$ \textbf{e} o último início ocorreu há mais de 100~ms}
+    \State acrescenta $t$ a $T$ \Comment{início de uma batida}
+  \EndIf
+\EndWhile
+\State \textbf{se} $|T| \neq K$ \textbf{então retorna} \textsc{rejeita}
+\State $\mathbf{r} \gets$ \Call{Intervalos}{$T$} \Comment{intervalos entre os inícios, divididos pela duração total}
+\State \textbf{se} $\lVert \mathbf{r}-\mathbf{p} \rVert_2 \leq \delta$ \textbf{então retorna} \textsc{aceita}; \textbf{senão retorna} \textsc{rejeita}
+\end{algorithmic}
+\end{algorithm}
+
+A detecção usa uma regra de início de impacto (linhas 3 a 6). Uma batida é registrada quando a envoltória recente supera $\rho$ vezes a envoltória anterior e também um piso $\theta$, fixado no cadastro em 10\% do pico típico das batidas do usuário. O intervalo mínimo de 100~ms entre inícios impede que a mesma batida seja registrada duas vezes. A regra compara a envoltória com o passado recente, e não com um nível fixo, porque a vibração de uma batida demora a desaparecer (Seção~\ref{sec:deteccao}).
+
+A decisão compara o ritmo da tentativa com o padrão (linhas 7 a 9). Os intervalos são divididos pela duração total, de modo que somam 1 e a decisão não depende da velocidade da execução. O laço termina 1,5~s depois da última batida ou ao atingir 16 batidas, o que garante o término e limita a memória. O custo por amostra é constante: o filtro tem quatro seções de segunda ordem, e as médias usam somas correntes em um \textit{buffer} circular de 113 valores.
+
+O padrão $\mathbf{p}$ é a média de três execuções feitas no cadastro, iniciado por um comando do painel \textit{web}, e fica armazenado apenas no ESP32. O protótipo usa $\delta=0{,}12$, valor ainda não calibrado com vários usuários. Depois de cinco tentativas rejeitadas em sequência, a verificação é bloqueada por 5~min e o estado \texttt{bloqueada} é publicado. O movimento da trava comunica o resultado ao usuário.
+
+\subsection{Comunicação e aplicação}
+
+A comunicação segue o modelo publicar-assinar do MQTT \cite{MQTT2019}. O \textit{broker} escolhido é o Mosquitto, por ser de código aberto e oferecer, em uma instalação local, TLS, autenticação por senha e controle de acesso por tópico. A Tabela~\ref{tab:topicos} lista os quatro tópicos, quem publica em cada um e a qualidade de serviço (QoS). No QoS~1, a mensagem é reenviada até ser confirmada e pode chegar repetida, e o receptor descarta as repetições pelo número de sequência; no QoS~0, ela é enviada uma única vez. O estado da porta é uma mensagem retida, entregue a quem assina o tópico depois da publicação, e, pela mensagem de última vontade (\textit{Last Will}), o \textit{broker} publica \texttt{offline} se o ESP32 perde a conexão.
+
+\begin{table}[!ht]
+\centering
+\caption{Tópicos MQTT, sob o prefixo \texttt{casa/porta/\{id\}/} (elaboração própria).}
+\label{tab:topicos}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{@{}llc>{\raggedright\arraybackslash}p{9.8cm}@{}}
+\toprule
+\textbf{Tópico} & \textbf{Publica} & \textbf{QoS} & \textbf{Conteúdo} \\
+\midrule
+\texttt{evento} & ESP32 & 1 & Resultado, número de batidas, margem, horário, sequência, assinatura \\
+\texttt{estado} & ESP32 & 1 & Trancada, aberta, bloqueada ou \texttt{offline}; mensagem retida \\
+\texttt{telemetria} & ESP32 & 0 & Nível do sinal do sensor, intensidade do Wi-Fi e memória livre \\
+\texttt{comando} & Node-RED & 1 & Abrir a porta ou cadastrar padrão; horário, sequência, assinatura \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Na aplicação, um fluxo do Node-RED recebe os eventos, valida a assinatura de cada mensagem e a grava no PostgreSQL. O banco tem tabelas de usuários, portas, eventos de acesso, estado das portas, telemetria e comandos. Cada evento guarda o resultado, o número de batidas, a margem da decisão ($\delta$ menos a distância ao padrão) e dois horários, o do dispositivo e o da gravação. O painel \textit{web} mostra o estado e o histórico e envia os comandos de abrir a porta e de cadastrar um padrão.
+
+\subsection{Segurança}
+\label{sec:seguranca}
+
+A segurança é tratada em cada etapa, nos pilares de confidencialidade, integridade e disponibilidade. No dispositivo, o padrão não sai do ESP32, e o bloqueio limita as tentativas sucessivas. Na rede, o \textit{broker} aceita apenas conexões com TLS, exige usuário e senha e restringe cada cliente aos seus tópicos. Cada evento e cada comando levam uma assinatura, que é um código de autenticação HMAC-SHA256 calculado com uma chave conhecida só pela porta e pela aplicação, um número de sequência e o horário. O receptor rejeita assinatura inválida, número de sequência já usado e horário fora de uma janela de 30~s. O painel \textit{web} usa HTTPS, senha com \textit{hash} e limite de erros, e o banco recebe só consultas parametrizadas, contra injeção; nenhum dado biométrico é armazenado. A disponibilidade vem da decisão local, que funciona sem rede, da fila de eventos e da abertura mecânica por dentro.
+
+\subsection{Protótipo implementado}
+\label{sec:prototipo}
+
+O protótipo implementa a arquitetura em bancada, com duas diferenças em relação ao projeto, ambas decorrentes de o sensor piezoelétrico não ter sido instalado. A primeira é a captação: as batidas são captadas pelo microfone interno de um computador portátil, isto é, pelo som no ar, e não pela vibração da porta. A segunda é o local da detecção: a regra de início (linhas 3 a 6 do Algoritmo~\ref{alg:verifica}) é executada no computador portátil, que envia os instantes de início, por cabo USB, a uma placa de desenvolvimento com o microcontrolador \mbox{ESP32-P4}. A placa executa as linhas 7 a 9 do algoritmo, guarda o padrão, assina os eventos e os publica no \textit{broker} por MQTT com TLS sobre Wi-Fi. A placa também recebe os comandos do painel e aciona o servomotor, que destranca a porta por 5~s.
+
+O Mosquitto, o Node-RED e o PostgreSQL são executados no mesmo computador portátil, e a Tabela~\ref{tab:ambiente} descreve o \textit{hardware} e as versões de \textit{software}. A Figura~\ref{fig:prototipo} mostra a montagem, a interface de captura das batidas e o painel \textit{web}. A leitura do sensor piezoelétrico pela placa está implementada no \textit{firmware}, mas não foi avaliada. O vídeo de demonstração está em \url{https://youtu.be/1vaL_Ba0smw}. O código, os dados e a apresentação estão em \url{https://github.com/rafaelpinto1/fechadura-batida-secreta}, e a apresentação também em \url{https://rafaelpinto1.github.io/fechadura-batida-secreta/}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[height=2.6cm]{foto_prototipo.jpg}\hfill
+\includegraphics[height=2.6cm]{tela_batidas_rec.png}\hfill
+\includegraphics[height=2.6cm]{tela_painel_rec.png}\\[1pt]
+{\footnotesize\makebox[2.6cm]{(a)}\hfill\makebox[4.8cm]{(b)}\hfill\makebox[6.2cm]{(c)}}
+\caption{Protótipo: (a) placa ESP32-P4 e servomotor; (b) captura das batidas no computador portátil; (c) eventos no painel \textit{web} (elaboração própria).}
+\label{fig:prototipo}
+\end{figure}
+
+% =====================================================================================
+\section{Resultados de Testes}
+\label{sec:resultados}
+
+Cinco testes cobrem os três objetivos específicos. Dois usam sinais reais de uma base pública, e três usam o protótipo. Cinco simulações tratam do que os testes não cobrem: ruído, população, imitação do ritmo, rede e consumo de recursos.
+
+\subsection{Cenário de uso, testes e dados}
+
+O cenário é a porta de entrada de uma residência com um morador cego. O morador bate o ritmo combinado, e a porta destranca; um visitante bate outro ritmo, e a porta permanece trancada; um familiar acompanha as tentativas e abre a porta pelo painel \textit{web}. No teste de detecção, os fatores são a regra e a faixa de frequência, e um limiar de nível serve de referência (\textit{baseline}). No teste da vibração, os fatores são o conteúdo da janela, com ou sem batida, e o dia de gravação do impostor. Os testes no protótipo são feitos em bancada, com uma mesa no lugar da porta.
+
+Os sinais dos dois primeiros testes vêm de uma base pública, sob a licença CC~BY~4.0 \cite{Hettstedt2026Data}. A base tem 15 participantes, 10 sessões por participante e 10 batidas por sessão, dadas com os nós dos dedos no centro de uma mesa, sob a qual quatro sensores piezoelétricos são amostrados a 1~kHz \cite{Hettstedt2026}. As alterações feitas nos dados são a seleção dos canais dos sensores, a subtração da mediana de cada gravação e o recorte de janelas de 300~ms. O início de cada batida é localizado no próprio sinal, porque a marcação de tempo da base precede o impacto em 13 das 150 gravações.
+
+Dois fatos, verificados nas datas de gravação dos arquivos da base, limitam o que ela permite concluir. As dez sessões de cada participante são gravadas em sequência, no mesmo dia, e os participantes, em sete dias diferentes. Dos 105 pares de participantes, 17 foram gravados no mesmo dia e 88 em dias diferentes.
+
+A Tabela~\ref{tab:ambiente} descreve o ambiente dos testes e das simulações. Os testes no protótipo usam a placa e o computador portátil, e as análises e as simulações, apenas o computador. O código, com o comando que refaz cada resultado, e os registros brutos dos testes estão no repositório indicado na Seção~\ref{sec:prototipo}.
+
+\begin{table}[!ht]
+\centering
+\caption{Ambiente dos testes e das simulações (elaboração própria).}
+\label{tab:ambiente}
+{\footnotesize\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{12.4cm}@{}}
+\toprule
+\textbf{Componente} & \textbf{Especificação} \\
+\midrule
+Computador & Portátil Dell Vostro 15 3510, Intel Core i5-1135G7, 16~GB de RAM, Windows 11 Pro; executa a captura pelo microfone interno (16~kHz, reduzidos a 1~kHz), a regra de início, o servidor, as análises e as simulações \\
+Placa & Guition JC-ESP32P4-M3-DEV (ESP32-P4; Wi-Fi de 2,4~GHz pelo ESP32-C6); Arduino-ESP32 3.3.13, MQTT 3.1.1 e TLS 1.2 \\
+Servidor & Mosquitto 2.1.4 (TLS, sem anônimos, tópicos por cliente); Node-RED 4.1.18; PostgreSQL 17.12 \\
+Análises & Python 3.14, NumPy 2.5.4, SciPy 1.18.1, scikit-learn 1.9.1, paho-mqtt 2.2.0, amqtt 0.12.1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Detecção das batidas}
+\label{sec:deteccao}
+
+A Figura~\ref{fig:sinal} mostra a envoltória de três batidas reais em duas faixas de frequência e as detecções de duas regras: o limiar de nível, igual à mediana da envoltória mais seis desvios absolutos medianos, e a regra de início, com $\rho=3$. O eixo horizontal é o tempo, e o vertical é a envoltória de cada faixa, dividida pelo seu máximo. Na faixa de 20 a 220~Hz, a envoltória leva 1,41~s, em mediana, para cair a 10\% do pico, e na faixa de 225 a 375~Hz leva 0,13~s.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{fig_sinal.png}
+\caption{Três batidas reais em duas faixas e detecções das duas regras. Dados de \protect\cite{Hettstedt2026Data} (elaboração própria).}
+\label{fig:sinal}
+\end{figure}
+
+A Tabela~\ref{tab:deteccao} quantifica a detecção nas 1.213 batidas das sessões 3 a 10, pois as sessões 1 e 2 definem o piso $\theta$ de cada pessoa. As colunas indicam a faixa de frequência, as batidas detectadas, as detecções repetidas por batida e os ritmos corretos. O limiar de nível repete detecções com seis desvios (2,36 por batida) e perde batidas com doze (69,1\% detectadas), enquanto a regra de início detecta 99,1\% das batidas na faixa de 225 a 375~Hz, quase sem repetições.
+
+A última coluna avalia 720 ritmos de seis batidas. Como as batidas da base são isoladas, cada ritmo é montado pela soma de seis batidas reais da mesma pessoa, com intervalos sorteados. Na faixa de 225 a 375~Hz, a regra de início detecta as seis batidas, sem detecções a mais, em 95,1\% dos ritmos. Na faixa de 20 a 220~Hz, ela acerta 2,5\% dos ritmos, e o limiar de nível, menos de 1\%, porque cada batida chega sobre a cauda da anterior. A montagem supõe que a superfície responde de forma linear, hipótese que precisa ser confirmada com ritmos batidos de forma contínua.
+
+\begin{table}[!ht]
+\centering
+\caption{Detecção em batidas e ritmos reais. Dados de \protect\cite{Hettstedt2026Data} (elaboração própria).}
+\label{tab:deteccao}
+{\footnotesize\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{@{}lc>{\centering\arraybackslash}p{2.4cm}>{\centering\arraybackslash}p{3.0cm}>{\centering\arraybackslash}p{2.4cm}@{}}
+\toprule
+\textbf{Regra} & \textbf{Faixa (Hz)} & \textbf{Batidas detectadas (\%)} & \textbf{Detecções repetidas por batida} & \textbf{Ritmos corretos (\%)} \\
+\midrule
+Limiar de nível, 6 desvios & 20 a 220 & 97,0 & 2,36 & 0,0 \\
+Limiar de nível, 12 desvios & 20 a 220 & 69,1 & 0,78 & 0,6 \\
+Regra de início, $\rho=3$ & 20 a 220 & 100,0 & 0,001 & 2,5 \\
+Regra de início, $\rho=3$ & 225 a 375 & 99,1 & 0,001 & 95,1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Vibração como segundo fator}
+\label{sec:vibracao}
+
+A verificação pela vibração usa, de cada batida, o logaritmo da energia em 16 faixas de frequência por sensor, projetado por uma análise discriminante linear (LDA, \textit{linear discriminant analysis}) ajustada com outras pessoas. O modelo do usuário é a média das 20 batidas das sessões 1 e 2, e o teste usa as 80 batidas das sessões 3 a 10, com as batidas de outras pessoas no papel de impostores. Na avaliação usual, a LDA é ajustada com 10 pessoas e avaliada nas outras 5, em 20 divisões aleatórias. Dois controles verificam o que essa avaliação mede: o mesmo procedimento aplicado a janelas sem batida e a EER de cada par de pessoas, com a LDA ajustada nas outras 13 e os pares separados pelo dia de gravação. Se a avaliação medisse apenas a pessoa, as janelas sem batida teriam EER próxima de 50\%, e o dia de gravação do impostor não alteraria o resultado.
+
+Na avaliação usual, a EER das batidas é de 13\%, com variação de 7\% a 20\% entre as divisões. As janelas sem batida, porém, alcançam 19\%, o que indica que o sinal carrega uma marca da ocasião da gravação. A comparação por pares confirma essa interpretação: a EER das batidas é de 2\% quando o impostor é gravado em outro dia e de 26\% quando é gravado no mesmo dia. Um teste de permutação, que troca os dias entre as pessoas 10.000 vezes, indica que essa diferença não decorre do acaso ($p<0{,}001$). Uma explicação plausível é que as frequências baixas refletem a resposta da mesa e a fixação dos sensores, que mudam de um dia para outro. Acima de 150~Hz, a EER é de 21\% no mesmo dia e de 20\% em outro.
+
+\subsection{Simulações complementares}
+\label{sec:simulacao}
+
+A Tabela~\ref{tab:simulacao} indica a premissa e o resultado de cada simulação. A população simulada vem de um gerador ajustado à EER de 26\% entre pessoas do mesmo dia. Por isso, ela mostra como o erro varia com o número de pessoas, mas não prevê o erro real.
+
+\begin{table}[!ht]
+\centering
+\caption{Simulações: premissa e resultado (elaboração própria).}
+\label{tab:simulacao}
+{\footnotesize\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{8.7cm}@{}}
+\toprule
+\textbf{Simulação} & \textbf{Premissa} & \textbf{Resultado} \\
+\midrule
+Ruído & 27.852 ruídos de 13 tipos e 2 contínuos, sobre gravações reais & falsas detecções por hora: 0,4 (regra de início, 225 a 375~Hz), 22,9 (20 a 220~Hz) e 93,2 (limiar de seis desvios) \\
+População & 10.000 pessoas & EER de 19\% de 5 a 7.985 pessoas; FAR de 52\% entre parentes e de 80\% entre quase gêmeos \\
+Ritmo & quem ouviu reproduz o ritmo com erro relativo de 0 a 0,4 & EER de 1,4\% contra quem não conhece o ritmo e de 49\% (erro 0) a 4\% (erro 0,4) contra quem o ouviu; com erro 0,1, quem ouviu é aceito em 87\% das tentativas \\
+Rede e banco & 10.000 portas, 1 dia, QoS~1, 5\% de perda; amqtt sem TLS & 3,08 milhões de mensagens entregues e 162 mil cópias descartadas, 99\% em até 4,06~s; amqtt: 500 de 500 eventos, 50 repetições rejeitadas; banco: 294~MB por dia \\
+Recursos & modelo analítico do ESP32 & até 11,1~KB de RAM (63~KB com TLS) e 7,9~ms por tentativa; bateria de 2.600~mAh: 1,7 dia sempre ativo, 1 ano despertado pela batida \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Testes no protótipo}
+\label{sec:testeprototipo}
+
+O protótipo passa por três testes. O primeiro usa uma versão inicial, com a verificação e a publicação no computador portátil. O autor cadastra um ritmo de seis batidas, dadas com os nós dos dedos em uma mesa, e faz 26 tentativas, das quais 9 são aceitas, com margem entre 0,01 e 0,11. Das 17 rejeitadas, 14 têm outro número de batidas. Como as tentativas não foram rotuladas, o teste mostra o funcionamento da cadeia, sem estimar taxas de erro. Os 32 eventos publicados estão no banco, sem perda.
+
+O segundo teste tem a verificação e a comunicação na placa, ligada à rede Wi-Fi. Para que a entrada seja conhecida, os instantes de início são enviados à placa pelo cabo, sem o microfone. A placa aceita duas execuções do ritmo cadastrado, com desvios de até 30~ms, rejeita cinco tentativas com outros ritmos ou outro número de batidas e, em seguida, bloqueia uma tentativa com o ritmo correto. Os nove eventos, incluído o cadastro, estão no banco de dados. A placa também executa dois comandos de abrir enviados pelo painel e rejeita três comandos inválidos: um repetido, um adulterado e um com horário 10~min anterior.
+
+O terceiro teste, repetido com os mesmos resultados, usa uma porta simulada em \textit{software}, com usuário e chave próprios. Nenhuma das 4 conexões sem usuário, com senha incorreta ou sem TLS é estabelecida, e as 3 publicações em tópico de outra porta ou de comandos são negadas pelo \textit{broker}. Os 90 eventos válidos são gravados, e a aplicação rejeita os 10 eventos repetidos, os 20 com conteúdo alterado ou assinatura truncada e os 30 com o relógio adiantado em 120~s.
+\subsection{Discussão e limitações}
+
+Os testes sustentam a regra de início, mas não a vibração como segundo fator, pois parte do que a avaliação usual mede é o dia da gravação. A base tem apenas 15 pessoas, gravadas em uma mesa. As simulações dependem das premissas da Tabela~\ref{tab:simulacao}.
+
+O protótipo tem quatro limitações. O microfone capta o som, e não a vibração da porta. A detecção é executada no computador portátil, o que impede medir o tempo e a memória da cadeia completa no ESP32. O teste com batidas tem um único usuário, sem impostores rotulados, e a queda de rede não foi testada.
+
+% =====================================================================================
+\section{Conclusões e Trabalhos Futuros}
+\label{sec:conclusao}
+
+O primeiro objetivo específico é atingido nos dados analisados, pois a regra de início detecta 99,1\% das batidas e acerta 95,1\% dos ritmos montados. O segundo é atingido com resultado desfavorável: a 1~kHz, a vibração tem EER de 26\% entre pessoas do mesmo dia. O terceiro é atingido no protótipo: as tentativas são gravadas, e os envios inválidos testados são recusados. O objetivo geral é atingido em parte, pois a captação e a detecção ainda dependem do computador portátil.
+
+Os trabalhos futuros seguem três linhas. A primeira conclui o protótipo, com o sensor piezoelétrico na porta e a detecção no ESP32, e mede o tempo, a memória e a energia da cadeia completa. A segunda constrói uma base aberta de batidas em portas, com pessoas intercaladas na mesma ocasião e repetidas em outros dias, após aprovação em comitê de ética. A terceira reúne quatro perguntas que podem originar trabalhos próprios. (i) A identidade de quem bate está acima de 1~kHz, como sugere a FAR de 1,87\% obtida a 10~kHz \cite{HandKey2024}, e que taxa de amostragem cabe na memória de um microcontrolador? (ii) Um modelo quantizado em 8 bits e cadastrado com poucas batidas no próprio dispositivo distingue as pessoas sem enviar o padrão pela rede? (iii) Que combinação de ritmo, vibração e bloqueio resiste a quem ouviu a batida, aceito em 87\% das tentativas simuladas com erro de 0,1? (iv) Pessoas cegas aprendem e repetem o ritmo, e o movimento da trava basta como retorno?
+
+\section*{Declaração de Uso de IA}
+
+Declaro que o Claude (Anthropic), ferramenta de Inteligência Artificial Generativa, foi utilizado como apoio na redação e na revisão do texto, nas figuras, nos \textit{scripts} e no código do protótipo, na execução dos testes e das simulações, na análise dos dados e na busca e triagem de referências. Todo o conteúdo foi revisado e validado pelo autor, que responde por sua originalidade e veracidade, conforme a Portaria CNPq nº 2.664/2026.
+
+\begingroup\footnotesize
+\makeatletter
+\renewenvironment{thebibliography}[1]
+     {\section*{\refname
+        \@mkboth{\MakeUppercase\refname}{\MakeUppercase\refname}}%
+      \list{\@biblabel{\@arabic\c@enumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin\labelwidth
+            \advance\leftmargin\labelsep
+               \itemindent -\leftmargin
+               \itemsep 0pt
+            \@openbib@code
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+      \sloppy
+      \clubpenalty4000
+      \@clubpenalty \clubpenalty
+      \widowpenalty4000%
+      \sfcode`\.\@m}
+     {\def\@noitemerr
+       {\@latex@warning{Empty `thebibliography' environment}}%
+      \endlist}
+\makeatother
+\bibliographystyle{sbc}
+\bibliography{referencias}
+\endgroup
+
+\end{document}

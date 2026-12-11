@@ -1,0 +1,26 @@
+pessoas descartadas por instabilidade numerica do gerador: 15 de 10000
+teste em 7985 pessoas (LDA aprendida em 2000): EER = 0.190
+pontos de operacao: {'FAR_com_FRR_0.01': 0.713, 'FAR_com_FRR_0.05': 0.43, 'FAR_com_FRR_0.1': 0.301, 'FRR_com_FAR_0.01': 0.828, 'FRR_com_FAR_0.001': 0.973}
+      5 pessoas de teste: EER = 0.185 (dp 0.085)
+     15 pessoas de teste: EER = 0.191 (dp 0.034)
+     50 pessoas de teste: EER = 0.197 (dp 0.017)
+    150 pessoas de teste: EER = 0.188 (dp 0.007)
+    500 pessoas de teste: EER = 0.191 (dp 0.004)
+   1500 pessoas de teste: EER = 0.189 (dp 0.001)
+   7985 pessoas de teste: EER = 0.190 (dp 0.000)
+parentes: {'far_mesma_familia': 0.5226602139863226, 'pares_ordenados_familia': 3022, 'far_quase_gemeos': 0.8047241784037559, 'pares_ordenados_gemeos': 142}
+  o mais parecido entre     1 candidatos: FAR por batida = 0.190
+  o mais parecido entre    10 candidatos: FAR por batida = 0.478
+  o mais parecido entre   100 candidatos: FAR por batida = 0.646
+  o mais parecido entre  1000 candidatos: FAR por batida = 0.741
+  o mais parecido entre  7984 candidatos: FAR por batida = 0.777
+  m=1 limiar_EER: EER 0.189 FRR 0.188 | mesmo impostor k=1,3,5,8: 0.190 0.355 0.438 0.509 | pessoas diferentes: 0.191 0.453 0.588 0.715
+  m=1 limiar_FRR10: EER 0.189 FRR 0.100 | mesmo impostor k=1,3,5,8: 0.299 0.498 0.585 0.652 | pessoas diferentes: 0.301 0.607 0.748 0.853
+  m=6 limiar_EER: EER 0.172 FRR 0.172 | mesmo impostor k=1,3,5,8: 0.172 0.318 0.391 0.455 | pessoas diferentes: 0.173 0.410 0.546 0.679
+  m=6 limiar_FRR10: EER 0.172 FRR 0.100 | mesmo impostor k=1,3,5,8: 0.257 0.433 0.512 0.576 | pessoas diferentes: 0.263 0.548 0.687 0.800
+  ritmo, erro do ouvinte 0.0: EER ingenuo 0.014 | ouvinte 0.493 | FAR do ouvinte no limiar do ingenuo 0.990 | fusao (independencia) 0.221
+  ritmo, erro do ouvinte 0.05: EER ingenuo 0.014 | ouvinte 0.418 | FAR do ouvinte no limiar do ingenuo 0.972 | fusao (independencia) 0.200
+  ritmo, erro do ouvinte 0.1: EER ingenuo 0.014 | ouvinte 0.288 | FAR do ouvinte no limiar do ingenuo 0.872 | fusao (independencia) 0.150
+  ritmo, erro do ouvinte 0.2: EER ingenuo 0.014 | ouvinte 0.137 | FAR do ouvinte no limiar do ingenuo 0.447 | fusao (independencia) 0.073
+  ritmo, erro do ouvinte 0.4: EER ingenuo 0.014 | ouvinte 0.043 | FAR do ouvinte no limiar do ingenuo 0.081 | fusao (independencia) 0.026
+-> resultados/exp_populacao.json

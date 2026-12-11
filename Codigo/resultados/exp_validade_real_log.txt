@@ -1,0 +1,25 @@
+== 1. Confusao pessoa x ocasiao: mesmo protocolo em janelas SEM batida (antes da primeira batida de cada gravacao) ==
+   janelas de fundo validas: 875 de 900
+  1000 Hz, batidas (referencia)                                  EER=0.125 +-0.040  faixa=[0.074,0.202]
+  1000 Hz, so fundo, todas as caracteristicas                    EER=0.186 +-0.050  faixa=[0.099,0.268]
+  1000 Hz, so fundo, so espectro por canal                       EER=0.187 +-0.050  faixa=[0.097,0.269]
+  1000 Hz, so fundo, so razao entre canais                       EER=0.287 +-0.057  faixa=[0.184,0.369]
+  250 Hz, batidas (referencia)                                   EER=0.119 +-0.041  faixa=[0.065,0.185]
+  250 Hz, so fundo, todas as caracteristicas                     EER=0.185 +-0.052  faixa=[0.110,0.279]
+  250 Hz, so fundo, so espectro por canal                        EER=0.191 +-0.053  faixa=[0.110,0.278]
+  250 Hz, so fundo, so razao entre canais                        EER=0.286 +-0.056  faixa=[0.183,0.365]
+
+== 2. De onde vem a identidade no pipeline com LDA (1 kHz, batidas) ==
+  todas (espectro + razao entre canais)                          EER=0.125 +-0.040  faixa=[0.074,0.202]
+  so espectro por canal (64)                                     EER=0.125 +-0.040  faixa=[0.076,0.203]
+  so razao entre canais (4)                                      EER=0.247 +-0.056  faixa=[0.155,0.347]
+  espectro so das bandas >= 20 Hz (48) + razao                   EER=0.131 +-0.037  faixa=[0.079,0.194]
+  espectro so das bandas ate 60 Hz (28) + razao                  EER=0.127 +-0.033  faixa=[0.094,0.193]
+  1 canal: espectro do canal 1 (16)                              EER=0.175 +-0.038  faixa=[0.113,0.246]
+  2 canais: espectro dos canais 1 e 2 + razao entre eles (aprox.) EER=0.151 +-0.040  faixa=[0.086,0.223]
+
+== 3. Modelo so do usuario (sem outras pessoas): distancia padronizada pelo desvio do PROPRIO cadastro ==
+  1000 Hz, log-mel16 + razao, media e desvio do proprio cadastro (20 batidas) EER=0.162 +-0.046  faixa=[0.094,0.245]
+  250 Hz, log-mel16 + razao, media e desvio do proprio cadastro (20 batidas) EER=0.138 +-0.038  faixa=[0.074,0.211]
+  125 Hz, log-mel16 + razao, media e desvio do proprio cadastro (20 batidas) EER=0.129 +-0.036  faixa=[0.076,0.203]
+-> resultados/exp_validade_real.json

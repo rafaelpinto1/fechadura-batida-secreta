@@ -1,0 +1,14 @@
+{
+ "N_6": {
+  "ritmo_tentativas_certas": 0.0,
+  "ritmo_todas_detectadas": 0.02638888888888889,
+  "ritmo_extras_por_tentativa": 10.544444444444444,
+  "n_tentativas": 720
+ },
+ "N_12": {
+  "ritmo_tentativas_certas": 0.005555555555555556,
+  "ritmo_todas_detectadas": 0.08611111111111111,
+  "ritmo_extras_por_tentativa": 5.456944444444445,
+  "n_tentativas": 720
+ }
+}

@@ -1,0 +1,8 @@
+#REDE config=ok
+meio=wifi enlace=inativo relogio=nao mqtt=desconectado pausada=nao
+publicadas=0 falhas_publicacao=0 conexoes_mqtt=0 fila=0 descartados=0 ultimo_seq_evento=0
+comandos aceitos=0 rejeitados: formato=0 mac=0 json=0 janela=0 repeticao=0  ultimo_seq_cmd=0 fragmentados=0
+#REDE config=ok
+meio=wifi enlace=ativo relogio=sincronizado mqtt=conectado pausada=nao
+publicadas=1 falhas_publicacao=0 conexoes_mqtt=1 fila=0 descartados=0 ultimo_seq_evento=0
+comandos aceitos=0 rejeitados: formato=0 mac=0 json=0 janela=0 repeticao=0  ultimo_seq_cmd=0 fragmentados=0

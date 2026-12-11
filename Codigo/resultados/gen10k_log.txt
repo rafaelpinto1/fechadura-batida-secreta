@@ -1,0 +1,49 @@
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\popgen.py:79: RuntimeWarning: overflow encountered in cast
+  out[ch] = np.roll(y, shift)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\popgen.py:80: RuntimeWarning: invalid value encountered in add
+  out += rng.normal(0, noise, out.shape) * (np.abs(out).max() + 1e-9)
+C:\Users\Rafael\AppData\Roaming\Python\Python314\site-packages\numpy\_core\_methods.py:132: RuntimeWarning: invalid value encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:29: RuntimeWarning: overflow encountered in square
+  return w / (np.sqrt((w ** 2).mean()) + 1e-9)
+C:\Users\Rafael\AppData\Roaming\Python\Python314\site-packages\numpy\_core\_methods.py:132: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:41: RuntimeWarning: overflow encountered in square
+  e = np.log(np.sqrt((w ** 2).mean(axis=1)) + 1e-9)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:42: RuntimeWarning: invalid value encountered in subtract
+  return np.concatenate([out, e - e.mean()])
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\popgen.py:79: RuntimeWarning: overflow encountered in cast
+  out[ch] = np.roll(y, shift)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\popgen.py:80: RuntimeWarning: invalid value encountered in add
+  out += rng.normal(0, noise, out.shape) * (np.abs(out).max() + 1e-9)
+C:\Users\Rafael\AppData\Roaming\Python\Python314\site-packages\numpy\_core\_methods.py:132: RuntimeWarning: invalid value encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\popgen.py:79: RuntimeWarning: overflow encountered in cast
+  out[ch] = np.roll(y, shift)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\popgen.py:80: RuntimeWarning: invalid value encountered in add
+  out += rng.normal(0, noise, out.shape) * (np.abs(out).max() + 1e-9)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:29: RuntimeWarning: overflow encountered in square
+  return w / (np.sqrt((w ** 2).mean()) + 1e-9)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:41: RuntimeWarning: overflow encountered in square
+  e = np.log(np.sqrt((w ** 2).mean(axis=1)) + 1e-9)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:42: RuntimeWarning: invalid value encountered in subtract
+  return np.concatenate([out, e - e.mean()])
+C:\Users\Rafael\AppData\Roaming\Python\Python314\site-packages\numpy\_core\_methods.py:132: RuntimeWarning: invalid value encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\popgen.py:79: RuntimeWarning: overflow encountered in cast
+  out[ch] = np.roll(y, shift)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\popgen.py:80: RuntimeWarning: invalid value encountered in add
+  out += rng.normal(0, noise, out.shape) * (np.abs(out).max() + 1e-9)
+C:\Users\Rafael\AppData\Roaming\Python\Python314\site-packages\numpy\_core\_methods.py:132: RuntimeWarning: invalid value encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+C:\Users\Rafael\AppData\Roaming\Python\Python314\site-packages\numpy\_core\_methods.py:132: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:29: RuntimeWarning: invalid value encountered in divide
+  return w / (np.sqrt((w ** 2).mean()) + 1e-9)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:29: RuntimeWarning: overflow encountered in square
+  return w / (np.sqrt((w ** 2).mean()) + 1e-9)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:41: RuntimeWarning: overflow encountered in square
+  e = np.log(np.sqrt((w ** 2).mean(axis=1)) + 1e-9)
+C:\Users\Rafael\Desktop\mestrado\Publicacoes\Tentativas\Fechadura por batida secreta\Codigo\calibrate.py:42: RuntimeWarning: invalid value encountered in subtract
+  return np.concatenate([out, e - e.mean()])
+N=10000 alpha=1.6 alpha_s=1.0 div=1 X=(10000, 10, 6, 68) 242s -> dados/pop10k_1000Hz.npz

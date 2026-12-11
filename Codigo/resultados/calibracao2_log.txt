@@ -1,0 +1,14 @@
+alvos: EER entre pessoas do mesmo dia = 0.261 | variancia sessao/batida dentro do dia = 0.83 (proporcoes [0.458 0.246 0.295])
+alpha=0.9 alpha_s=0.7: EER 0.294 | sessao/batida 0.52 | perda 5.64
+alpha=1.2 alpha_s=0.7: EER 0.231 | sessao/batida 0.53 | perda 5.17
+alpha=1.6 alpha_s=0.7: EER 0.179 | sessao/batida 0.54 | perda 11.34
+alpha=2.0 alpha_s=0.7: EER 0.144 | sessao/batida 0.53 | perda 19.18
+alpha=0.9 alpha_s=1.0: EER 0.374 | sessao/batida 0.82 | perda 14.09
+alpha=1.2 alpha_s=1.0: EER 0.321 | sessao/batida 0.83 | perda 3.95
+alpha=1.6 alpha_s=1.0: EER 0.261 | sessao/batida 0.83 | perda 0.00
+alpha=2.0 alpha_s=1.0: EER 0.215 | sessao/batida 0.83 | perda 2.36
+alpha=0.9 alpha_s=1.3: EER 0.417 | sessao/batida 1.14 | perda 30.95
+alpha=1.2 alpha_s=1.3: EER 0.376 | sessao/batida 1.15 | perda 19.06
+alpha=1.6 alpha_s=1.3: EER 0.322 | sessao/batida 1.14 | perda 8.31
+alpha=2.0 alpha_s=1.3: EER 0.275 | sessao/batida 1.15 | perda 4.52
+ESCOLHIDO: {'alpha': 1.6, 'alpha_s': 1.0, 'eer': 0.2606953125, 'razao_sessao_batida': 0.8347315493679834, 'perda': 0.00013113051334072542, 'n_sementes': 4}

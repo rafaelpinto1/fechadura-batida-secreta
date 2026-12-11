@@ -1,0 +1,10 @@
+dia de cada pessoa: {1: '2025-10-27', 2: '2025-10-28', 3: '2025-10-28', 4: '2025-10-28', 5: '2025-10-28', 6: '2025-10-28', 7: '2025-10-29', 8: '2025-10-30', 9: '2025-10-30', 10: '2025-10-30', 11: '2025-10-30', 12: '2025-10-31', 13: '2025-11-03', 14: '2025-11-03', 15: '2025-11-05'}
+minutos entre a 1a e a 10a sessao de batida: {1: 8, 2: 7, 3: 7, 4: 6, 5: 8, 6: 8, 7: 7, 8: 8, 9: 6, 10: 9, 11: 6, 12: 6, 13: 6, 14: 7, 15: 7}
+pares ordenados no mesmo dia: 34 | em dias diferentes: 176
+batidas : EER medio par a par | mesmo dia 0.261 (mediana 0.250) | dias diferentes 0.023 (mediana 0.000) | todos 0.062 | pares com EER > 0,3: 0.38 x 0.00
+fundo   : EER medio par a par | mesmo dia 0.390 (mediana 0.437) | dias diferentes 0.075 (mediana 0.045) | todos 0.126 | pares com EER > 0,3: 0.79 x 0.01
+batidas: diferenca observada 0.238 | valor-p (10.000 permutacoes das pessoas entre os dias) = 0.0001
+fundo: diferenca observada 0.315 | valor-p (10.000 permutacoes das pessoas entre os dias) = 0.0001
+batidas_bandas_a_partir_de_150Hz: EER medio par a par | mesmo dia 0.212 | dias diferentes 0.202 (16 caracteristicas)
+batidas_bandas_ate_150Hz: EER medio par a par | mesmo dia 0.255 | dias diferentes 0.021 (52 caracteristicas)
+-> resultados/exp_ocasiao.json

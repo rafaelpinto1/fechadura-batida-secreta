@@ -1,0 +1,17 @@
+# Segredos e arquivos gerados: ficam so na maquina (ver PROTOCOLO.md, secao 8.2)
+firmware/fechadura/config.h
+servidor/.env
+servidor/certs/
+servidor/saida/
+servidor/mosquitto/senhas
+servidor/mosquitto/acl
+servidor/nodered/segredos/
+servidor/nodered/flows_cred.json
+servidor/postgres/02_usuarios.sql
+
+# Dados de captura e auxiliares
+**/dados/
+**/__pycache__/
+**/node_modules/
+.pio/
+*.pyc

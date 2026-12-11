@@ -1,0 +1,46 @@
+CARACTERIZACAO (R): {
+ "decaimento_ate_50pct_ms": {
+  "mediana": 322.0,
+  "p25": 191.0,
+  "p75": 432.0
+ },
+ "decaimento_ate_10pct_ms": {
+  "mediana": 1408.0,
+  "p25": 1213.5,
+  "p75": 1569.0,
+  "fracao_que_nao_chega_a_10pct_antes_da_proxima": 0.0019815059445178335
+ },
+ "fundo_silencioso_rms_20_220Hz_dB_re_pico": -47.1694843878376,
+ "fundo_silencioso_rms_banda_inteira_dB_re_pico": -38.219998727473204,
+ "intervalo_mediano_entre_batidas_s": 2.7265
+}
+ROTULAGEM: {'inicios_achados_pela_regra_de_referencia': 1515, 'anotados': 1500, 'nao_anotados': 14, 'casados_pelo_criterio_relaxado': 1, 'duracao_total_min': 80.92586666666666}
+
+== R. Gravacoes reais, sessoes 3 a 10 (120 arquivos) ==
+detector   | batidas detectadas | repetidos/batida | falsos no silencio
+N_6        |             0.9703 |            2.364 |     0 em 5.9 min (0.0/h)
+N_8        |             0.8772 |            1.617 |     0 em 5.9 min (0.0/h)
+N_12       |             0.6908 |            0.782 |     0 em 5.9 min (0.0/h)
+N_20       |             0.4106 |            0.171 |     0 em 5.9 min (0.0/h)
+N_30       |             0.1913 |            0.017 |     0 em 5.9 min (0.0/h)
+B_2.0      |             1.0000 |            0.063 |     0 em 5.9 min (0.0/h)
+B_3.0      |             1.0000 |            0.001 |     0 em 5.9 min (0.0/h)
+B_4.0      |             1.0000 |            0.000 |     0 em 5.9 min (0.0/h)
+A_2.0      |             0.9909 |            0.002 |     0 em 5.9 min (0.0/h)
+A_3.0      |             0.9909 |            0.001 |     0 em 5.9 min (0.0/h)
+A_4.0      |             0.9909 |            0.001 |     0 em 5.9 min (0.0/h)
+
+== S. Gravacoes reais + eventos simulados (20 sorteios, taxa x20; 27852 eventos) ==
+detector   | batidas detectadas | repetidos/batida | disparos por evento simulado (por tipo)
+N_6        |             0.9364 |            2.039 |   93.2/h | caminhao:6.26, rede_eletrica:4.00, wifi_adc:3.49, onibus_carro:2.25, voz_conversa:1.67
+N_8        |             0.8316 |            1.272 |   57.6/h | caminhao:3.70, rede_eletrica:2.68, wifi_adc:2.18, onibus_carro:1.41, voz_conversa:1.04
+N_12       |             0.6284 |            0.507 |   22.6/h | caminhao:1.34, rede_eletrica:1.16, wifi_adc:0.90, onibus_carro:0.56, voz_conversa:0.41
+N_20       |             0.3178 |            0.058 |    2.5/h | rede_eletrica:0.19, caminhao:0.12, wifi_adc:0.11, onibus_carro:0.06, vento_chuva:0.05
+N_30       |             0.1188 |            0.001 |    0.0/h | rede_eletrica:0.01, voz_conversa:0.00, onibus_carro:0.00, porta_batendo:0.00, crianca_grito:0.00
+B_2.0      |             0.9831 |            0.772 |   60.0/h | caminhao:7.16, obra_britadeira:2.23, onibus_carro:1.37, passos:0.67, voz_conversa:0.50
+B_3.0      |             0.9847 |            0.239 |   22.9/h | caminhao:1.34, onibus_carro:0.47, passos:0.46, voz_conversa:0.29, porta_batendo:0.26
+B_4.0      |             0.9788 |            0.135 |   15.3/h | caminhao:0.71, passos:0.36, onibus_carro:0.27, porta_batendo:0.21, voz_conversa:0.21
+A_2.0      |             0.9911 |            0.010 |    0.7/h | crianca_choro:0.05, caminhao:0.04, raspagem_animal:0.03, voz_conversa:0.02, onibus_carro:0.01
+A_3.0      |             0.9910 |            0.006 |    0.4/h | crianca_choro:0.03, caminhao:0.03, raspagem_animal:0.03, voz_conversa:0.01, onibus_carro:0.01
+A_4.0      |             0.9909 |            0.004 |    0.2/h | raspagem_animal:0.02, caminhao:0.02, crianca_choro:0.01, onibus_carro:0.01, voz_conversa:0.00
+-> resultados/exp_deteccao_real.json

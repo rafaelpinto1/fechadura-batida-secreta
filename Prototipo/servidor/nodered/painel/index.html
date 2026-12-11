@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da fechadura</title>
+<style>
+:root { color-scheme: light dark; --borda: #767676; --destaque: #0b57d0; }
+* { box-sizing: border-box; }
+body { font: 1.125rem/1.5 system-ui, "Segoe UI", sans-serif; margin: 0; padding: 0 1rem 3rem; max-width: 60rem; margin-inline: auto; }
+h1 { font-size: 1.6rem; margin: 1rem 0 0.25rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+a.pular { position: absolute; left: -999px; }
+a.pular:focus { left: 0.5rem; top: 0.5rem; background: Canvas; color: CanvasText; padding: 0.5rem; z-index: 10; }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+button, select { font: inherit; padding: 0.5rem 1rem; min-height: 2.75rem; border: 2px solid var(--borda); border-radius: 0.4rem; background: ButtonFace; color: ButtonText; cursor: pointer; }
+button.principal { border-color: var(--destaque); font-weight: 600; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 600; padding-bottom: 0.3rem; }
+th, td { border: 1px solid var(--borda); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+th { background: color-mix(in srgb, CanvasText 10%, Canvas); }
+.tabela { overflow-x: auto; }
+.porta { border: 2px solid var(--borda); border-radius: 0.6rem; padding: 0.75rem 1rem; margin: 0 0 1rem; }
+.porta h3 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+.porta dl { margin: 0 0 0.75rem; display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.75rem; }
+.porta dt { font-weight: 600; }
+.porta dd { margin: 0; }
+.estado { font-weight: 700; }
+.acoes { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+#aviso { min-height: 1.6rem; font-weight: 600; margin: 0.5rem 0; }
+#aviso.erro { color: #b3261e; }
+@media (prefers-color-scheme: dark) { #aviso.erro { color: #ffb4ab; } :root { --destaque: #8ab4f8; } }
+dialog { max-width: 30rem; border: 3px solid var(--borda); border-radius: 0.6rem; padding: 1.25rem; font-size: 1.125rem; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+dialog menu { display: flex; gap: 0.75rem; padding: 0; margin: 1rem 0 0; justify-content: flex-end; }
+.nota { font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="pular" href="#portas">Pular para as portas</a>
+<header>
+  <h1>Painel da fechadura</h1>
+  <p class="nota">Esta página atualiza sozinha a cada 10 segundos. Usuário: <span id="quem">conectado</span>.</p>
+</header>
+<main>
+  <p id="aviso" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="t-portas" id="portas">
+    <h2 id="t-portas" tabindex="-1">Portas</h2>
+    <div id="lista-portas"><p>Carregando as portas...</p></div>
+  </section>
+
+  <section aria-labelledby="t-eventos">
+    <h2 id="t-eventos" tabindex="-1">Últimos eventos</h2>
+    <p>
+      <label for="filtro-porta">Mostrar eventos de</label>
+      <select id="filtro-porta"><option value="">todas as portas</option></select>
+    </p>
+    <div class="tabela">
+      <table>
+        <caption>Os 20 eventos mais recentes, do mais novo para o mais antigo</caption>
+        <thead><tr><th scope="col">Horário</th><th scope="col">Porta</th><th scope="col">Origem</th><th scope="col">Resultado</th><th scope="col">Batidas</th><th scope="col">Margem</th></tr></thead>
+        <tbody id="corpo-eventos"><tr><td colspan="6">Carregando...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-resumo">
+    <h2 id="t-resumo" tabindex="-1">Resumo por dia</h2>
+    <div class="tabela">
+      <table>
+        <caption>Tentativas de abrir pela batida, nos últimos 7 dias (comandos do painel não entram)</caption>
+        <thead><tr><th scope="col">Dia</th><th scope="col">Aceitas</th><th scope="col">Rejeitadas</th><th scope="col">Bloqueadas</th><th scope="col">Cadastros</th><th scope="col">Margem média</th></tr></thead>
+        <tbody id="corpo-resumo"><tr><td colspan="6">Carregando...</td></tr></tbody>
+      </table>
+    </div>
+    <p class="nota">A margem é a tolerância menos a distância do ritmo. Quanto maior, mais folga a batida teve; se ela cai dia após dia, o modo de bater está mudando.</p>
+  </section>
+</main>
+
+<dialog id="confirmacao" aria-labelledby="conf-titulo" aria-describedby="conf-texto">
+  <h2 id="conf-titulo">Confirmar</h2>
+  <p id="conf-texto"></p>
+  <menu>
+    <li style="list-style:none"><button type="button" id="conf-nao">Cancelar</button></li>
+    <li style="list-style:none"><button type="button" id="conf-sim" class="principal">Confirmar</button></li>
+  </menu>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var ROTULO_ESTADO = { trancada: 'Trancada', aberta: 'Aberta', bloqueada: 'Bloqueada por tentativas erradas', offline: 'Sem conexão (offline)' };
+  var ROTULO_ORIGEM = { batida: 'Batida', painel: 'Painel', serial: 'Console serial' };
+  var ROTULO_RESULTADO = { aceito: 'Aceito', rejeitado: 'Rejeitado', bloqueado: 'Bloqueado', cadastro: 'Cadastro de ritmo' };
+  var aviso = document.getElementById('aviso');
+  var anteriores = {};
+  var ocupado = false;
+
+  function el(tag, texto, atributos) {
+    var e = document.createElement(tag);
+    if (texto !== undefined && texto !== null) e.textContent = texto;
+    if (atributos) Object.keys(atributos).forEach(function (k) { e.setAttribute(k, atributos[k]); });
+    return e;
+  }
+
+  function dataHora(valor) {
+    if (valor === null || valor === undefined) return 'nunca';
+    var d = new Date(typeof valor === 'number' ? valor * 1000 : valor);
+    return isNaN(d.getTime()) ? 'desconhecido' : d.toLocaleString('pt-BR');
+  }
+
+  function dizer(texto, ehErro) {
+    aviso.className = ehErro ? 'erro' : '';
+    aviso.textContent = texto;
+  }
+
+  function pedir(caminho, opcoes) {
+    opcoes = opcoes || {};
+    opcoes.headers = Object.assign({ 'X-Requested-With': 'fechadura' }, opcoes.headers || {});
+    opcoes.credentials = 'same-origin';
+    return fetch(caminho, opcoes).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (corpo) {
+        if (!r.ok) throw new Error(corpo.erro || ('erro ' + r.status));
+        return corpo;
+      });
+    });
+  }
+
+  function confirmar(titulo, texto) {
+    var dlg = document.getElementById('confirmacao');
+    return new Promise(function (resolve) {
+      document.getElementById('conf-titulo').textContent = titulo;
+      document.getElementById('conf-texto').textContent = texto;
+      var sim = document.getElementById('conf-sim');
+      var nao = document.getElementById('conf-nao');
+      function fechar(valor) {
+        sim.removeEventListener('click', aoSim);
+        nao.removeEventListener('click', aoNao);
+        dlg.removeEventListener('cancel', aoNao);
+        dlg.close();
+        resolve(valor);
+      }
+      function aoSim() { fechar(true); }
+      function aoNao() { fechar(false); }
+      sim.addEventListener('click', aoSim);
+      nao.addEventListener('click', aoNao);
+      dlg.addEventListener('cancel', function (ev) { ev.preventDefault(); aoNao(); }, { once: true });
+      dlg.showModal();
+      nao.focus();
+    });
+  }
+
+  function enviarComando(porta, tipo, botao) {
+    var verbo = tipo === 'abrir' ? 'abrir a porta' : 'cadastrar um novo ritmo na porta';
+    var detalhe = tipo === 'abrir'
+      ? 'A porta será destrancada por 5 segundos.'
+      : 'A porta passa a esperar o novo ritmo, que deve ser batido três vezes em até 60 segundos. O ritmo antigo só é trocado se as três baterem.';
+    confirmar('Confirmar', 'Deseja ' + verbo + ' ' + porta + '? ' + detalhe).then(function (sim) {
+      if (!sim) { botao.focus(); dizer('Nada foi enviado.'); return; }
+      botao.disabled = true;
+      return pedir('/api/comando', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ porta: porta, tipo: tipo })
+      }).then(function (r) {
+        dizer('Comando ' + (tipo === 'abrir' ? 'abrir' : 'cadastrar') + ' enviado para ' + porta + ' (número ' + r.seq + '). Aguardando a resposta da porta.');
+      }).catch(function (e) {
+        dizer('Não foi possível enviar o comando: ' + e.message, true);
+      }).then(function () { botao.disabled = false; botao.focus(); });
+    });
+  }
+
+  function desenharPortas(portas) {
+    var area = document.getElementById('lista-portas');
+    var emFoco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.id : null;
+    area.textContent = '';
+    if (!portas.length) { area.appendChild(el('p', 'Nenhuma porta cadastrada.')); return; }
+    portas.forEach(function (p) {
+      var anterior = anteriores[p.id];
+      if (anterior && anterior !== p.estado) dizer('A porta ' + p.id + ' agora está: ' + (ROTULO_ESTADO[p.estado] || p.estado) + '.');
+      anteriores[p.id] = p.estado;
+      var caixa = el('article', null, { 'class': 'porta', 'aria-labelledby': 'h-' + p.id });
+      caixa.appendChild(el('h3', 'Porta ' + p.id + (p.descricao ? ' (' + p.descricao + ')' : ''), { id: 'h-' + p.id }));
+      var dl = el('dl');
+      var estado = el('dd', ROTULO_ESTADO[p.estado] || p.estado, { 'class': 'estado' });
+      [['Estado', estado], ['Estado desde', el('dd', dataHora(p.atualizado_em))], ['Último sinal', el('dd', dataHora(p.ultimo_sinal))]].forEach(function (par) {
+        dl.appendChild(el('dt', par[0]));
+        dl.appendChild(par[1]);
+      });
+      caixa.appendChild(dl);
+      var acoes = el('div', null, { 'class': 'acoes' });
+      var abrir = el('button', 'Abrir a porta ' + p.id, { type: 'button', 'class': 'principal', 'data-id': p.id + '-abrir' });
+      var cad = el('button', 'Cadastrar novo ritmo na porta ' + p.id, { type: 'button', 'data-id': p.id + '-cadastrar' });
+      abrir.addEventListener('click', function () { enviarComando(p.id, 'abrir', abrir); });
+      cad.addEventListener('click', function () { enviarComando(p.id, 'cadastrar', cad); });
+      acoes.appendChild(abrir);
+      acoes.appendChild(cad);
+      caixa.appendChild(acoes);
+      area.appendChild(caixa);
+    });
+    if (emFoco) {
+      var de = area.querySelector('[data-id="' + emFoco + '"]');
+      if (de) de.focus();
+    }
+  }
+
+  function atualizarFiltro(portas) {
+    var sel = document.getElementById('filtro-porta');
+    var atual = sel.value;
+    var ids = portas.map(function (p) { return p.id; });
+    var tem = Array.prototype.map.call(sel.options, function (o) { return o.value; }).slice(1);
+    if (ids.join() === tem.join()) return;
+    while (sel.options.length > 1) sel.remove(1);
+    ids.forEach(function (id) { sel.appendChild(el('option', 'porta ' + id, { value: id })); });
+    sel.value = ids.indexOf(atual) >= 0 ? atual : '';
+  }
+
+  function celula(tr, texto) { tr.appendChild(el('td', texto)); }
+
+  function desenharEventos(eventos) {
+    var corpo = document.getElementById('corpo-eventos');
+    corpo.textContent = '';
+    if (!eventos.length) { var tr0 = el('tr'); tr0.appendChild(el('td', 'Nenhum evento ainda.', { colspan: '6' })); corpo.appendChild(tr0); return; }
+    eventos.forEach(function (e) {
+      var tr = el('tr');
+      celula(tr, dataHora(e.horario_dispositivo));
+      celula(tr, e.porta);
+      celula(tr, ROTULO_ORIGEM[e.origem] || e.origem);
+      celula(tr, ROTULO_RESULTADO[e.resultado] || e.resultado);
+      celula(tr, e.origem === 'painel' ? 'não se aplica' : String(e.n_batidas));
+      celula(tr, e.margem === null || e.margem === undefined ? 'não se aplica' : Number(e.margem).toFixed(3));
+      corpo.appendChild(tr);
+    });
+  }
+
+  function desenharResumo(dias) {
+    var corpo = document.getElementById('corpo-resumo');
+    corpo.textContent = '';
+    if (!dias.length) { var tr0 = el('tr'); tr0.appendChild(el('td', 'Nenhuma tentativa nos últimos 7 dias.', { colspan: '6' })); corpo.appendChild(tr0); return; }
+    dias.forEach(function (d) {
+      var tr = el('tr');
+      var partes = d.dia.split('-');
+      celula(tr, partes[2] + '/' + partes[1] + '/' + partes[0]);
+      celula(tr, String(d.aceito));
+      celula(tr, String(d.rejeitado));
+      celula(tr, String(d.bloqueado));
+      celula(tr, String(d.cadastro));
+      celula(tr, d.margem_media === null ? 'não se aplica' : d.margem_media.toFixed(3));
+      corpo.appendChild(tr);
+    });
+  }
+
+  function atualizar() {
+    if (ocupado) return;
+    ocupado = true;
+    var porta = document.getElementById('filtro-porta').value;
+    var q = porta ? '&porta=' + encodeURIComponent(porta) : '';
+    Promise.all([
+      pedir('/api/portas'),
+      pedir('/api/eventos?limite=20' + q),
+      pedir('/api/resumo?dias=7' + q)
+    ]).then(function (r) {
+      desenharPortas(r[0]);
+      atualizarFiltro(r[0]);
+      desenharEventos(r[1]);
+      desenharResumo(r[2]);
+    }).catch(function (e) {
+      dizer('Não foi possível atualizar: ' + e.message, true);
+    }).then(function () { ocupado = false; });
+  }
+
+  document.getElementById('filtro-porta').addEventListener('change', atualizar);
+  atualizar();
+  setInterval(atualizar, 10000);
+})();
+</script>
+</body>
+</html>
